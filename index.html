@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D printed by Jundt | 3D-Druck aus Ziefen</title>
+<meta name="description" content="3D-Druck aus Ziefen: Datei oder Link schicken, Preis sofort schätzen, Angebot erhalten. Sieben Materialien, Konstruktion nach Mass, Abholung oder Versand in der Schweiz.">
+<meta name="theme-color" content="#06392C">
+<meta property="og:title" content="3D printed by Jundt">
+<meta property="og:description" content="Datei oder Link schicken, Preis sofort schätzen, Angebot erhalten.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="3D Jundt">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Farbkonzept 05 Emerald Studio */
+:root {
+  --bg: #F9FAFB;
+  --surface: #FFFFFF;
+  --text: #111827;
+  --muted: #5B6472;          /* etwas dunkler als im Konzept, damit kleine Texte gut lesbar sind */
+  --border: #E5E7EB;
+  --field: #8A93A0;
+  --accent: #059669;
+  --accent-hover: #047857;   /* auch Knopfgrund: Weiss darauf erfüllt den Kontrast */
+  --accent-soft: #E7F5EF;
+  --deep: #06392C;           /* Bühne, Kopf und Fuss */
+  --mint: #A7E8CB;           /* Akzent auf Dunkelgrün */
+  --warn: #B45309;
+  --bad: #B91C1C;
+  --title: "Familjen Grotesk", "Segoe UI", sans-serif;
+  --body: "Figtree", "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --gutter: clamp(16px, 4vw, 40px);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-tap-highlight-color: transparent; color-scheme: light; scroll-padding: 96px 0 72px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 var(--body); -webkit-text-size-adjust: 100%; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--title); font-weight: 600; line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: -.025em; line-height: 1.02; }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); letter-spacing: -.015em; }
+h3 { font-size: 1.25rem; }
+p { margin: 0; max-width: 64ch; text-wrap: pretty; }
+a { color: var(--accent-hover); text-underline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1:focus, h2:focus { outline: none; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--gutter); }
+.muted { color: var(--muted); }
+.small { font-size: .9rem; }
+.num { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 12px; z-index: 99; background: var(--surface); padding: 8px 16px; }
+
+/* Knöpfe */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 10px; border: 1px solid transparent; font-weight: 600; text-decoration: none; transition: background-position .3s var(--ease), background-color .2s, border-color .2s, box-shadow .25s var(--ease), transform .2s var(--ease); }
+.btn:active { transform: scale(.95); }
+.btn-main { color: #fff; background: linear-gradient(100deg, #047857 0 45%, #065F46 100%) 0 0 / 220% 100%; }
+.btn-main:hover { background-position: 90% 0; box-shadow: 0 6px 16px -6px rgba(17, 24, 39, .35); }
+.btn-main:disabled { opacity: .6; cursor: progress; }
+.btn-line { background: var(--surface); border-color: #CDD3DA; color: var(--text); }
+.btn-line:hover { border-color: var(--text); }
+.btn-light { position: relative; color: #06392C; background: linear-gradient(100deg, #fff 0 45%, #C9F0DE 100%) 0 0 / 220% 100%; cursor: pointer; }
+.btn-light:hover { background-position: 90% 0; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .5); }
+.btn-light input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.btn-light:focus-within { outline: 3px solid var(--mint); outline-offset: 3px; }
+.btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .45); background: rgba(6, 57, 44, .5); }
+.btn-ghost:hover { border-color: #fff; }
+.btn-text { background: none; border: 0; padding: 8px 0; color: var(--accent-hover); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Kopf */
+.head { position: sticky; top: 0; z-index: 20; background: var(--deep); color: #fff; }
+.head :focus-visible, .scene :focus-visible, .foot :focus-visible { outline-color: var(--mint); }
+.head .brand img, .foot img { filter: brightness(0) invert(1); }
+.head .wrap { display: flex; align-items: center; gap: 24px; height: 72px; }
+.brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; font: 600 1.06rem var(--title); margin-right: auto; white-space: nowrap; }
+.brand img { width: 52px; height: 40px; object-fit: contain; }
+.nav { position: relative; display: flex; gap: 4px; }
+.nav a { color: #fff; text-decoration: none; padding: 8px 12px; font-weight: 500; }
+.nav a:hover { color: var(--mint); }
+.nav a[aria-current] { color: var(--mint); }
+.nav .nav-line { background: var(--mint); }
+.nav-line { position: absolute; left: 0; bottom: 0; width: 100px; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .32s var(--ease); }
+.icon-btn { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .28); border-radius: 10px; background: none; transition: border-color .2s, transform .2s var(--ease); }
+.icon-btn:hover { border-color: #fff; }
+dialog .icon-btn { border-color: #CDD3DA; }
+dialog .icon-btn:hover { border-color: var(--text); }
+.icon-btn:active { transform: scale(.95); }
+.icon-btn svg { width: 20px; height: 20px; }
+.count { position: absolute; top: -7px; right: -7px; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 11px; background: var(--mint); color: var(--deep); font-size: .78rem; font-weight: 600; line-height: 21px; text-align: center; }
+.burger { display: none; }
+.burger span { grid-area: 1 / 1; width: 20px; height: 2px; background: currentColor; transition: transform .3s var(--ease); }
+.burger span:first-child { transform: translateY(-4px); }
+.burger span:last-child { transform: translateY(4px); }
+.burger[aria-expanded="true"] span:first-child { transform: rotate(45deg); }
+.burger[aria-expanded="true"] span:last-child { transform: rotate(-45deg); }
+
+/* Ansichten */
+.view { padding-block: 0 96px; }
+.view > section + section { margin-top: 104px; }
+.view-head { display: grid; gap: 12px; margin-bottom: 56px; padding-block: 48px 56px; color: #fff; border-image: linear-gradient(var(--deep), var(--deep)) fill 0 / 0 / 0 100vmax; }
+.view-head p { font-size: 1.12rem; color: #C5DDD3; }
+.view.in { animation: fade .25s var(--ease); }
+@keyframes fade { from { opacity: 0; } }
+
+/* Start: Bühne mit Bauplatte */
+.hero { display: grid; grid-template-rows: 1fr auto; min-height: min(860px, calc(100svh - 72px)); }
+.scene { position: relative; background: var(--deep); color: #fff; overflow: hidden; }
+.scene canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.scene canvas:active { cursor: grabbing; }
+.scene.no-gl::after { content: "Dein Browser zeigt keine 3D-Vorschau. Preis und Anfrage funktionieren trotzdem."; position: absolute; right: 24px; bottom: 24px; max-width: 32ch; color: #C5DDD3; }
+.turn { position: absolute; right: 16px; bottom: 16px; width: 44px; height: 44px; display: grid; place-items: center; color: #fff; background: rgba(6, 57, 44, .6); border: 1px solid rgba(255, 255, 255, .28); border-radius: 10px; transition: border-color .2s, transform .2s var(--ease); }
+.turn:hover { border-color: #fff; }
+.turn:active { transform: scale(.95); }
+.turn svg { width: 20px; height: 20px; }
+.hero .scene { display: grid; align-items: center; min-height: 440px; }
+.hero .scene canvas { position: absolute; inset: 0; }
+.hero.over .scene { box-shadow: inset 0 0 0 3px var(--mint); }
+.hero-text { position: relative; width: 100%; display: grid; gap: 24px; padding-block: 48px; pointer-events: none; }
+.hero-text > * { justify-self: start; }
+.hero-text .btn, .hero-text .w > span { pointer-events: auto; }
+.hero-text h1 { font-size: clamp(2.75rem, 6.3vw, 5.75rem); line-height: .98; letter-spacing: -.035em; max-width: 6.6em; }
+.hero-text p { font-size: 1.18rem; max-width: 40ch; color: #D6E8E0; }
+.hero-text .hero-note { font-size: 1rem; }
+.hero-note:empty { display: none; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.controls { background: var(--surface); border-bottom: 1px solid var(--border); }
+.controls .wrap { display: grid; grid-template-columns: minmax(230px, 1.3fr) minmax(140px, 1fr) auto auto; gap: 24px 32px; align-items: start; padding-block: 20px 24px; }
+.controls input[type=range] { margin-top: 10px; }
+.controls-price { display: flex; align-items: end; gap: 24px; padding-left: 32px; border-left: 1px solid var(--border); }
+.controls-price .price { margin-top: 12px; }
+.partbox { min-width: 0; }
+.partbox .lbl { align-items: baseline; }
+.partbox b { font-weight: 600; overflow-wrap: anywhere; }
+.partbox .btn-text { padding: 0; min-height: 44px; margin-block: -10px; }
+#fileClear { min-height: 44px; }
+.ferr { color: var(--bad); font-size: .95rem; margin-top: 8px; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.w > span { display: inline-block; animation: up .35s var(--ease) both; animation-delay: calc(var(--i) * 45ms); }
+@keyframes up { from { transform: translateY(105%); } }
+.stage { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+.stage-panel { padding: 20px; display: grid; gap: 20px; }
+.price { font: 600 2.5rem/1 var(--title); font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+
+/* Felder */
+.lbl { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; font-size: .95rem; margin-bottom: 8px; }
+.lbl span { color: var(--muted); font-weight: 400; white-space: nowrap; }
+input[type=text], input[type=email], input[type=tel], input[type=password], input[type=url], input[type=number], input[type=date], select, textarea { width: 100%; min-height: 48px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--field); border-radius: 10px; font-size: 1rem; transition: border-color .2s, box-shadow .2s; }
+select { -webkit-appearance: none; appearance: none; padding-right: 40px; text-overflow: ellipsis; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center / 20px no-repeat; }
+input[type=date] { -webkit-appearance: none; appearance: none; min-width: 0; text-align: left; }
+input[type=date]::-webkit-date-and-time-value { text-align: left; }
+textarea { min-height: 112px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-hover); box-shadow: 0 0 0 3px rgba(5, 150, 105, .22); }
+[aria-invalid="true"] { border-color: var(--bad) !important; }
+input[type=range] { --pct: 50%; -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 0; background: linear-gradient(var(--accent), var(--accent)) left center / var(--pct) 4px no-repeat, linear-gradient(#D5DAE0, #D5DAE0) center / 100% 4px no-repeat; cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); border: 6px solid var(--accent-hover); }
+input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 6px solid var(--accent-hover); }
+input[type=checkbox], input[type=radio] { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent-hover); flex: none; }
+.dots { display: flex; flex-wrap: wrap; gap: 0; margin-inline: -4px; min-height: 48px; align-items: center; }
+.dot { width: 36px; height: 44px; border: 0; padding: 0; background: none; display: grid; place-items: center; border-radius: 10px; }
+.dot::before { content: ""; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(17, 24, 39, .22); background: var(--c); transition: transform .2s var(--ease), box-shadow .2s; }
+.dot:hover::before { transform: scale(1.08); }
+.dot[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent-hover); }
+
+/* Drei Wege */
+.ways { border-top: 1px solid var(--border); margin-top: 32px; }
+.way { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 190px; gap: 8px 32px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--border); color: inherit; text-decoration: none; }
+.way strong { font: 600 clamp(1.35rem, 2.4vw, 1.8rem)/1.15 var(--title); transition: color .2s, transform .3s var(--ease); }
+@media (hover: hover) { .way:hover strong { color: var(--accent-hover); transform: translateX(6px); } }
+.way em { justify-self: end; font-style: normal; font-weight: 600; color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Ablauf */
+.steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); counter-reset: s; }
+.steps li { counter-increment: s; padding: 0 24px 0 0; }
+.steps li::before { content: counter(s); display: block; font: 600 1.1rem var(--title); color: var(--accent-hover); padding-bottom: 12px; margin-bottom: calc(32px - var(--n) * 4px); border-bottom: calc(var(--n) * 4px) solid var(--accent); }
+.steps li:nth-child(1) { --n: 1; } .steps li:nth-child(2) { --n: 2; } .steps li:nth-child(3) { --n: 3; } .steps li:nth-child(4) { --n: 4; }
+.steps h3 { margin-bottom: 8px; }
+
+/* Drucker */
+.printer { background: var(--surface); border-block: 1px solid var(--border); }
+.printer .wrap { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 80px; align-items: center; padding-block: 56px; }
+.printer img { width: 240px; }
+.facts { margin: 32px 0 0; display: grid; gap: 0; }
+.facts div { display: grid; grid-template-columns: 200px 1fr; gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--border); }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; color: var(--muted); }
+
+/* Produkte */
+.sec-head a { padding: 9px 0; margin-bottom: -9px; }
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+.teaser { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.5fr; gap: 16px; }
+.tease { display: grid; grid-template-rows: 1fr auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; color: inherit; text-decoration: none; overflow: hidden; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+@media (hover: hover) { .tease:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -10px rgba(17, 24, 39, .25); } }
+.tease img { width: 100%; height: 200px; object-fit: contain; padding: 24px; }
+.tease div { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 12px 16px 16px; font-weight: 500; }
+.prods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.prods .tease { grid-template-rows: auto 1fr; }
+.prods .tease img { height: 220px; }
+.prods .tease div { display: grid; grid-template-rows: auto 1fr auto; gap: 2px; padding: 4px 20px 20px; }
+.prods b { font: 600 1.25rem/1.25 var(--title); }
+.prods small { font-size: .95rem; font-weight: 400; line-height: 1.4; color: var(--muted); }
+.prods .num { margin-top: 12px; font-size: 1.12rem; font-weight: 600; }
+.prods .own { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 24px; background: var(--deep); border-color: var(--deep); color: #fff; }
+.prods .own small { color: #C5DDD3; }
+.prods .own .go { margin-top: 8px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Produkt im Detail */
+.pd { margin: auto; width: min(920px, calc(100% - 48px)); height: fit-content; max-height: calc(100dvh - 48px); border-radius: 20px; background: var(--surface); box-shadow: 0 24px 60px -20px rgba(17, 24, 39, .4); overflow: hidden; }
+.pd[open] { animation: none; }
+.pd .icon-btn { position: absolute; top: 16px; right: 16px; z-index: 2; background: var(--surface); }
+.pd-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow-y: auto; overscroll-behavior: contain; }
+.pd-pic { display: grid; place-items: center; padding: 40px; border-right: 1px solid var(--border); }
+.pd-pic img { width: 100%; max-height: 340px; object-fit: contain; }
+.pd-text { display: grid; gap: 16px; align-content: start; padding: 40px; }
+.pd-text h2 { font-size: 1.9rem; padding-right: 32px; }
+.pd-text ul { margin: 0; padding-left: 20px; color: #374151; }
+.pd-text li { margin-bottom: 4px; }
+.pd-text li::marker { color: var(--accent); }
+.pd-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; margin: 0; font-size: .95rem; }
+.pd-facts dt { color: var(--muted); }
+.pd-facts dd { margin: 0; }
+.pd .choice { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.pd .choice label { padding: 12px 16px; }
+.pd .choice label > span { flex: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-weight: 500; }
+.pd .choice .num { white-space: nowrap; }
+.pd .prod-buy .btn { flex: 1 1 100%; }
+.prod-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); background: var(--surface); }
+.prod-buy .price { font-size: 1.75rem; margin-right: auto; }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--field); border-radius: 10px; background: var(--surface); }
+.qty button { width: 44px; height: 46px; border: 0; background: none; font-size: 1.2rem; }
+.qty button:hover { color: var(--accent-hover); }
+.qty output { min-width: 24px; text-align: center; font-weight: 600; }
+
+/* Fragen */
+.faq-grid { display: grid; grid-template-columns: 4fr 8fr; gap: 48px; }
+.faq details { border-top: 1px solid var(--border); }
+.faq details:last-child { border-bottom: 1px solid var(--border); }
+.faq summary, .side summary { list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 20px 0; font-weight: 600; cursor: pointer; }
+.faq summary::-webkit-details-marker, .side summary::-webkit-details-marker { display: none; }
+.faq summary::after, .side summary::after { content: ""; flex: none; width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) center / 16px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 16px no-repeat; transition: transform .3s var(--ease); }
+.faq details[open] summary::after, .side details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 40px 24px 0; color: #374151; }
+
+/* Auftrag */
+.order { display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 31vw, 380px); gap: clamp(40px, 4.5vw, 56px); align-items: start; }
+fieldset { border: 0; padding: 0; margin: 0 0 48px; min-width: 0; display: grid; gap: 20px; }
+legend { font: 600 1.5rem var(--title); padding: 0; margin-bottom: 20px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.choice label { display: flex; gap: 12px; padding: 16px; background: var(--surface); border: 1px solid var(--field); border-radius: 12px; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.choice label:has(:checked) { border-color: var(--accent-hover); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-hover); }
+.choice label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.choice b { display: block; font-weight: 600; line-height: 1.4; }
+.choice small { color: var(--muted); font-size: .9rem; }
+.drop { position: relative; border: 1px dashed var(--field); border-radius: 12px; padding: 20px; background: var(--surface); transition: border-color .2s, background-color .2s; }
+.drop.over { border-color: var(--accent-hover); background: var(--accent-soft); }
+.drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.drop:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.check { display: flex; gap: 12px; align-items: flex-start; font-size: .98rem; }
+.hint { font-size: .9rem; color: var(--muted); margin-top: 8px; }
+.err { border-left: 3px solid var(--bad); background: #FDF1F1; padding: 12px 16px; }
+.side { position: sticky; top: 96px; }
+.side .scene { height: 250px; }
+.side details summary { padding: 9px 0; font-weight: 500; color: var(--accent-hover); }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.three label { font-size: .85rem; }
+.done { max-width: 640px; display: grid; gap: 20px; justify-items: start; }
+.trap { position: absolute; left: -9999px; }
+.price-bar { display: none; }
+
+/* Konto */
+.konto { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; }
+.karte { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: grid; gap: 16px; }
+.karte .btn { justify-self: start; }
+.kform { max-width: 560px; display: grid; gap: 20px; justify-items: stretch; }
+.kform .btn, .kform .btn-text { justify-self: start; }
+.plz { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; }
+.adr { font-style: normal; overflow-wrap: anywhere; }
+.wer { display: grid; gap: 8px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.wer .btn { justify-self: start; }
+.auf { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.auf + .auf { margin-top: 12px; }
+.auf summary { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 20px 24px; cursor: pointer; }
+.auf summary::-webkit-details-marker { display: none; }
+.auf summary b { font-weight: 600; overflow-wrap: anywhere; }
+.auf .stand { font-weight: 600; color: var(--accent-hover); text-align: right; }
+.auf .stand.frag { color: var(--warn); }
+.auf .stand.aus { color: var(--muted); }
+.auf .bar { grid-column: 1 / -1; margin-top: 8px; }
+.auf-in { display: grid; gap: 16px; padding: 0 24px 24px; }
+.auf-in h3 { font-size: 1.1rem; margin-top: 8px; }
+.auf-in .sum li span:first-child { overflow-wrap: anywhere; white-space: pre-line; }
+.ja-nein { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Material */
+.finder { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.chip { min-height: 44px; padding: 8px 16px; border: 1px solid #CDD3DA; border-radius: 10px; background: var(--surface); font-weight: 500; text-align: left; transition: border-color .2s, background-color .2s, transform .2s var(--ease); }
+.chip:hover { border-color: var(--text); }
+.chip:active { transform: scale(.97); }
+.chip[aria-pressed="true"] { border-color: var(--accent-hover); background: var(--accent-soft); color: #065F46; }
+.mat { margin-top: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+.tabs { position: relative; display: flex; overflow-x: auto; border-bottom: 1px solid var(--border); padding: 0 16px; scrollbar-width: none; }
+.tabs button { border: 0; background: none; padding: 16px; font-weight: 600; white-space: nowrap; color: var(--muted); }
+.tabs button:hover, .tabs button[aria-selected="true"] { color: var(--accent-hover); }
+.tabs button:focus-visible { outline-offset: -4px; }
+.mat-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; padding: 40px; }
+.mat-body h3 { margin: 32px 0 12px; }
+.mat-body ul { margin: 0; padding-left: 20px; }
+.mat-body li { margin-bottom: 8px; }
+.mat-body li::marker { color: var(--accent); }
+.mat-intro { display: grid; gap: 12px; margin-top: 16px; color: #374151; }
+.glance { display: grid; gap: 16px; align-content: start; }
+.rate { display: grid; gap: 6px; }
+.rate > div:first-child { display: flex; justify-content: space-between; font-size: .95rem; }
+.bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; height: 8px; }
+.bar i { background: #E1E5EA; border-radius: 2px; }
+.bar i.on { background: var(--accent); }
+.bar.cost i.on { background: #6B7280; }
+.sw { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .95rem; }
+.sw span { display: inline-flex; align-items: center; gap: 8px; }
+.sw i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 1px solid rgba(17, 24, 39, .22); }
+.heat { display: grid; grid-template-columns: 4fr 8fr; gap: 48px; align-items: start; }
+.temp { font: 600 4rem/1 var(--title); font-variant-numeric: tabular-nums; letter-spacing: -.03em; margin: 24px 0 4px; }
+.heat-row { display: grid; grid-template-columns: 84px 1fr 132px; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); transition: opacity .2s; }
+@media (hover: hover) { .heat-list:hover .heat-row:not(:hover) { opacity: .45; } }
+.heat-list { overflow-x: clip; padding-right: 2px; }
+.heat-row b { font-weight: 600; }
+.track { position: relative; height: 20px; border-radius: 4px; background: linear-gradient(90deg, #10A574 0 var(--g), #F2C266 var(--g) var(--a), #E9ECEF var(--a)); }
+.track::after { content: ""; position: absolute; left: 0; top: -5px; width: 100%; height: 30px; border-left: 2px solid var(--text); transform: translateX(var(--t)); }
+.heat-row span:last-child { font-weight: 500; font-size: .95rem; }
+.ok { color: var(--accent-hover); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+.scroll { overflow-x: auto; margin-top: 24px; }
+table { width: 100%; min-width: 760px; border-collapse: collapse; }
+th, td { text-align: left; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--border); }
+th button { border: 0; background: none; padding: 9px 0; white-space: nowrap; font-weight: 600; }
+th button:hover { color: var(--accent-hover); }
+th button span { display: inline-block; width: 1em; color: var(--accent-hover); }
+td .bar { width: 100px; }
+th:first-child, td:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); }
+
+/* Infos */
+.legal { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 64px; }
+.legal-nav { position: sticky; top: 104px; align-self: start; display: grid; gap: 4px; }
+.legal-nav button { border: 0; background: none; text-align: left; padding: 8px 0; font-weight: 500; }
+.legal-nav button:hover { color: var(--accent-hover); }
+.legal article + article { margin-top: 72px; }
+.legal article h2 { margin-bottom: 24px; }
+.legal h2, .legal h3, .legal li, .legal p { hyphens: auto; overflow-wrap: break-word; }
+.legal h3 { margin: 32px 0 12px; }
+.legal p { margin-bottom: 12px; }
+.legal ul { padding-left: 20px; margin: 0 0 12px; max-width: 68ch; }
+.legal li { margin-bottom: 8px; }
+
+/* Fuss */
+.foot { background: var(--deep); color: #fff; padding-block: 56px; }
+.foot .muted { color: #C5DDD3; }
+.foot address a { color: var(--mint); }
+.foot .wrap { display: grid; grid-template-columns: 1fr auto auto; gap: 32px 72px; }
+.foot nav, .foot address { display: grid; gap: 8px; align-content: start; font-style: normal; }
+.foot nav a { color: #fff; text-decoration: none; }
+.foot nav a:hover { color: var(--mint); text-decoration: underline; }
+.foot img { width: 84px; }
+
+/* Warenkorb */
+dialog { border: 0; padding: 0; margin: 0 0 0 auto; width: min(460px, 100%); max-width: none; height: 100dvh; max-height: none; background: var(--bg); color: var(--text); box-shadow: -12px 0 32px rgba(17, 24, 39, .16); }
+dialog[open] { display: flex; flex-direction: column; animation: slide .3s var(--ease); }
+dialog::backdrop { background: rgba(17, 24, 39, .4); }
+@keyframes slide { from { transform: translateX(60px); opacity: 0; } }
+.cart-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--border); }
+.cart-head h2 { font-size: 1.5rem; }
+.cart-body { flex: 1; overflow-y: auto; padding: 8px 24px 24px; }
+.cart-foot { padding: 16px 24px 24px; border-top: 1px solid var(--border); background: var(--surface); display: grid; gap: 12px; }
+.cart-foot .btn { width: 100%; }
+.total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; }
+.item { display: grid; grid-template-columns: 72px 1fr auto; gap: 4px 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.item img { width: 72px; height: 72px; object-fit: contain; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 4px; }
+.item .qty { margin-top: 8px; }
+.item .qty button { width: 40px; height: 40px; }
+.cart-form { display: grid; gap: 16px; padding-top: 16px; }
+.cart-form .choice { grid-template-columns: 1fr; }
+.sum { list-style: none; margin: 0; padding: 0; width: 100%; }
+.sum li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border); }
+.sum li:last-child { border-bottom: 1px solid var(--border); }
+.sum .small { display: block; }
+.sum b { font-weight: 600; }
+.empty { padding: 56px 0; display: grid; gap: 16px; justify-items: start; }
+
+@media (max-width: 1260px) {
+  .controls .wrap { grid-template-columns: 1fr 1fr; }
+  .controls-price { padding-left: 0; border-left: 0; justify-content: space-between; }
+}
+@media (max-width: 960px) {
+  .order, .faq-grid, .mat-body, .heat, .legal { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero { min-height: 0; }
+  .hero .scene { display: block; }
+  .hero .scene canvas { position: static; height: 380px; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+  .hero .turn { bottom: auto; top: 16px; }
+  .hero-text { padding-block: 8px 40px; }
+  .printer .wrap { gap: 40px; }
+  .side { position: static; margin-bottom: 48px; }
+  .konto { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .tease div { display: grid; gap: 0; }
+  .steps { grid-template-columns: 1fr 1fr; gap: 40px 0; }
+  .teaser, .prods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .way { grid-template-columns: 1fr; } .way em { justify-self: start; }
+  .legal-nav { position: static; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  .legal-nav button { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+  .foot nav, .foot address { gap: 0; }
+  .foot nav a, .foot address > * { padding: 9px 0; justify-self: start; }
+  .foot .wrap { grid-template-columns: 1fr 1fr; }
+  .foot .wrap > :first-child { grid-column: 1 / -1; }
+  .view > section + section { margin-top: 72px; }
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .burger { display: grid; }
+  .head .wrap { gap: 12px; height: 64px; }
+  .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--deep); border-top: 1px solid rgba(255, 255, 255, .16); border-bottom: 1px solid rgba(255, 255, 255, .16); padding: 8px var(--gutter) 16px; }
+  .nav.open { display: flex; animation: fade .2s var(--ease); }
+  .nav a { padding: 12px 0; font-size: 1.1rem; }
+  .nav-line { display: none; }
+  .view { padding-block: 0 72px; }
+  .view-head { padding-block: 32px 40px; margin-bottom: 40px; }
+  .controls .wrap { grid-template-columns: minmax(0, 1fr); }
+  .auf summary, .auf-in { padding-inline: 16px; }
+  .plz { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+  .pd { width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 20px 20px 0 0; }
+  .pd-in { grid-template-columns: minmax(0, 1fr); }
+  .pd-pic { padding: 24px 64px 8px; border: 0; }
+  .pd-pic img { max-height: 190px; }
+  .pd-text { padding: 8px var(--gutter) 0; gap: 12px; }
+  .pd-text h2 { padding-right: 0; }
+  .prod-buy { position: sticky; bottom: 0; margin-inline: calc(var(--gutter) * -1); padding: 12px var(--gutter) 16px; }
+  .hero .scene canvas { height: 300px; }
+  .hero-text { gap: 16px; padding-bottom: 32px; }
+  .mat-body { padding: 24px 16px; }
+  .printer .wrap { grid-template-columns: 1fr; gap: 24px; padding-block: 40px; }
+  .printer img { width: 180px; }
+  .facts div { grid-template-columns: 1fr; }
+  .heat-row { grid-template-columns: 1fr auto; gap: 8px 16px; }
+  .heat-row .track { grid-row: 2; grid-column: 1 / -1; }
+  .on-order .price-bar { position: sticky; bottom: 0; z-index: 10; display: flex; justify-content: space-between; align-items: baseline; padding: 12px var(--gutter); background: var(--surface); border-top: 1px solid var(--border); font-weight: 600; }
+}
+@media (max-width: 600px) {
+  .choice { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .two, .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps { gap: 32px; margin-top: 24px; }
+  .steps li { padding: 0; }
+  .teaser, .prods { gap: 12px; }
+  .tease img, .prods .tease img { height: 130px; padding: 12px; }
+  .prods .tease div { padding: 4px 12px 12px; }
+  .prods b { font-size: 1rem; }
+  .prods small { font-size: .875rem; }
+  .prods .num { margin-top: 8px; font-size: 1rem; }
+  .prods .own { padding: 16px 12px; }
+  .tease div { padding: 8px 12px 12px; font-size: .95rem; }
+  .dots { flex-wrap: nowrap; }
+  .dot { flex: 0 1 36px; min-width: 0; }
+  .controls-price { gap: 16px; }
+  .controls-price .price { font-size: 2.1rem; }
+  #orderSend { width: 100%; }
+  .hero-actions, .hero-actions .btn { width: 100%; }
+  .foot .wrap { grid-template-columns: 1fr; gap: 24px; }
+  .foot nav { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt" id="skip">Zum Inhalt</a>
+
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="#start"><img src="logo.png" alt="" width="52" height="40">3D printed by Jundt</a>
+    <nav class="nav" id="nav" aria-label="Hauptmenü">
+      <a href="#auftrag">Auftrag</a>
+      <a href="#material">Material</a>
+      <a href="#shop">Shop</a>
+      <a href="#infos">Infos</a>
+      <a href="#konto">Konto</a>
+      <span class="nav-line" id="navLine"></span>
+    </nav>
+    <button type="button" class="icon-btn" id="cartOpen" aria-label="Warenkorb öffnen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>
+      <span class="count num" id="cartCount" hidden>0</span>
+    </button>
+    <button type="button" class="icon-btn burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+
+<!-- ===== Start ===== -->
+<div class="view" id="start">
+  <section class="hero" id="heroDrop" aria-label="Preis schätzen">
+    <div class="scene">
+      <canvas id="heroCanvas" role="img" aria-label="Das Druckteil auf der Bauplatte. Grösse, Farbe und eigene Datei folgen deiner Auswahl."></canvas>
+      <div class="wrap hero-text">
+        <h1 id="heroTitle" tabindex="-1">Ich drucke dein 3D-Modell in Ziefen</h1>
+        <p>Lade deine STL- oder 3MF-Datei. Du siehst sie sofort auf der Bauplatte, mit Massen und ungefährem Preis.</p>
+        <div class="hero-actions">
+          <label class="btn btn-light"><input type="file" id="heroFile" accept=".stl,.3mf">Eigene Datei ansehen</label>
+          <a class="btn btn-ghost" href="#auftrag">Auftrag starten</a>
+        </div>
+        <p class="hero-note" id="heroFileErr" role="status"></p>
+      </div>
+      <button type="button" class="turn" data-turn aria-label="Teil drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v4.5h-4.5"/></svg></button>
+    </div>
+    <div class="controls"><div class="wrap">
+      <div data-sizebox>
+        <label class="lbl" for="heroSize">Grösse <span class="num" data-size></span></label>
+        <input type="range" id="heroSize" min="0" max="100" value="50" data-range>
+      </div>
+      <div class="partbox" data-partbox hidden>
+        <div class="lbl"><b data-partname></b><button type="button" class="btn-text" data-partclear>Entfernen</button></div>
+        <div class="num" data-partdims></div>
+        <div class="num muted" data-size></div>
+        <div class="small warn" data-parthint></div>
+      </div>
+      <div>
+        <label class="lbl" for="heroMat">Material</label>
+        <select id="heroMat" data-mat></select>
+      </div>
+      <div>
+        <div class="lbl" id="heroColLbl">Farbe <span data-colname></span></div>
+        <div class="dots" role="group" aria-labelledby="heroColLbl" data-dots></div>
+      </div>
+      <div class="controls-price">
+        <div>
+          <div class="muted small">Ungefähr, 1 Stück</div>
+          <div class="price">CHF <span data-price>15.25</span></div>
+        </div>
+        <a class="btn btn-main" href="#auftrag" data-mode="druck">Anfragen</a>
+      </div>
+    </div></div>
+  </section>
+  <section class="wrap">
+    <h2>Womit startest du?</h2>
+    <div class="ways">
+      <a class="way" href="#auftrag" data-mode="druck"><strong>Ich habe ein Modell</strong><span class="muted">Link einfügen oder STL- und 3MF-Datei hochladen, Material wählen, Preis sehen.</span><em>Modell drucken</em></a>
+      <a class="way" href="#auftrag" data-mode="konstruktion"><strong>Ich habe nur eine Idee</strong><span class="muted">Beschreibe, was du brauchst. Ich zeichne das Teil nach deinen Massen und Skizzen.</span><em>Konstruktion anfragen</em></a>
+      <a class="way" href="#shop"><strong>Ich möchte etwas Fertiges</strong><span class="muted">Untersetzer, Stressring, Einkaufsjeton und eine Halterung für den Teltonika RUT360.</span><em>Zum Shop</em></a>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>So läuft ein Auftrag ab</h2>
+    <ol class="steps">
+      <li><h3>Anfrage schicken</h3><p class="muted">Modell oder Idee, Material, Farbe und Wunschtermin.</p></li>
+      <li><h3>Angebot erhalten</h3><p class="muted">Ich prüfe alles und lege dir den definitiven Preis in dein Konto.</p></li>
+      <li><h3>Ich drucke</h3><p class="muted">Sobald du zusagst, kommt dein Teil auf die Bauplatte.</p></li>
+      <li><h3>Abholen oder Post</h3><p class="muted">Du holst es in Ziefen ab oder ich verschicke es.</p></li>
+    </ol>
+  </section>
+
+  <section class="printer">
+    <div class="wrap">
+      <img src="drucker.jpg" alt="3D-Drucker Bambu Lab P2S Combo mit vier Filamentspulen" width="500" height="690" loading="lazy">
+      <div>
+        <h2>Gedruckt auf dem Bambu Lab P2S</h2>
+        <dl class="facts">
+          <div><dt>Bauraum</dt><dd>256 × 256 × 256 mm, genug für Gehäuse, Halterungen und kleine Serien</dd></div>
+          <div><dt>Vier Spulen</dt><dd>Mehrfarbige Teile in einem Durchgang, zum Beispiel der Stressring</dd></div>
+          <div><dt>Geschlossene Kammer</dt><dd>Stabile Temperatur für technische Materialien wie ASA, ABS-GF und PA6-CF</dd></div>
+          <div><dt>Übliche Toleranz</dt><dd>Etwa ±0,2 bis ±0,5 mm, je nach Form und Material</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><h2>Fertig aus dem Shop</h2><a href="#shop">Alle Produkte ansehen</a></div>
+    <div class="teaser" id="teaser"></div>
+  </section>
+
+  <section class="wrap faq-grid">
+    <div><h2>Häufige Fragen</h2><p class="muted" style="margin-top:16px">Etwas anderes? Schreib mir an <a href="mailto:3dprintedbyjundt@gmail.com">3dprintedbyjundt@gmail.com</a></p></div>
+    <div class="faq">
+      <details><summary>Was kostet ein 3D-Druck?</summary><p>Der Preis setzt sich aus Material, Druckzeit und einer Grundpauschale von CHF 6 pro Auftrag zusammen. Der Mindestbetrag ist CHF 12. Im Auftragsformular siehst du die Schätzung sofort.</p></details>
+      <details><summary>Ich habe kein 3D-Modell. Was nun?</summary><p>Wähle im Formular «Konstruktion anfragen» und beschreibe, was du brauchst. Ich zeichne das Teil für dich und verrechne nach Aufwand, etwa CHF 30 pro Stunde.</p></details>
+      <details><summary>Welche Modelle kann ich schicken?</summary><p>Eine eigene STL- oder 3MF-Datei bis 10 MB oder einen Link, zum Beispiel von MakerWorld oder Printables. Skizzen und Masse kannst du danach per E-Mail schicken.</p></details>
+      <details><summary>Wie schnell ist mein Teil fertig?</summary><p>Du gibst deinen Wunschtermin an. Frühestens geht es drei Tage nach der Anfrage.</p></details>
+      <details><summary>Welche Farben gibt es?</summary><p>PLA drucke ich in neun Farben und weiteren nach Absprache. Die technischen Materialien gibt es in Schwarz.</p></details>
+      <details><summary>Wie bezahle ich?</summary><p>Mit Rechnung und QR-Zahlteil, mit TWINT oder bar bei der Abholung. Auf dieser Webseite wird nichts abgebucht.</p></details>
+      <details><summary>Ist meine Anfrage verbindlich?</summary><p>Eine Druck- oder Konstruktionsanfrage ist unverbindlich. Du bekommst zuerst ein Angebot und entscheidest dann.</p></details>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Auftrag ===== -->
+<div class="view wrap" id="auftrag" hidden>
+  <div class="view-head"><h1 tabindex="-1">Auftrag anfragen</h1><p>Unverbindlich. Du bekommst zuerst ein Angebot, das du in deinem Konto annehmen oder ablehnen kannst.</p></div>
+  <div class="done" id="orderDone" hidden role="status">
+    <h2 tabindex="-1">Deine Anfrage ist unterwegs</h2>
+    <p id="orderDoneText"></p>
+    <div class="ja-nein"><a class="btn btn-main" href="#konto">Meine Aufträge ansehen</a><button type="button" class="btn btn-line" id="orderAgain">Weitere Anfrage erfassen</button></div>
+  </div>
+  <div class="order" id="orderBox">
+    <form id="orderForm" novalidate>
+      <input type="text" name="_honey" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <fieldset>
+        <legend>Was brauchst du?</legend>
+        <div class="choice">
+          <label><input type="radio" name="art" value="druck" checked><span><b>Modell drucken</b><small>Ich habe einen Link oder eine Datei</small></span></label>
+          <label><input type="radio" name="art" value="konstruktion"><span><b>Konstruktion anfragen</b><small>Ich habe noch kein Modell</small></span></label>
+        </div>
+        <div id="modelBox" style="display:grid;gap:20px">
+          <div>
+            <label class="lbl" for="link">Link zum Modell</label>
+            <input type="url" id="link" inputmode="url" placeholder="https://makerworld.com/de/models/…">
+          </div>
+          <div>
+            <div class="lbl">Oder eigene Datei</div>
+            <div class="drop" id="drop">
+              <input type="file" id="file" accept=".stl,.3mf" aria-label="STL- oder 3MF-Datei wählen">
+              <strong id="fileName">STL- oder 3MF-Datei auswählen</strong>
+              <div class="muted small" id="fileInfo">Eine Datei, höchstens 10 MB</div>
+            </div>
+            <button type="button" class="btn-text small" id="fileClear" hidden>Datei entfernen</button>
+          </div>
+        </div>
+        <div id="ideaBox" hidden>
+          <label class="lbl" for="idea">Was soll ich konstruieren?</label>
+          <textarea id="idea" maxlength="4000" placeholder="Zweck, ungefähre Grösse, Besonderheiten"></textarea>
+          <p class="hint">Bilder, Skizzen und Masse kannst du mir danach per E-Mail schicken.</p>
+          <div style="margin-top:20px">
+            <label class="lbl" for="design">Aufwand <span class="num" id="designInfo"></span></label>
+            <input type="range" id="design" min="0" max="100" value="50">
+          </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Material und Termin</legend>
+        <div class="two">
+          <div><label class="lbl" for="mat">Material</label><select id="mat" data-mat></select></div>
+          <div><label class="lbl" for="color">Farbe</label><select id="color"></select></div>
+        </div>
+        <p class="hint" id="matHint" style="margin:0"></p>
+        <div class="two">
+          <div><label class="lbl" for="qty">Anzahl</label><input type="number" id="qty" min="1" max="100" value="1" required inputmode="numeric"></div>
+          <div><label class="lbl" for="date">Wunschtermin <span id="dateHint"></span></label><input type="date" id="date"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Übergabe und Bezahlung</legend>
+        <div class="choice" data-delivery>
+          <label><input type="radio" name="uebergabe" value="Abholung in Ziefen" checked><span><b>Abholen</b><small>In Ziefen, nach Absprache</small></span></label>
+          <label><input type="radio" name="uebergabe" value="Versand"><span><b>Verschicken</b><small>Versandkosten stehen im Angebot</small></span></label>
+        </div>
+        <div data-address hidden><label class="lbl" for="address">Lieferadresse</label><input type="text" id="address" maxlength="300" autocomplete="street-address" placeholder="Strasse, PLZ und Ort"></div>
+        <div><label class="lbl" for="pay">Bezahlen mit</label><select id="pay" data-pay></select></div>
+      </fieldset>
+      <fieldset>
+        <legend>Deine Angaben</legend>
+        <div class="wer" data-wer="auftrag"></div>
+        <div><label class="lbl" for="notes">Bemerkungen <span>freiwillig</span></label><textarea id="notes" maxlength="4000"></textarea></div>
+        <label class="check"><input type="checkbox" id="consent" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr dazu in der <a href="#infos/datenschutz">Datenschutzerklärung</a>.</span></label>
+      </fieldset>
+      <div class="err" id="orderErr" role="alert" hidden style="margin-bottom:20px"></div>
+      <button type="submit" class="btn btn-main" id="orderSend">Anfrage schicken</button>
+    </form>
+    <aside class="side">
+      <div class="stage">
+        <div class="scene">
+          <canvas id="sideCanvas" aria-hidden="true"></canvas>
+          <button type="button" class="turn" data-turn aria-label="Teil drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v4.5h-4.5"/></svg></button>
+        </div>
+        <div class="stage-panel">
+          <div class="partbox" data-partbox hidden>
+            <div class="lbl"><b data-partname></b><span class="num" data-size></span></div>
+            <div class="num" data-partdims></div>
+            <div class="small warn" data-parthint></div>
+          </div>
+          <div data-sizebox>
+            <label class="lbl" for="size">Grösse <span class="num" data-size></span></label>
+            <input type="range" id="size" form="keines" min="0" max="100" value="50" data-range>
+            <div class="lbl small" style="margin:4px 0 0"><span>Anhänger</span><span>Handyhalter</span><span>Gehäuse</span></div>
+          </div>
+          <details>
+            <summary>Genaue Werte aus dem Slicer</summary>
+            <div class="three">
+              <label>Gramm<input type="number" id="g" form="keines" min="1" max="20000" inputmode="numeric"></label>
+              <label>Stunden<input type="number" id="h" form="keines" min="0" max="500" inputmode="numeric"></label>
+              <label>Minuten<input type="number" id="m" form="keines" min="0" max="59" inputmode="numeric"></label>
+            </div>
+          </details>
+          <div aria-live="polite">
+            <div class="muted small">Geschätzter Preis</div>
+            <div class="price" style="margin:4px 0 8px">CHF <span data-total>15.25</span></div>
+            <div class="small muted" id="priceSum"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===== Material ===== -->
+<div class="view wrap" id="material" hidden>
+  <div class="view-head"><h1 tabindex="-1">Welches Material passt?</h1><p>Sag mir, wofür du das Teil brauchst, und ich schlage dir ein Material vor.</p></div>
+  <section>
+    <div class="finder" id="finder" role="group" aria-label="Einsatzzweck"></div>
+    <div class="mat" id="matCard">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Materialien"></div>
+      <div class="mat-body" id="matBody" role="tabpanel"></div>
+    </div>
+  </section>
+  <section class="heat">
+    <div>
+      <h2>Was hält die Hitze aus?</h2>
+      <div class="temp"><span id="tempVal">65</span> °C</div>
+      <p class="muted" id="tempScene"></p>
+      <input type="range" id="temp" min="20" max="140" value="65" step="5" aria-label="Temperatur" style="margin-top:20px">
+      <div class="finder" id="tempPre"></div>
+    </div>
+    <div class="heat-list" id="heatList"></div>
+  </section>
+  <section>
+    <h2>Alle Materialien im Vergleich</h2>
+    <p class="muted" style="margin-top:12px">Tippe auf eine Spalte, um danach zu sortieren. Alle Werte sind Richtwerte und hängen von Hersteller, Form und Druckeinstellungen ab.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Vergleichstabelle"><table><thead><tr id="cmpHead"></tr></thead><tbody id="cmpBody"></tbody></table></div>
+  </section>
+</div>
+
+<!-- ===== Shop ===== -->
+<div class="view wrap" id="shop" hidden>
+  <div class="view-head"><h1 tabindex="-1">Shop</h1><p>Kleine Helfer, die ich selbst drucke. Abholen in Ziefen oder per Post.</p></div>
+  <section class="prods" id="prods"></section>
+</div>
+
+<!-- ===== Konto ===== -->
+<div class="view wrap" id="konto" hidden>
+  <div class="view-head"><h1 tabindex="-1">Mein Konto</h1><p id="kLead">Hier siehst du, wie es um deine Bestellungen und Anfragen steht.</p></div>
+  <div class="kform" id="kLaden" role="status"><p class="muted" id="kLadenText">Konto wird geladen</p><button type="button" class="btn btn-line" id="kNochmal" hidden>Noch einmal versuchen</button></div>
+
+  <form class="kform" id="kLogin" novalidate hidden>
+    <h2 tabindex="-1">Anmelden</h2>
+    <div><label class="lbl" for="lMail">E-Mail</label><input type="email" id="lMail" autocomplete="username" required></div>
+    <div><label class="lbl" for="lPw">Passwort</label><input type="password" id="lPw" autocomplete="current-password" required></div>
+    <div class="err" id="lErr" role="alert" hidden></div>
+    <button type="submit" class="btn btn-main">Anmelden</button>
+    <button type="button" class="btn-text" id="lVergessen">Passwort vergessen</button>
+    <p>Noch kein Konto? <button type="button" class="btn-text" data-kteil="kNeu">Konto erstellen</button></p>
+  </form>
+
+  <form class="kform" id="kNeu" novalidate hidden>
+    <h2 tabindex="-1" id="kNeuTitel">Konto erstellen</h2>
+    <div class="two">
+      <div><label class="lbl" for="nName">Vorname und Name</label><input type="text" id="nName" autocomplete="name" maxlength="120" required></div>
+      <div><label class="lbl" for="nFirma">Firma <span>freiwillig</span></label><input type="text" id="nFirma" autocomplete="organization" maxlength="120"></div>
+    </div>
+    <div><label class="lbl" for="nStrasse">Strasse und Nummer</label><input type="text" id="nStrasse" autocomplete="street-address" maxlength="160" required></div>
+    <div class="plz">
+      <div><label class="lbl" for="nPlz">PLZ</label><input type="text" id="nPlz" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></div>
+      <div><label class="lbl" for="nOrt">Ort</label><input type="text" id="nOrt" autocomplete="address-level2" maxlength="100" required></div>
+    </div>
+    <div><label class="lbl" for="nTel">Telefon</label><input type="tel" id="nTel" autocomplete="tel" maxlength="40" required></div>
+    <div data-nurneu style="display:grid;gap:20px">
+      <div class="two">
+        <div><label class="lbl" for="nMail">E-Mail</label><input type="email" id="nMail" autocomplete="username" required></div>
+        <div><label class="lbl" for="nPw">Passwort <span>ab 8 Zeichen</span></label><input type="password" id="nPw" autocomplete="new-password" pattern=".{8,}" required></div>
+      </div>
+      <label class="check"><input type="checkbox" id="nOk" required><span>Ich bin einverstanden, dass meine Angaben für das Konto gespeichert werden. Mehr dazu in der <a href="#infos/datenschutz" target="_blank">Datenschutzerklärung</a>.</span></label>
+    </div>
+    <div class="err" id="nErr" role="alert" hidden></div>
+    <button type="submit" class="btn btn-main" id="nSend">Konto erstellen</button>
+    <p data-nurneu>Schon ein Konto? <button type="button" class="btn-text" data-kteil="kLogin">Anmelden</button></p>
+    <button type="button" class="btn-text" id="nAbbrechen" hidden>Abbrechen</button>
+  </form>
+
+  <div class="kform" id="kPruefen" hidden>
+    <h2 tabindex="-1">Bestätige deine E-Mail</h2>
+    <p>Ich habe dir eine E-Mail an <b id="kPruefMail" style="font-weight:600;overflow-wrap:anywhere"></b> geschickt. Öffne den Link darin und komm danach hierher zurück.</p>
+    <p class="muted">Nichts angekommen? Schau im Spam-Ordner nach.</p>
+    <div class="err" id="pErr" role="status" hidden></div>
+    <button type="button" class="btn btn-main" id="kPruefOk">Ich habe bestätigt</button>
+    <button type="button" class="btn-text" id="kPruefNeu">E-Mail noch einmal schicken</button>
+    <button type="button" class="btn-text" data-abmelden>Abmelden</button>
+  </div>
+
+  <div class="konto" id="kStart" hidden>
+    <section style="margin:0"><h2 style="margin-bottom:24px" tabindex="-1">Meine Aufträge</h2><div id="kListe"></div></section>
+    <aside class="karte"><h3>Meine Angaben</h3><address class="adr" id="kAngaben"></address>
+      <button type="button" class="btn btn-line" id="kAendern">Angaben ändern</button>
+      <button type="button" class="btn-text" style="justify-self:start" data-abmelden>Abmelden</button>
+      <p class="small muted">Konto löschen? Schreib mir an <a href="mailto:3dprintedbyjundt@gmail.com">3dprintedbyjundt@gmail.com</a>.</p></aside>
+  </div>
+</div>
+
+<!-- ===== Infos ===== -->
+<div class="view wrap" id="infos" hidden>
+  <div class="view-head"><h1 tabindex="-1">Rechtliche Infos</h1></div>
+  <div class="legal">
+    <nav class="legal-nav" aria-label="Rechtstexte"><button type="button" data-go="impressum">Impressum</button><button type="button" data-go="agb">AGB</button><button type="button" data-go="datenschutz">Datenschutz</button></nav>
+    <div><article id="impressum"><h2>Impressum</h2>
+<h3>Kontaktadresse &amp; Verantwortlicher</h3>
+<p>3D printed by Jundt<br>Nicola Jundt<br>4417 Ziefen<br>Schweiz<br>E-Mail: 3dprintedbyjundt@gmail.com</p>
+<h3>Rechtsform &amp; Vertretung</h3>
+<p>Einzelfirma (nicht im Handelsregister eingetragen)</p>
+<p>Vertretungsberechtigte Person: Nicola Jundt</p>
+<h3>Haftungsausschluss für Inhalte</h3>
+<p>Die Inhalte dieser Website wurden mit grösstmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der bereitgestellten Inhalte übernimmt der Anbieter jedoch keine Gewähr. Haftungsansprüche gegen den Anbieter wegen Schäden materieller oder immaterieller Art, die aus dem Zugriff oder der Nutzung bzw. Nichtnutzung der veröffentlichten Informationen entstehen, sind ausgeschlossen.</p>
+<h3>Haftungsausschluss für Links</h3>
+<p>Verweise und Verknüpfungen auf Websites Dritter liegen ausserhalb meines Verantwortungsbereichs. Es wird jegliche Verantwortung für solche Websites abgelehnt. Der Zugriff und die Nutzung solcher Websites erfolgen auf eigene Gefahr des Nutzers.</p>
+<h3>Urheberrechte</h3>
+<p>Die Urheber- und alle anderen Rechte an Inhalten, Bildern, 3D-Modellen, Fotos oder anderen Dateien auf der Website gehören ausschliesslich Nicola Jundt oder den speziell genannten Rechtsinhabern. Für die Reproduktion jeglicher Elemente ist die schriftliche Zustimmung im Voraus einzuholen.</p>
+</article>
+<article id="agb"><h2>AGB (Allgemeine Geschäftsbedingungen)</h2>
+<h3>1. Geltungsbereich und Vertragspartner</h3>
+<ul><li>Diese Allgemeinen Geschäftsbedingungen (nachfolgend „AGB“) gelten für alle Verträge, Bestellungen und Dienstleistungen zwischen 3D printed by Jundt (Inhaber: Nicola Jundt, nachfolgend „Anbieter“) und seinen Kunden (nachfolgend „Kunde“), die über diese Website oder auf anderem schriftlichen/elektronischen Weg (z. B. per E-Mail) abgeschlossen werden.</li><li>Das Angebot richtet sich vorwiegend an Kunden mit Wohn- bzw. Geschäftssitz in der Schweiz und im Fürstentum Liechtenstein.</li><li>Abweichende, entgegenstehende oder ergänzende Bedingungen des Kunden werden nicht Vertragsbestandteil, es sei denn, der Anbieter stimmt deren Geltung ausdrücklich schriftlich zu.</li></ul>
+<h3>2. Angebot und Vertragsschluss</h3>
+<ul><li>Für Bestellungen und Anfragen über die Website braucht der Kunde ein Kundenkonto mit wahren und vollständigen Angaben. Er hält sein Passwort geheim.</li><li>Produkte im Online-Shop: Die Darstellung der Artikel im Webshop stellt kein rechtlich bindendes Angebot dar, sondern eine unverbindliche Aufforderung zur Bestellung. Mit dem Absenden der Bestellung gibt der Kunde ein verbindliches Kaufangebot ab. Der Vertrag kommt zustande, sobald der Anbieter die Bestellung per E-Mail oder im Kundenkonto bestätigt oder die Ware versendet.</li><li>Individuelle 3D-Druck-Aufträge (Sonderanfertigungen):<ul><li>Die Übermittlung von CAD-Daten, 3D-Modellen (.stl, .step, .3mf etc.) oder Skizzen durch den Kunden über das Anfrageformular gilt als unverbindliche Preisanfrage.</li><li>Der Anbieter unterbreitet dem Kunden daraufhin ein verbindliches Angebot (Offerte).</li><li>Der Vertrag kommt zustande, sobald der Kunde dieses Angebot in seinem Kundenkonto oder schriftlich (z. B. per E-Mail) annimmt oder die geforderte Anzahlung/Vorauszahlung leistet.</li></ul></li><li>Der Anbieter behält sich das Recht vor, Anfragen oder Bestellungen ohne Angabe von Gründen abzulehnen – insbesondere dann, wenn Fertigungsdaten gegen geltendes Recht, Urheberrechte Dritter oder ethische Grundsätze verstossen (siehe Ziffer 5).</li></ul>
+<h3>3. Preise, Versandkosten und Zahlungsbedingungen</h3>
+<ul><li>Alle Preise verstehen sich in Schweizer Franken (CHF).</li><li>Da der Anbieter der Kleinunternehmerregelung unterliegt bzw. nicht MWST-pflichtig ist, wird keine Mehrwertsteuer ausgewiesen (bzw. ist im Endpreis enthalten).</li><li>Bei der Abholung in Ziefen fallen keine Versandkosten an. Wünscht der Kunde den Versand, kommen Versandkosten hinzu. Sie werden in der Offerte bzw. in der Auftragsbestätigung ausgewiesen.</li><li>Der Kunde bezahlt per Rechnung mit QR-Zahlteil, mit TWINT oder bei Abholung in bar. Auf der Website selbst wird keine Zahlung ausgelöst.</li><li>Bei individuellen Druckaufträgen behält sich der Anbieter vor, die Fertigung erst nach vollständigem Zahlungseingang oder Leistung einer vereinbarten Anzahlung zu starten.</li></ul>
+<h3>4. Fertigung, Toleranzen und Materialeigenschaften (FDM-Verfahren)</h3>
+<ul><li>Verfahrensbedingte Besonderheiten: Die Herstellung erfolgt im Fused Deposition Modeling (FDM)-Verfahren. Dem Kunden ist bekannt, dass Bauteile schichtweise aufgebaut werden. Sichtbare Schichtlinien (Layer Lines), minimale Rauheiten, feine Fadenbildungen (Stringing) oder minimale Unebenheiten an Nahtstellen (Seams) und Überhängen sind technisch bedingt und stellen keinen Mangel dar.</li><li>Fertigungstoleranzen: Sofern nicht ausdrücklich anders vereinbart, gelten die im FDM-Bereich üblichen Masstoleranzen (in der Regel ca. ±0,2 mm bis ±0,5 mm bzw. ±0,5 % der Nennmasse, abhängig von Geometrie und Material).</li><li>Eignung und Belastbarkeit:<ul><li>Der Anbieter druckt Bauteile nach den vom Kunden beigestellten Daten oder vereinbarten Spezifikationen.</li><li>Die Auswahl des Materials (z. B. PLA, PETG, ASA, ABS, PP etc.) erfolgt nach bestem Wissen oder Kundenvorgabe. Der Kunde ist jedoch selbst dafür verantwortlich, vorab zu prüfen, ob das gewählte Material und das FDM-Verfahren den mechanischen, thermischen, chemischen und sicherheitsrelevanten Anforderungen seines Einsatzzwecks genügen.</li><li>Die gefertigten Bauteile sind nicht für den Einsatz in sicherheitskritischen Anwendungen (z. B. Luftfahrt, Motorsport, Medizintechnik, Schutzkleidung) zugelassen, es sei denn, dies wurde im Einzelfall ausdrücklich schriftlich vereinbart.</li></ul></li></ul>
+<h3>5. Urheberrechte, Schutzrechte Dritter und Dateiprüfung</h3>
+<ul><li>Der Kunde versichert, dass er alle erforderlichen Rechte (Urheber-, Marken-, Patent- und Designrechte) an den übermittelten Daten, Modellen, Texten und Logos besitzt und durch deren Vervielfältigung keine Rechte Dritter verletzt werden.</li><li>Der Kunde stellt den Anbieter von sämtlichen Ansprüchen, Forderungen, Kosten und Anwaltsgebühren vollumfänglich frei, die Dritte wegen der Verletzung ihrer Rechte gegen den Anbieter geltend machen.</li><li>Der Anbieter druckt grundsätzlich keine verbotenen Gegenstände (z. B. funktionale Waffenteile, rassistische oder verfassungswidrige Symbole, Gegenstände für rechtswidrige Zwecke).</li></ul>
+<h3>6. Lieferung und Eigentumsvorbehalt</h3>
+<ul><li>Der Kunde wählt zwischen der Abholung in Ziefen nach Absprache und dem Versand. Der Versand erfolgt an die angegebene Lieferadresse über die Schweizerische Post oder einen vergleichbaren Versanddienstleister.</li><li>Liefer- und Fertigungsfristen sind Richtwerte, sofern sie nicht ausdrücklich schriftlich als Fixtermin vereinbart wurden. Bei unvorhersehbaren Verzögerungen (z. B. Maschinendefekt, Materialengpass) wird der Kunde unverzüglich informiert.</li><li>Beim Versand gehen Nutzen und Gefahr mit der Übergabe der Ware an das Transportunternehmen auf den Kunden über (Art. 185 OR), bei der Abholung mit der Übergabe an den Kunden.</li><li>Die Ware bleibt bis zur vollständigen Bezahlung aller Forderungen im Eigentum von 3D printed by Jundt.</li></ul>
+<h3>7. Rückgaberecht und Widerruf</h3>
+<ul><li>Im Schweizerischen Recht besteht kein gesetzliches Widerrufs- oder Rückgaberecht bei Online-Käufen.</li><li>Individuelle Druckaufträge &amp; Sonderanfertigungen: Ein Rückgabe- oder Widerrufsrecht für individuell angefertigte Produkte, Ersatzteile, Prototypen oder auf Kundenwunsch gedruckte Artikel ist ausdrücklich ausgeschlossen.</li><li>Standardartikel aus dem Shop: Eine Rückgabe von Standardartikeln wird nur nach vorheriger Absprache und innerhalb von 14 Tagen nach Erhalt akzeptiert, sofern die Ware unbenutzt, unbeschädigt und in der Originalverpackung ist. Die Rücksendekosten trägt der Kunde.</li></ul>
+<h3>8. Gewährleistung und Mängelrüge</h3>
+<ul><li>Der Kunde hat gelieferte Ware unverzüglich nach Empfang auf Vollständigkeit und offensichtliche Mängel zu prüfen.</li><li>Mängel sind dem Anbieter innerhalb von 5 Kalendertagen nach Erhalt schriftlich (inklusive Fotos des beanstandeten Teils und kurzer Fehlerbeschreibung) mitzuteilen. Verdeckte Mängel sind sofort nach Entdeckung zu rügen. Versäumt der Kunde die rechtzeitige Rüge, gilt die Ware als genehmigt (Art. 201 OR).</li><li>Liegt ein berechtigter Mangel vor, steht dem Anbieter das Recht zu, nach eigener Wahl innerhalb angemessener Frist einen kostenlosen Ersatzdruck (Nachbesserung / Neulieferung) durchzuführen. Ein Anspruch auf Minderung oder Rückabwicklung (Wandlung) besteht erst, wenn eine Nachbesserung fehlschlägt.</li><li>Keine Mängel sind Schäden oder Abweichungen, die auf:<ul><li>unvollständige, fehlerhafte oder ungeeignete CAD-Daten des Kunden zurückzuführen sind (z. B. zu dünne Wandstärken, falsche Wandanschlüsse),</li><li>normale Abnutzung, unsachgemässe Montage, Überlastung oder thermische/mechanische Fehlanwendung zurückzuführen sind.</li></ul></li></ul>
+<h3>9. Haftungsbeschränkung</h3>
+<ul><li>Der Anbieter haftet nur für Schäden, die auf vorsätzlicher oder grob fahrlässiger Pflichtverletzung beruhen. Die Haftung für leichte Fahrlässigkeit, indirekte Schäden, Mangelfolgeschäden, entgangenen Gewinn oder Datenverlust ist im gesetzlich zulässigen Rahmen (Art. 100 OR) ausgeschlossen.</li><li>Insbesondere haftet der Anbieter nicht für Schäden, die durch den fehlerhaften Einbau oder die fehlerhafte Nutzung eines 3D-gedruckten Bauteils an anderen Geräten, Anlagen oder Gegenständen entstehen.</li></ul>
+<h3>10. Datenschutz</h3>
+<p>Die Erhebung und Bearbeitung personenbezogener Daten (z. B. Name, Adresse, E-Mail-Adresse für Bestellabwicklung und Rechnungsstellung) erfolgt gemäss den Bestimmungen des Schweizer Datenschutzgesetzes (DSG). Weitere Informationen sind in der separaten Datenschutzerklärung aufgeführt.</p>
+<h3>11. Schlussbestimmungen</h3>
+<ul><li>Sollten einzelne Bestimmungen dieser AGB ganz oder teilweise unwirksam oder undurchführbar sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt (Salvatorische Klausel). Anstelle der unwirksamen Bestimmung gilt eine Regelung als vereinbart, die dem wirtschaftlichen Zweck der unwirksamen Bestimmung am nächsten kommt.</li><li>Auf alle Rechtsbeziehungen zwischen dem Anbieter und dem Kunden ist ausschliesslich materielles Schweizer Recht unter Ausschluss des UN-Kaufrechts (CISG) anwendbar.</li><li>Gerichtsstand für alle Streitigkeiten ist – soweit gesetzlich kein zwingender anderer Gerichtsstand vorgeschrieben ist – der Wohnsitz/Sitz des Anbieters in der Schweiz.</li></ul>
+<p>Stand: Dezember 2026</p>
+</article>
+<article id="datenschutz"><h2>Datenschutzerklärung</h2>
+<p>(Gemäss Schweizerischem Datenschutzgesetz, revDSG)</p>
+<h3>1. Verantwortliche Stelle</h3>
+<p>Verantwortlich für die Datenbearbeitungen auf dieser Website ist:</p>
+<p>Nicola Jundt<br>3D printed by Jundt<br>4417 Ziefen, Schweiz<br>E-Mail: 3dprintedbyjundt@gmail.com</p>
+<h3>2. Erhebung und Bearbeitung von Personendaten</h3>
+<p>Ich bearbeite Personendaten, die ich im Rahmen der Geschäftsbeziehung mit Kunden, Interessenten und Website-Besuchern erhalte. Dazu gehören insbesondere:</p>
+<ul><li>Beim Besuch der Website: technische Zugriffsdaten wie die IP-Adresse, die beim Hosting-Anbieter anfallen, damit die Website sicher ausgeliefert werden kann.</li><li>Bei Kontaktaufnahme und 3D-Druck-Anfragen: Daten, die über Formulare oder E-Mail übermittelt werden (Name, E-Mail-Adresse, Telefonnummer, Nachrichteninhalt sowie hochgeladene 3D- und CAD-Dateien).</li><li>Im Kundenkonto: Name, Adresse, Telefonnummer, E-Mail-Adresse und freiwillig die Firma, dazu deine Bestellungen, Anfragen, Offerten und Rechnungen mit ihrem Stand. Dein Passwort wird verschlüsselt gespeichert, ich kann es nicht lesen.</li><li>Im Online-Shop: Name, E-Mail-Adresse, Telefonnummer, Bestelldaten, gegebenenfalls Lieferadresse sowie gewünschte Zahlungsart zur Abwicklung von Bestellungen und Lieferung von Bauteilen.</li></ul>
+<h3>3. Zweck der Datenbearbeitung</h3>
+<p>Ich verwende die erhobenen Daten ausschliesslich zur:</p>
+<ul><li>Bereitstellung, Wartung und Optimierung der Website</li><li>Bearbeitung von Offertanfragen, technischen Prüfungen von 3D-Modellen und Kommunikation</li><li>Erfüllung von Kauf- und Werkverträgen (Fertigung, Verpackung, Versand und Rechnungsstellung)</li><li>Einhaltung gesetzlicher Buchführungs- und Aufbewahrungspflichten</li></ul>
+<h3>4. Weitergabe an Dritte &amp; Auftragsbearbeiter</h3>
+<p>Eine Weitergabe von Daten an Dritte erfolgt nur, soweit dies zur Vertragserfüllung oder zum Betrieb der Website zwingend erforderlich ist:</p>
+<ul><li>Hosting: Diese Website liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf bearbeitet GitHub technische Zugriffsdaten wie die IP-Adresse. Dabei können Daten in die USA gelangen.</li><li>Kundenkonto und Datenbank: Konto, Aufträge und hochgeladene Dateien speichere ich bei Google Firebase (Authentication und Cloud Firestore). Dabei können Daten ausserhalb der Schweiz bearbeitet werden, auch in den USA.</li><li>Benachrichtigung: Zu jeder Anfrage, Bestellung und Antwort auf eine Offerte schickt mir der Dienst FormSubmit (formsubmit.co) eine E-Mail. Dabei bearbeitet der Dienst die Angaben aus dem Auftrag, auch ausserhalb der Schweiz. Hochgeladene Dateien gehen nicht an diesen Dienst.</li><li>E-Mail: Das Postfach liegt bei Gmail (Google).</li><li>Schriften: Die Schriften werden von Google Fonts geladen. Dabei erhält Google die IP-Adresse.</li><li>Logistikpartner: Zur Zustellung physischer Produkte übergebe ich Adressdaten an Schweizer Transportunternehmen (z. B. Die Schweizerische Post).</li><li>Zahlungsdienstleister: Bei einer Zahlung mit TWINT oder per Banküberweisung bearbeiten TWINT bzw. die beteiligten Banken die Zahlungsdaten. Diese Website übermittelt ihnen keine Daten.</li></ul>
+<h3>5. Cookies und Speicher im Browser</h3>
+<p>Diese Website setzt keine eigenen Cookies und nutzt keine Webanalyse. Dein Browser speichert den Warenkorb, bis du den Tab schliesst, und deine Anmeldung im Kundenkonto, bis du dich abmeldest.</p>
+<h3>6. Externe Links &amp; Social Media</h3>
+<p>Auf der Website sind Verlinkungen zu Social-Media-Profilen (Instagram, LinkedIn) integriert. Diese sind als statische Links eingebunden; es werden keine Daten an die Netzwerke übertragen, solange du die Links nicht anklickst.</p>
+<h3>7. Speicherdauer</h3>
+<p>Personendaten werden nur so lange aufbewahrt, wie es für die Zwecke der Erhebung erforderlich ist oder gesetzliche Aufbewahrungsfristen (z. B. 10 Jahre für Buchungsbelege nach Schweizer OR) dies vorschreiben. Dein Konto bleibt bestehen, bis du mir schreibst, dass ich es löschen soll. Hochgeladene Dateien lösche ich, sobald ich sie für den Auftrag nicht mehr brauche.</p>
+<h3>8. Deine Rechte</h3>
+<p>Du hast nach dem Schweizer Datenschutzgesetz (DSG) jederzeit das Recht auf unentgeltliche Auskunft über deine gespeicherten Personendaten, deren Herkunft und Empfänger sowie den Zweck der Bearbeitung. Ebenso steht dir das Recht auf Berichtigung, Sperrung oder Löschung dieser Daten zu, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+<p>Hierzu reicht eine formlose Mitteilung per E-Mail an: 3dprintedbyjundt@gmail.com.</p>
+<p>Stand: Dezember 2026</p>
+</article></div>
+  </div>
+</div>
+</main>
+
+<div class="price-bar"><span class="muted">Geschätzter Preis</span><span class="num">CHF <span data-total>15.25</span></span></div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><img src="logo.png" alt="" width="84" height="65" loading="lazy"><p class="muted small" style="margin-top:16px">© 2026 3D printed by Jundt</p></div>
+    <address>
+      <span>Nicola Jundt</span><span>4417 Ziefen, Schweiz</span><a href="mailto:3dprintedbyjundt@gmail.com">3dprintedbyjundt@gmail.com</a>
+    </address>
+    <nav aria-label="Weitere Links">
+      <a href="https://www.instagram.com/3d_printed_by_jundt/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/nicola-jundt-bb01051a7/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#infos/agb">AGB</a>
+      <a href="#infos/datenschutz">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="prod" class="pd" aria-labelledby="prodTitle">
+  <button type="button" class="icon-btn" id="prodClose" aria-label="Schliessen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="pd-in" id="prodBody"></div>
+</dialog>
+
+<dialog id="cart" aria-labelledby="cartTitle">
+  <div class="cart-head"><h2 id="cartTitle" tabindex="-1">Warenkorb</h2><button type="button" class="icon-btn" id="cartClose" aria-label="Schliessen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div id="cartList" style="display:contents"></div>
+  <form id="cartForm" novalidate hidden style="display:contents">
+    <div class="cart-body" id="cartFormBody">
+      <input type="text" name="_honey" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cart-form">
+        <div class="wer" data-wer="cart"></div>
+        <div class="choice" data-delivery>
+          <label><input type="radio" name="cUebergabe" value="Abholung in Ziefen" checked><span><b>Abholen</b><small>In Ziefen, nach Absprache</small></span></label>
+          <label><input type="radio" name="cUebergabe" value="Versand"><span><b>Verschicken</b><small>Versandkosten nenne ich dir in der Bestätigung</small></span></label>
+        </div>
+        <div data-address hidden><label class="lbl" for="cAddress">Lieferadresse</label><input type="text" id="cAddress" maxlength="300" autocomplete="street-address" placeholder="Strasse, PLZ und Ort"></div>
+        <div><label class="lbl" for="cPay">Bezahlen mit</label><select id="cPay" data-pay></select></div>
+        <div><label class="lbl" for="cNotes">Bemerkungen <span>freiwillig</span></label><textarea id="cNotes" maxlength="4000" placeholder="Zum Beispiel andere Farben"></textarea></div>
+        <label class="check"><input type="checkbox" id="cConsent" required><span>Ich akzeptiere die <a href="#infos/agb" target="_blank">AGB</a> und bin einverstanden, dass meine Angaben für die Bestellung verwendet werden.</span></label>
+        <div class="err" id="cartErr" role="alert" hidden></div>
+      </div>
+    </div>
+    <div class="cart-foot">
+      <div class="total"><span>Total<span class="small muted" id="cartPost" style="display:block;font-weight:400" hidden>zuzüglich Versand</span></span><span class="price" style="font-size:1.6rem">CHF <span id="cartTotal2">0.00</span></span></div>
+      <button type="submit" class="btn btn-main" id="cartSend">Bestellung abschicken</button>
+      <button type="button" class="btn-text" id="cartBack">Zurück zum Warenkorb</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+'use strict';
+const EMAIL = '3dprintedbyjundt@gmail.com';
+const ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;
+const $ = id => document.getElementById(id);
+const $$ = sel => [...document.querySelectorAll(sel)];
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const chf = n => n.toFixed(2);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= Daten ================= */
+const COLORS = { 'Schwarz': '#1b1c1e', 'Weiss': '#f4f4f2', 'Grau': '#9ca3af', 'Anthrazit': '#4b5563', 'Rot': '#d32f2f', 'Blau': '#2563eb', 'Grün': '#159a63', 'Gelb': '#f5c518', 'Orange': '#f47b20' };
+const PLA_COLORS = [...Object.keys(COLORS), 'Nach Absprache'];
+const MATERIALS = [
+  {
+    id: 'pla', name: 'PLA', tagline: 'Der Allrounder für den Innenbereich',
+    intro: [
+      'PLA ist der beliebteste und am weitesten verbreitete Kunststoff für den Einstieg in den 3D-Druck und den Innenbereich. Die Abkürzung steht für Polylactid bzw. Polymilchsäure (Polylactic Acid).',
+      'Das Besondere an diesem Material: Im Gegensatz zu den meisten anderen Kunststoffen basiert es nicht auf fossilem Erdöl, sondern wird aus nachwachsenden Rohstoffen wie Maisstärke oder Zuckerrohr gewonnen. Bei der Verarbeitung riecht es neutral bis leicht süsslich, ähnlich wie Popcorn oder Waffelteig.'
+    ],
+    props: [
+      ['Extrem unkomplizierte Handhabung', 'PLA verzieht sich beim Abkühlen fast gar nicht (kaum Warping), benötigt keinen geschlossenen Bauraum und haftet hervorragend auf der Druckunterlage.'],
+      ['Hohe Detailgenauigkeit', 'Das Material lässt sich sehr präzise formen. Feine Schriftzüge, filigrane Muster und scharfe Kanten gelingen damit besonders sauber.'],
+      ['Riesige Farb- und Optikvielfalt', 'Es gibt kaum ein Material mit mehr Auswahl, von knalligen Farben über seidenmattes Finish (Silk) bis hin zu Mischungen mit echten Holz-, Marmor- oder Glitzerpartikeln.'],
+      ['Hart, aber spröde', 'PLA ist sehr steif und biegt sich unter Last nicht durch. Wird die Belastung jedoch zu gross, federt es nicht elastisch ab, sondern splittert oder bricht abrupt.'],
+      ['Geringe Hitzebeständigkeit', 'Seine grösste Schwachstelle. Schon ab etwa 55 bis 60 °C wird PLA weich. Ein Bauteil, das im Hochsommer auf dem Armaturenbrett im Auto liegt oder in die Spülmaschine gesteckt wird, verliert seine Form.']
+    ],
+    uses: [
+      ['Organisation und Schreibtisch', 'Stifthalter, Kabelclips, Sortiereinsätze für Schubladen, Kopfhörerständer oder Halterungen für Fernbedienungen.'],
+      ['Kleine Alltagshelfer', 'Einkaufswagen-Chips, Schlüsselanhänger, Seifendosen oder personalisierte Namensschilder.'],
+      ['Deko, Kunst und Geschenke', 'Geometrische Vasen (für Trockenblumen), Lampenschirme, detailreiche Skulpturen, Deko-Schalen und Weihnachtsschmuck.'],
+      ['Hobby und Gaming', 'Detaillierte Miniaturen, Zubehör und Sortierboxen für Brettspiele, Würfeltürme oder Bauelemente für den Modellbau.'],
+      ['Muster und Prototypen', 'Schnelle Anschauungs- und Architekturmodelle, um Abmessungen, Proportionen und Passgenauigkeit zu überprüfen, bevor das finale Teil aus teurerem Material gefertigt wird.']
+    ],
+    avoid: [
+      'Teile im Auto, besonders im Sommer',
+      'Alles, was in die Spülmaschine oder in die Nähe von Wärmequellen kommt',
+      'Dauerhaft im Freien (Sonne und Hitze)',
+      'Teile, die stark belastet werden oder Schläge aushalten müssen'
+    ],
+    fazit: 'PLA ist die ideale Wahl für alles, was im Haus bleibt, optisch ansprechend und detailreich sein soll und weder grosser Hitze noch harten Schlägen ausgesetzt wird.',
+    heat: 'ca. 55 bis 60 °C', heatMin: 55, heatMax: 60,
+    ratings: { festigkeit: 3, hitze: 1, wetter: 1, detail: 5, preis: 1 },
+    colors: PLA_COLORS
+  },
+  {
+    id: 'petg', name: 'PETG', tagline: 'Robust, wasserfest und alltagstauglich',
+    intro: [
+      'PETG ist ein zäher Kunststoff, der einfache Verarbeitung mit hoher Robustheit verbindet. Er gilt als bester Kompromiss zwischen PLA und den technischen Materialien und ist die erste Wahl, wenn ein Teil im Alltag auch mal etwas aushalten muss.',
+      'Der Name steht für Polyethylenterephthalat-Glykol, eine Variante des Kunststoffs, aus dem auch viele Getränkeflaschen bestehen.'
+    ],
+    props: [
+      ['Zäh statt spröde', 'PETG gibt unter Belastung etwas nach, bevor es bricht. Das macht Teile deutlich schlagfester als bei PLA.'],
+      ['Wasser- und chemikalienbeständig', 'Das Material nimmt kaum Feuchtigkeit auf, ist spritzwasserfest und gegenüber vielen Reinigungsmitteln beständig.'],
+      ['Mehr Hitzebeständigkeit als PLA', 'PETG bleibt typischerweise bis etwa 70 bis 80 °C formstabil und eignet sich damit auch für wärmere Umgebungen.'],
+      ['Gute Schichthaftung', 'Die einzelnen Schichten verbinden sich sehr gut, die Teile sind in alle Richtungen belastbar.'],
+      ['Etwas weniger Detailschärfe', 'Feine Details und Überhänge werden minimal weicher dargestellt als bei PLA.']
+    ],
+    uses: [
+      ['Küche und Bad', 'Halterungen, Organizer und Zubehör, das mit Wasser und Dampf in Kontakt kommt.'],
+      ['Alltagshalterungen', 'Wandhalter, Werkzeughalter, Fahrradzubehör und Befestigungen mit mechanischer Belastung.'],
+      ['Gehäuse und Abdeckungen', 'Schutzgehäuse für Elektronik, Behälter und Deckel, die auch mal fallen dürfen.'],
+      ['Ersatzteile', 'Robuste Ersatzteile für Haushalt und Werkstatt, wo PLA zu spröde wäre.']
+    ],
+    avoid: [
+      'Dauerhaft starke Sonneneinstrahlung',
+      'Dauertemperaturen über 80 °C',
+      'Filigrane Modelle mit sehr feinen Details'
+    ],
+    fazit: 'PETG ist die richtige Wahl für alles, was im Alltag halten soll: robust, wasserfest und problemlos in Küche, Bad, Garage und Werkstatt einsetzbar.',
+    heat: 'ca. 70 bis 80 °C', heatMin: 70, heatMax: 80,
+    ratings: { festigkeit: 4, hitze: 2, wetter: 3, detail: 3, preis: 2 },
+    colors: ['Schwarz']
+  },
+  {
+    id: 'asa', name: 'ASA', tagline: 'Gemacht für draussen',
+    intro: [
+      'ASA ist mit ABS verwandt, wurde aber speziell für den Aussenbereich entwickelt. Es hält Sonne, Regen und Temperaturschwankungen über lange Zeit aus, ohne zu vergilben oder spröde zu werden.',
+      'Wenn ein Bauteil dauerhaft draussen im Einsatz ist, ist ASA die zuverlässigste Wahl in meinem Sortiment.'
+    ],
+    props: [
+      ['UV- und wetterbeständig', 'ASA verträgt Sonne, Regen und Frost über lange Zeit deutlich besser als PLA oder PETG.'],
+      ['Hohe Hitzebeständigkeit', 'Das Material bleibt typischerweise bis etwa 90 bis 100 °C formstabil.'],
+      ['Zäh und schlagfest', 'Teile halten Stösse und Vibrationen gut aus und brechen nicht abrupt.'],
+      ['Matte, hochwertige Oberfläche', 'ASA hat eine ruhige, matte Optik und lässt sich gut nachbearbeiten.'],
+      ['Anspruchsvoll im Druck', 'Das Material neigt zum Verziehen und braucht erfahrene Einstellungen. Das übernehme ich für dich.']
+    ],
+    uses: [
+      ['Garten und Terrasse', 'Halterungen, Clips, Abdeckungen und Zubehör für Pflanzen, Beleuchtung oder Bewässerung.'],
+      ['Auto und Fahrrad', 'Aussenbereich-Halterungen, Abdeckungen und Zubehör, das Sonne und Witterung ausgesetzt ist.'],
+      ['Wetterschutz-Gehäuse', 'Gehäuse für Kameras, Sensoren oder Elektronik, die draussen montiert wird.'],
+      ['Haus und Fassade', 'Befestigungen und Kleinteile an Fenstern, Fassaden oder Briefkästen.']
+    ],
+    avoid: [
+      'Sehr feine Details und filigrane Modelle',
+      'Teile mit Lebensmittelkontakt',
+      'Projekte, bei denen PLA oder PETG schon ausreichen (ASA ist teurer)'
+    ],
+    fazit: 'ASA ist die erste Wahl für alles, was dauerhaft im Freien bleibt und Sonne, Regen und Hitze trotzen muss.',
+    heat: 'ca. 90 bis 100 °C', heatMin: 90, heatMax: 100,
+    ratings: { festigkeit: 4, hitze: 3, wetter: 5, detail: 3, preis: 2 },
+    colors: ['Schwarz']
+  },
+  {
+    id: 'pla-cf', name: 'PLA-CF', tagline: 'Steif mit edler Mattoptik',
+    intro: [
+      'PLA-CF ist PLA, dem feine Kohlenstofffasern beigemischt wurden. Dadurch wird das Material noch steifer und formstabiler, und die Oberfläche bekommt ein edles, mattes Finish.',
+      'Es behält die einfache Verarbeitung von PLA, bleibt aber auch dessen Grenzen bei Hitze und Schlägen treu.'
+    ],
+    props: [
+      ['Sehr steif und formstabil', 'Bauteile biegen sich kaum durch und halten ihre Form auch bei Dauerlast.'],
+      ['Edle Mattoptik', 'Die Oberfläche wirkt hochwertig und zeigt Schichtlinien weniger deutlich.'],
+      ['Sehr massgenau', 'Kaum Verzug, daher gut für Teile mit engen Passungen.'],
+      ['Spröder als PLA', 'Unter Stössen und Biegung bricht das Material eher abrupt.'],
+      ['Wie PLA hitzeempfindlich', 'Ab etwa 55 bis 60 °C wird auch PLA-CF weich.']
+    ],
+    uses: [
+      ['Sichtbare Bauteile', 'Gehäuse, Halterungen und Designteile, die hochwertig wirken sollen.'],
+      ['Steife Halterungen', 'Kamera-, Monitor- oder Gerätehalter, die sich nicht durchbiegen dürfen.'],
+      ['Modellbau und Hobby', 'Rahmen und Strukturteile für Drohnen, RC-Modelle oder Vorrichtungen.']
+    ],
+    avoid: [
+      'Wärme, Sonne und Autos im Sommer',
+      'Teile mit starken Schlag- oder Biegebelastungen',
+      'Verwendung im Freien'
+    ],
+    fazit: 'PLA-CF ist ideal, wenn ein Teil steif, präzise und hochwertig aussehen soll und im Innenbereich bleibt.',
+    heat: 'ca. 55 bis 60 °C', heatMin: 55, heatMax: 60,
+    ratings: { festigkeit: 4, hitze: 1, wetter: 1, detail: 4, preis: 3 },
+    colors: ['Schwarz']
+  },
+  {
+    id: 'petg-cf', name: 'PETG-CF', tagline: 'Carbonfaser, hochfest',
+    intro: [
+      'PETG-CF verbindet die Zähigkeit von PETG mit der Steifigkeit von Kohlenstofffasern. Das Ergebnis ist ein sehr stabiles Material für Teile, die dauerhaft unter Last stehen.',
+      'Die Oberfläche ist matt und wirkt hochwertig, die Teile bleiben dabei auffallend formstabil.'
+    ],
+    props: [
+      ['Sehr hohe Festigkeit und Steifigkeit', 'Teile verformen sich unter Last kaum und sind deutlich belastbarer als bei PETG.'],
+      ['Zäh', 'Anders als bei PLA-CF bleibt ein Rest der PETG-Zähigkeit erhalten.'],
+      ['Hitzebeständiger als PLA', 'Typischerweise bis etwa 70 bis 80 °C formstabil.'],
+      ['Wenig Verzug', 'Die Fasern stabilisieren das Teil beim Drucken und Abkühlen.'],
+      ['Matte Carbon-Optik', 'Edles, ruhiges Erscheinungsbild ohne Glanz.']
+    ],
+    uses: [
+      ['Werkstatt und Vorrichtungen', 'Lehren, Halterungen und Vorrichtungen mit Dauerlast.'],
+      ['Maschinen- und Robotikteile', 'Arme, Halter und Strukturteile, die steif sein müssen.'],
+      ['Belastete Halterungen', 'Montagehalter für Geräte, Werkzeuge oder Fahrzeuge.']
+    ],
+    avoid: [
+      'Teile, die bewusst flexen oder federn sollen',
+      'Dauertemperaturen über 80 °C',
+      'Reine Dekoprojekte (dafür ist PLA günstiger)'
+    ],
+    fazit: 'PETG-CF ist die richtige Wahl, wenn ein Bauteil besonders steif und fest sein soll und trotzdem nicht zu spröde sein darf.',
+    heat: 'ca. 70 bis 80 °C', heatMin: 70, heatMax: 80,
+    ratings: { festigkeit: 5, hitze: 2, wetter: 3, detail: 3, preis: 3 },
+    colors: ['Schwarz']
+  },
+  {
+    id: 'abs-gf', name: 'ABS-GF', tagline: 'Hitzebeständig und formstabil',
+    intro: [
+      'ABS-GF ist ABS mit eingearbeiteten Glasfasern. Es ist ein technisches Material für Teile, die Wärme aushalten und dabei ihre Form behalten müssen.',
+      'Es lässt sich gut mechanisch nachbearbeiten, etwa durch Bohren oder Schleifen.'
+    ],
+    props: [
+      ['Hohe Hitzebeständigkeit', 'Typischerweise bis etwa 90 bis 100 °C formstabil, deutlich mehr als PLA und PETG.'],
+      ['Formstabil und steif', 'Die Glasfasern verbessern Steifigkeit und Massgenauigkeit.'],
+      ['Gut nachbearbeitbar', 'Bohren, Schleifen und Verkleben sind problemlos möglich.'],
+      ['Eher matte, raue Oberfläche', 'Feine Details werden nicht so sauber wie bei PLA wiedergegeben.'],
+      ['Anspruchsvoll im Druck', 'Das Material verzieht sich leicht und braucht erfahrene Einstellungen.']
+    ],
+    uses: [
+      ['Fahrzeug und Motornähe', 'Halterungen und Abdeckungen in der Nähe von Wärmequellen.'],
+      ['Elektronikgehäuse', 'Gehäuse für Geräte, die sich im Betrieb erwärmen.'],
+      ['Technische Bauteile', 'Steife, hitzebelastete Funktionsteile in Werkstatt und Maschinenbau.']
+    ],
+    avoid: [
+      'Feine, detailreiche Modelle',
+      'Dauerhaft im Freien ohne zusätzlichen UV-Schutz (dafür besser ASA)',
+      'Teile mit Lebensmittelkontakt'
+    ],
+    fazit: 'ABS-GF ist die Wahl für Bauteile, die Wärme ausgesetzt sind und dabei ihre Form behalten müssen, zum Beispiel im Auto oder an Geräten.',
+    heat: 'ca. 90 bis 100 °C', heatMin: 90, heatMax: 100,
+    ratings: { festigkeit: 5, hitze: 4, wetter: 3, detail: 2, preis: 4 },
+    colors: ['Schwarz']
+  },
+  {
+    id: 'pa6-cf', name: 'PA6-CF', tagline: 'Industrie-Nylon, ultra-stabil',
+    intro: [
+      'PA6-CF ist Nylon (Polyamid 6) mit Kohlenstofffasern und das leistungsfähigste Material in meinem Sortiment. Es kommt dort zum Einsatz, wo andere Kunststoffe an ihre Grenzen stossen.',
+      'Es verbindet hohe Festigkeit mit Schlagzähigkeit und sehr guter Hitzebeständigkeit.'
+    ],
+    props: [
+      ['Höchste Festigkeit und Zähigkeit', 'Teile halten starke Belastungen, Schläge und Dauerbeanspruchung aus.'],
+      ['Sehr hohe Hitzebeständigkeit', 'Je nach Typ deutlich über 100 °C formstabil.'],
+      ['Verschleissfest und gleitfähig', 'Ideal für bewegte Teile wie Zahnräder, Buchsen und Führungen.'],
+      ['Nimmt Feuchtigkeit auf', 'Nylon bindet Wasser aus der Luft. Dadurch können sich Masse und Steifigkeit leicht verändern.'],
+      ['Sehr anspruchsvoll im Druck', 'Das Material braucht präzise Einstellungen und Erfahrung.']
+    ],
+    uses: [
+      ['Zahnräder und Lager', 'Verschleissfeste, bewegte Teile im Maschinenbau.'],
+      ['Hochbelastete Halter', 'Klemmen, Werkzeughalter und Befestigungen unter Last.'],
+      ['Funktionsprototypen', 'Teile, die später aus Metall oder Spritzguss entstehen und realistisch getestet werden sollen.']
+    ],
+    avoid: [
+      'Teile mit sehr engen Toleranzen in feuchter Umgebung',
+      'Detailreiche Figuren und Dekoration',
+      'Einfache Alltagsteile (dafür reichen PLA oder PETG und sind günstiger)'
+    ],
+    fazit: 'PA6-CF ist die Wahl für höchste Anforderungen an Festigkeit, Hitze und Verschleiss, wenn kein anderes Material mehr ausreicht.',
+    heat: 'über 100 °C (je nach Typ)', heatMin: 100, heatMax: null,
+    ratings: { festigkeit: 5, hitze: 5, wetter: 4, detail: 2, preis: 5 },
+    colors: ['Schwarz']
+  }
+];
+
+const GUIDE = [
+  ['Dekoration, Figuren, Prototypen', 'pla'],
+  ['Küche, Bad, Alltagshalterungen', 'petg'],
+  ['Draussen im Garten oder am Haus', 'asa'],
+  ['Steif und edel aussehend', 'pla-cf'],
+  ['Stark belastete Teile', 'petg-cf'],
+  ['Wärme, Motornähe, Auto', 'abs-gf'],
+  ['Zahnräder, Lager, höchste Belastung', 'pa6-cf']
+];
+// kg = CHF pro kg Material, std = CHF pro Druckstunde
+const PREISE = {
+  'pla':     { kg: 20, std: 1.50, zusatz: 'Deko und Alltag' },
+  'petg':    { kg: 25, std: 1.75, zusatz: 'robust, wasserfest' },
+  'asa':     { kg: 30, std: 2.25, zusatz: 'wetterfest, für draussen' },
+  'pla-cf':  { kg: 35, std: 2.00, zusatz: 'steif, matte Oberfläche' },
+  'petg-cf': { kg: 40, std: 2.25, zusatz: 'steif und sehr fest' },
+  'abs-gf':  { kg: 48, std: 2.75, zusatz: 'hitzebeständig' },
+  'pa6-cf':  { kg: 75, std: 3.50, zusatz: 'höchste Belastung' }
+};
+const CONFIG = { strom: 0.24, ausschuss: 1.15, pauschale: 6, minimum: 12, konstruktion: 30, vorlauf: 3, maxMB: 10 };
+const ZAHLUNG = ['Rechnung mit QR-Zahlteil', 'TWINT', 'Bar bei Abholung'];
+const LIEFERZEIT = '3 bis 5 Werktagen';
+// size: Masse, zum Beispiel 'Durchmesser 9 cm, 5 mm dick'. Leer = die Zeile erscheint nicht
+const PRODUCTS = [
+  { id: 'untersetzer', size: '', name: 'Untersetzer', img: 'produkt-untersetzer.jpg', price: 10, variant: 'Schwarz und Weiss', short: 'Für Tasse oder Glas', line: 'Für Tasse, Glas oder Pflanzentopf',
+    text: 'Runder Untersetzer mit feinem Wabenmuster. Er schützt den Tisch und sieht dabei gut aus.',
+    feats: ['Stabiler schwarzer Rand', 'Aus PLA gedruckt'] },
+  { id: 'ring', size: '', name: 'Stressring', img: 'produkt-stressring.jpg', price: 5, variant: 'Weiss und Schwarz', short: 'Für unruhige Finger', line: 'Beschäftigt die Finger, wenn der Kopf Ruhe braucht',
+    text: 'Zweifarbiger Ring für Büro, Schule oder unterwegs. Der gerillte Aussenring liegt sicher in der Hand.',
+    feats: ['Standard in Weiss und Schwarz, das Bild zeigt Weiss und Grün', 'Andere Farben über die Bemerkungen', 'Aus PLA gedruckt'] },
+  { id: 'jeton', size: '', name: 'Einkaufsjeton', img: 'produkt-jeton.jpg', price: 2, variant: '', short: 'Für den Einkauf', line: 'Nie mehr Kleingeld für den Einkaufswagen suchen',
+    text: 'Ersetzt die Münze im Einkaufswagen und hängt am Schlüsselbund.',
+    feats: ['Passt in gängige Einkaufswagen', 'Aus PLA gedruckt'] },
+  { id: 'rut', size: '', name: 'Halterung für Teltonika RUT360', img: 'produkt-rut360.jpg', tile: 'Halterung RUT360', short: 'Für Teltonika-Router', line: 'Wandhalterung für den Industrie-Router',
+    text: 'Der Router sitzt passgenau, Antennen, LAN, Strom und Status-LEDs bleiben zugänglich.',
+    feats: ['Aussparungen gegen Hitzestau', 'Schraublöcher für Wand oder Montageplatte'],
+    options: [{ name: 'PLA, für innen', price: 15 }, { name: 'UV-beständig, wetterfest', price: 25 }] },
+  { id: 'metrel', size: '', name: 'Halterung für Metrel MI 3155', img: 'produkt-metrel.jpg', price: 100, variant: 'PETG-CF, schwarz', tile: 'Halterung Metrel', short: 'Für den MI 3155', line: 'Rahmen für den Tragriemen am Messgerät',
+    text: 'Der Rahmen wird auf die Rückseite des Messgeräts geschraubt und hält den Tragriemen.',
+    feats: ['Vier Schraubpunkte, Schrauben sind dabei', 'Tragriemen und Messgerät sind nicht dabei', 'Grosse Öffnung in der Mitte', 'Aus PETG-CF in Schwarz, mit Carbonfasern verstärkt'] }
+];
+
+/* ================= 3D-Bühne (WebGL, Masse in Millimetern, Z zeigt nach oben) ================= */
+let rot = .5, grow = 1;
+let part = null;                                    // Kundendatei: { v, n, dims, volume, area }
+let vase = null, vaseP = -1;
+const PLATE = 256;                                  // Bauraum des Druckers
+const hexRgb = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
+
+const VERT = `#version 300 es
+layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in float ao;
+uniform mat4 uVP, uLP, uM; uniform float uShift, uOff;
+out vec3 vP, vO, vN; out vec4 vS; out float vA;
+void main() {
+  vec4 w = uM * vec4(p, 1.); vP = w.xyz; vO = p; vN = mat3(uM) * n; vA = ao;
+  vS = uLP * vec4(w.xyz + normalize(vN) * uOff, 1.);
+  gl_Position = uVP * w; gl_Position.x += uShift * gl_Position.w;
+}`;
+const DEPTH = `#version 300 es
+precision highp float; in vec3 vO; uniform float uClip;
+void main() { if (vO.z > uClip) discard; }`;
+const FRAG = `#version 300 es
+precision highp float; precision highp sampler2DShadow;
+in vec3 vP, vO, vN; in vec4 vS; in float vA; out vec4 o;
+uniform vec3 uEye, uL, uCol; uniform float uClip, uLayer, uF; uniform int uKind; uniform sampler2DShadow uMap;
+float shadow() {
+  vec3 q = vS.xyz / vS.w * .5 + .5;
+  if (q.x < 0. || q.x > 1. || q.y < 0. || q.y > 1. || q.z > 1.) return 1.;
+  float a = 6.283 * fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))), s = 0.;
+  for (int i = 0; i < 20; i++) { float r = sqrt((float(i) + .5) / 20.) * .013, t = a + float(i) * 2.39996; s += texture(uMap, vec3(q.xy + r * vec2(cos(t), sin(t)), q.z)); }
+  return s / 20.;
+}
+void main() {
+  vec3 V = normalize(uEye - vP), N = normalize(vN), c;
+  float sh = shadow(), al = 1.;
+  if (uKind == 1) {                                 // Bauplatte
+    vec2 g = abs(fract(vO.xy / 32. - .5) - .5) / fwidth(vO.xy / 32.);
+    float line = (1. - min(min(g.x, g.y), 1.)) * step(.5, N.z), d = length(vP.xy);
+    vec3 base = mix(uCol, uCol * 1.75, line * .55);
+    float key = max(dot(N, uL), 0.);
+    c = base * (.42 + 1.15 * key * mix(.12, 1., sh));
+    al = 1. - smoothstep(uF * 1.05, uF * 2.1, d);
+  } else {
+    if (vO.z > uClip) discard;
+    if (dot(N, V) < 0.) N = -N;
+    float k = vO.z / uLayer, fw = fwidth(k), vis = (1. - smoothstep(.3, .8, fw)) * (1. - abs(N.z)) * float(uKind == 0);
+    N = normalize(N + vec3(0., 0., .24 * sin(6.2832 * k) * vis));
+    float dl = max(dot(N, uL), 0.) * sh;
+    vec3 H = normalize(uL + V), F = normalize(vec3(-.75, -.25, .3));
+    vec3 amb = mix(vec3(.13, .2, .17), vec3(.5, .56, .54), N.z * .5 + .5) * vA;
+    float fres = pow(1. - max(dot(N, V), 0.), 4.);
+    c = uCol * (amb + vec3(1.5, 1.45, 1.36) * dl + vec3(.16, .24, .21) * max(dot(N, F), 0.) * vA);
+    c *= 1. - .16 * vis * (.5 + .5 * cos(6.2832 * k));
+    c += vec3(1.) * pow(max(dot(N, H), 0.), 38.) * .16 * sh + vec3(.3, .5, .42) * fres * .3 * vA;
+  }
+  c = c / (1. + max(c - .72, 0.) * .75);
+  o = vec4(pow(c, vec3(1. / 2.2)) * al, al);
+}`;
+
+// Matrizen, spaltenweise
+const mul = (a, b) => { const r = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) r[i * 4 + j] += a[k * 4 + j] * b[i * 4 + k]; return r; };
+const norm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function look(e, t) { const f = norm(e.map((x, i) => x - t[i])), s = norm(cross([0, 0, 1], f)), u = cross(f, s); return [s[0], u[0], f[0], 0, s[1], u[1], f[1], 0, s[2], u[2], f[2], 0, -dot3(s, e), -dot3(u, e), -dot3(f, e), 1]; }
+const persp = (t, asp, n, f) => [1 / (t * asp), 0, 0, 0, 0, 1 / t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0];
+const ortho = (r, n, f) => [1 / r, 0, 0, 0, 0, 1 / r, 0, 0, 0, 0, 2 / (n - f), 0, 0, 0, (f + n) / (n - f), 1];
+const turn = (a, x = 0, y = 0, z = 0, s = 1) => [Math.cos(a) * s, Math.sin(a) * s, 0, 0, -Math.sin(a) * s, Math.cos(a) * s, 0, 0, 0, 0, s, 0, x, y, z, 1];
+
+// Vase mit Aussen- und Innenwand
+function makeVase(p) {
+  const s = p / 100, H = 72 + 113 * s, R = 25 + 33 * s, A = 216, T = 80, W = 2.2, v = [], ix = [];
+  const at = (t, a, d) => { const r = R * (.7 + .38 * Math.sin(t * 3.5 + .2) - .12 * t) * (1 + .075 * Math.cos(12 * (a + t * 1.15))) - d; return [Math.cos(a) * r, Math.sin(a) * r, t * H]; };
+  const wall = (d, sign) => {
+    const o = v.length / 7;
+    for (let i = 0; i <= T; i++) for (let j = 0; j <= A; j++) {
+      const t = i / T, a = j / A * Math.PI * 2, q = at(t, a, d), e = .002;
+      const x = at(t, a + e, d), y = at(t + e, a, d), n = norm(cross(x.map((k, m) => k - q[m]), y.map((k, m) => k - q[m]))).map(k => k * sign);
+      const rib = .5 + .5 * Math.cos(12 * (a + t * 1.15));
+      v.push(...q, ...n, sign > 0 ? (.62 + .38 * Math.min(1, t * 5)) * (.72 + .28 * rib) : .12 + .75 * t ** 5);
+    }
+    for (let i = 0; i < T; i++) for (let j = 0; j < A; j++) { const k = o + i * (A + 1) + j, u = k + A + 1; ix.push(k, k + 1, u, k + 1, u + 1, u); }
+  };
+  wall(0, 1); wall(W, -1);
+  let o = v.length / 7;                             // Rand oben
+  for (let j = 0; j <= A; j++) { const a = j / A * Math.PI * 2; v.push(...at(1, a, 0), 0, 0, 1, 1, ...at(1, a, W), 0, 0, 1, 1); }
+  for (let j = 0; j < A; j++) { const k = o + j * 2; ix.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
+  o = v.length / 7; v.push(0, 0, 1.5, 0, 0, 1, .15);  // Boden
+  for (let j = 0; j <= A; j++) { const q = at(0, j / A * Math.PI * 2, W); v.push(q[0], q[1], 1.5, 0, 0, 1, .15); }
+  for (let j = 0; j < A; j++) ix.push(o, o + 1 + j, o + 2 + j);
+  return { v: new Float32Array(v), ix: new Uint32Array(ix), dims: [R * 2.1, R * 2.1, H] };
+}
+function box(x, y, z0, z1, X = x, Y = y) {          // unten x/y, oben X/Y (halbe Breiten)
+  const P = [[-x, -y, z0], [x, -y, z0], [x, y, z0], [-x, y, z0], [-X, -Y, z1], [X, -Y, z1], [X, Y, z1], [-X, Y, z1]], v = [];
+  [[4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]].forEach(q => {
+    const [a, b, c, d] = q.map(i => P[i]), n = norm(cross(b.map((k, i) => k - a[i]), d.map((k, i) => k - a[i])));
+    [a, b, c, a, c, d].forEach(k => v.push(...k, ...n, 1));
+  });
+  return { v: new Float32Array(v) };
+}
+const PLATE_MESH = box(PLATE / 2, PLATE / 2, -5, -.06), TIP = box(1, 1, .3, 8, 5, 5), HEAD = box(11, 9, 8, 30);
+
+class Stage {
+  constructor(cv) { this.cv = cv; cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { this.start(); redraw(); }); this.start(); }
+  start() {
+    const g = this.gl = this.cv.getContext('webgl2', { antialias: true, alpha: true });
+    this.cv.parentNode.classList.toggle('no-gl', !g);
+    if (!g) return;
+    const prog = (vs, fs) => { const p = g.createProgram(); [[g.VERTEX_SHADER, vs], [g.FRAGMENT_SHADER, fs]].forEach(([t, s]) => { const h = g.createShader(t); g.shaderSource(h, s); g.compileShader(h); if (!g.getShaderParameter(h, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(h)); g.attachShader(p, h); }); g.linkProgram(p); const u = {}; return { p, u: n => n in u ? u[n] : (u[n] = g.getUniformLocation(p, n)) }; };
+    this.main = prog(VERT, FRAG); this.depth = prog(VERT, DEPTH);
+    this.plate = this.upload(PLATE_MESH); this.tip = this.upload(TIP); this.head = this.upload(HEAD); this.mesh = null; this.src = null;
+    this.map = g.createTexture(); g.bindTexture(g.TEXTURE_2D, this.map);
+    g.texStorage2D(g.TEXTURE_2D, 1, g.DEPTH_COMPONENT24, 2048, 2048);
+    [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_COMPARE_MODE, g.COMPARE_REF_TO_TEXTURE]].forEach(([k, v]) => g.texParameteri(g.TEXTURE_2D, k, v));
+    this.fbo = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, this.fbo);
+    g.framebufferTexture2D(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.TEXTURE_2D, this.map, 0);
+    g.enable(g.DEPTH_TEST); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+  }
+  upload(m) {
+    const g = this.gl, vao = g.createVertexArray(), b = g.createBuffer(); g.bindVertexArray(vao);
+    g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, m.v, g.STATIC_DRAW);
+    [[0, 3, 0], [1, 3, 12], [2, 1, 24]].forEach(([l, n, o]) => { g.enableVertexAttribArray(l); g.vertexAttribPointer(l, n, g.FLOAT, false, 28, o); });
+    let e = null; if (m.ix) { e = g.createBuffer(); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, e); g.bufferData(g.ELEMENT_ARRAY_BUFFER, m.ix, g.STATIC_DRAW); }
+    g.bindVertexArray(null);
+    return { vao, b, e, n: m.ix ? m.ix.length : m.v.length / 7 };
+  }
+  draw(obj) {
+    const g = this.gl, cv = this.cv, w = cv.clientWidth, h = cv.clientHeight;
+    if (!g || g.isContextLost() || !w || !h) return;
+    const dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(w * dpr), Hh = Math.round(h * dpr);
+    if (cv.width !== W || cv.height !== Hh) { cv.width = W; cv.height = Hh; }
+    if (this.src !== obj) { if (this.mesh) { g.deleteVertexArray(this.mesh.vao); g.deleteBuffer(this.mesh.b); if (this.mesh.e) g.deleteBuffer(this.mesh.e); } this.mesh = this.upload(obj); this.src = obj; }
+    // Ausschnitt: das Teil füllt die Bühne, die Vase wächst sichtbar mit
+    const [dx, dy, H] = obj.dims, diag = Math.hypot(dx, dy), own = obj === part, wide = cv.id === 'heroCanvas' && innerWidth > 960;
+    const F = own ? Math.max(H, diag * .8, 8) : H * .5 + 92, flat = Math.min(1, H / F);
+    const el = .68 - .36 * flat, tan = Math.tan(.21), asp = w / h, use = wide ? asp * .52 : asp;
+    const dist = Math.max(F * .5 * 1.5 / tan, (own ? diag : F * .72) * .5 * 1.2 / (tan * use));
+    const tgt = [0, 0, H * .5 - F * (own ? .02 : .05)], eye = [0, -Math.cos(el) * dist, Math.sin(el) * dist + tgt[2]];
+    const VP = mul(persp(tan, asp, dist * .05, dist * 4 + 900), look(eye, tgt));
+    const L = norm([.62, -.5, .95]), S = Math.max(diag * .62, H * .75) * 1.25, c = [0, 0, H * .5];
+    const LP = mul(ortho(S, .1, S * 6), look(L.map((x, i) => c[i] + x * S * 3), c));
+    const M = turn(rot), clip = grow < 1 ? grow * H : 1e9, layer = Math.max(own ? .2 : 1.5, H / 95);
+    const run = (m, mat) => { g.uniformMatrix4fv(cur.u('uM'), false, mat); g.bindVertexArray(m.vao); m.e ? g.drawElements(g.TRIANGLES, m.n, g.UNSIGNED_INT, 0) : g.drawArrays(g.TRIANGLES, 0, m.n); };
+    let cur = this.depth;
+    g.bindFramebuffer(g.FRAMEBUFFER, this.fbo); g.viewport(0, 0, 2048, 2048); g.clear(g.DEPTH_BUFFER_BIT); g.disable(g.BLEND);
+    g.useProgram(cur.p); g.uniformMatrix4fv(cur.u('uVP'), false, LP); g.uniform1f(cur.u('uShift'), 0); g.uniform1f(cur.u('uClip'), clip);
+    g.enable(g.POLYGON_OFFSET_FILL); g.polygonOffset(2.5, 4); run(this.mesh, M); g.disable(g.POLYGON_OFFSET_FILL);
+    cur = this.main;
+    g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, W, Hh); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.enable(g.BLEND);
+    g.useProgram(cur.p); g.bindTexture(g.TEXTURE_2D, this.map);
+    g.uniformMatrix4fv(cur.u('uVP'), false, VP); g.uniformMatrix4fv(cur.u('uLP'), false, LP);
+    g.uniform3fv(cur.u('uEye'), eye); g.uniform3fv(cur.u('uL'), L);
+    g.uniform1f(cur.u('uShift'), wide ? .43 : 0); g.uniform1f(cur.u('uOff'), S * .006); g.uniform1f(cur.u('uLayer'), layer); g.uniform1f(cur.u('uF'), F);
+    const paint = (kind, col, cl) => { g.uniform1i(cur.u('uKind'), kind); g.uniform3fv(cur.u('uCol'), col); g.uniform1f(cur.u('uClip'), cl); };
+    paint(1, [.012, .098, .068], 1e9); run(this.plate, M);
+    paint(0, hexRgb(COLORS[state.color] || '#b9c0c7'), clip); run(this.mesh, M);
+    if (grow < 1) {                                 // Düse nur während des Druckens
+      const a = grow * 70, s = F / 170, x = Math.cos(a) * dx * .36, y = Math.sin(a * (own ? 1.37 : 1)) * dy * .36, N = turn(0, x * Math.cos(rot) - y * Math.sin(rot), x * Math.sin(rot) + y * Math.cos(rot), clip, s);
+      paint(2, [.6, .33, .09], 1e9); run(this.tip, N); paint(2, [.1, .115, .12], 1e9); run(this.head, N);
+    }
+  }
+}
+const stages = {};
+const showPart = () => part && state.mode === 'druck' ? part : null;
+function drawAll() {
+  let o = showPart();
+  if (!o) { if (vaseP !== state.p) { vase = makeVase(state.p); vaseP = state.p; } o = vase; }
+  ['heroCanvas', 'sideCanvas'].forEach(id => { const cv = $(id); if (!cv.clientWidth) return; (stages[id] = stages[id] || new Stage(cv)).draw(o); });
+}
+let queued = false;
+function redraw() { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; drawAll(); }); }
+// Das Teil wird einmal Schicht für Schicht gedruckt
+let printing = 0;
+function printOnce() {
+  const id = ++printing;
+  if (calm || document.hidden) { grow = 1; return redraw(); }
+  const t0 = performance.now(), dur = 2400, r0 = rot;
+  (function step(t) {
+    if (id !== printing) return;
+    const k = Math.min(1, Math.max(.004, (t - t0) / dur)); grow = k;
+    rot = r0 + .7 * (1 - (1 - k) ** 3); drawAll();
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+function spin(d) {
+  if (calm) { rot += d; return redraw(); }
+  const t0 = performance.now(), r0 = rot;
+  (function step(t) { const k = Math.min(1, Math.max(0, (t - t0) / 350)); rot = r0 + d * (1 - (1 - k) ** 3); redraw(); if (k < 1) requestAnimationFrame(step); })(t0);
+}
+['heroCanvas', 'sideCanvas'].forEach(id => {
+  const cv = $(id); let x = null;
+  cv.addEventListener('pointerdown', e => { x = e.clientX; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (x === null) return; rot += (e.clientX - x) / 120; x = e.clientX; redraw(); });
+  ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { x = null; }));
+});
+$$('[data-turn]').forEach(b => b.addEventListener('click', () => spin(Math.PI / 4)));
+addEventListener('resize', () => { redraw(); placeLines(); });
+
+/* ================= STL und 3MF lesen (nur im Browser, nichts wird hochgeladen) ================= */
+const MAX_TRI = 900000;
+function readStl(buf) {
+  const dv = new DataView(buf), n = buf.byteLength >= 84 ? dv.getUint32(80, true) : 0;
+  if (n && 84 + n * 50 <= buf.byteLength) {
+    if (n > MAX_TRI) throw new Error('zu gross');
+    const out = new Float32Array(n * 9);
+    for (let i = 0; i < n; i++) for (let j = 0; j < 9; j++) out[i * 9 + j] = dv.getFloat32(96 + i * 50 + j * 4, true);
+    return out;
+  }
+  const out = [], re = /vertex\s+(\S+)\s+(\S+)\s+(\S+)/g, txt = new TextDecoder().decode(buf); let m;
+  while ((m = re.exec(txt))) out.push(+m[1], +m[2], +m[3]);
+  return new Float32Array(out);
+}
+async function unzip(buf) {
+  const dv = new DataView(buf), out = {}; let e = buf.byteLength - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('kein ZIP');
+  let p = dv.getUint32(e + 16, true);
+  for (let i = dv.getUint16(e + 10, true); i > 0; i--) {
+    const how = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true), full = dv.getUint32(p + 24, true), nl = dv.getUint16(p + 28, true), at = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(new Uint8Array(buf, p + 46, nl));
+    if (/\.model$/i.test(name)) {
+      if (full > 3e8) throw new Error('zu gross');
+      const s = at + 30 + dv.getUint16(at + 26, true) + dv.getUint16(at + 28, true), raw = new Blob([new Uint8Array(buf, s, size)]);
+      out['/' + name.replace(/^\//, '')] = await new Response(how ? raw.stream().pipeThrough(new DecompressionStream('deflate-raw')) : raw).text();
+    }
+    p += 46 + nl + dv.getUint16(p + 30, true) + dv.getUint16(p + 32, true);
+  }
+  return out;
+}
+async function read3mf(buf) {
+  const files = await unzip(buf), root = Object.keys(files).find(k => /3dmodel\.model$/i.test(k)) || Object.keys(files)[0];
+  if (!root) throw new Error('kein Modell');
+  const attr = (s, n) => { const m = s.match(new RegExp('(?:^|[\\s:])' + n + '\\s*=\\s*["\']([^"\']*)["\']')); return m ? m[1] : ''; };
+  const mat = s => { const a = s ? s.trim().split(/\s+/).map(Number) : []; return a.length === 12 ? a : [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]; };
+  const chain = (a, b) => { const r = []; for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) r.push(a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j] + (i === 3 ? b[9 + j] : 0)); return r; };
+  const objs = {}, out = [];
+  Object.entries(files).forEach(([path, txt]) => { for (const m of txt.matchAll(/<(?:\w+:)?object\b([^>]*)>([\s\S]*?)<\/(?:\w+:)?object>/g)) objs[path + '#' + attr(m[1], 'id')] = m[2]; });
+  const cache = {};
+  const mesh = key => cache[key] || (cache[key] = (() => {
+    const v = [], t = [], s = objs[key];
+    for (const m of s.matchAll(/<(?:\w+:)?vertex\b([^>]*)>/g)) v.push(+attr(m[1], 'x'), +attr(m[1], 'y'), +attr(m[1], 'z'));
+    for (const m of s.matchAll(/<(?:\w+:)?triangle\b([^>]*)>/g)) t.push(+attr(m[1], 'v1'), +attr(m[1], 'v2'), +attr(m[1], 'v3'));
+    return { v, t };
+  })());
+  const add = (path, id, M, depth) => {
+    const key = path + '#' + id; if (!(key in objs) || depth > 8) return;
+    const { v, t } = mesh(key);
+    if (out.length / 9 + t.length / 3 > MAX_TRI) throw new Error('zu gross');
+    for (const i of t) { const x = v[i * 3], y = v[i * 3 + 1], z = v[i * 3 + 2]; for (let j = 0; j < 3; j++) out.push(x * M[j] + y * M[3 + j] + z * M[6 + j] + M[9 + j]); }
+    for (const m of objs[key].matchAll(/<(?:\w+:)?component\b([^>]*)>/g)) add(attr(m[1], 'path') || path, attr(m[1], 'objectid'), chain(mat(attr(m[1], 'transform')), M), depth + 1);
+  };
+  const txt = files[root], build = txt.slice(txt.search(/<(?:\w+:)?build\b/));
+  for (const m of build.matchAll(/<(?:\w+:)?item\b([^>]*)>/g)) if (attr(m[1], 'printable') !== '0') add(attr(m[1], 'path') || root, attr(m[1], 'objectid'), mat(attr(m[1], 'transform')), 0);
+  const unit = { micron: .001, centimeter: 10, inch: 25.4, foot: 304.8, meter: 1000 }[attr((txt.match(/<(?:\w+:)?model\b([^>]*)>/) || ['', ''])[1], 'unit')] || 1;
+  return Float32Array.from(out, x => x * unit);
+}
+// Auf die Platte stellen, Normalen, Volumen und Oberfläche berechnen
+function prepare(t) {
+  const n = Math.floor(t.length / 9), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+  if (!n) throw new Error('leer');
+  for (let i = 0; i < n * 9; i++) { const k = i % 3, x = t[i]; if (!Number.isFinite(x)) throw new Error('defekt'); if (x < lo[k]) lo[k] = x; if (x > hi[k]) hi[k] = x; }
+  const off = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]], v = new Float32Array(n * 21); let vol = 0, area = 0;
+  for (let i = 0; i < n; i++) {
+    const p = []; for (let j = 0; j < 9; j++) p.push(t[i * 9 + j] - off[j % 3]);
+    const ux = p[3] - p[0], uy = p[4] - p[1], uz = p[5] - p[2], wx = p[6] - p[0], wy = p[7] - p[1], wz = p[8] - p[2];
+    const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx, l = Math.hypot(nx, ny, nz);
+    vol += (p[0] * nx + p[1] * ny + p[2] * nz) / 6; area += l / 2;
+    for (let j = 0; j < 3; j++) v.set([p[j * 3], p[j * 3 + 1], p[j * 3 + 2], l ? nx / l : 0, l ? ny / l : 0, l ? nz / l : 1, 1], (i * 3 + j) * 7);
+  }
+  return { v, dims: hi.map((x, k) => x - lo[k]), volume: Math.abs(vol) / 1000, area: area / 100 };
+}
+const readModel = async f => { const b = await f.arrayBuffer(); return prepare(/\.3mf$/i.test(f.name) ? await read3mf(b) : readStl(b)); };
+
+/* ================= Preisrechner (Start und Auftrag teilen sich die Werte) ================= */
+const state = { p: 50, g: 100, min: 240, own: false, mat: 'pla', color: 'Weiss', mode: 'druck' };
+const matOf = id => MATERIALS.find(m => m.id === id);
+const lerp = (a, b, t) => a + (b - a) * t;
+const between = (p, a, b, c) => p <= 50 ? lerp(a, b, p / 50) : lerp(b, c, (p - 50) / 50);
+const timeText = min => { const h = Math.floor(min / 60), m = min % 60; return [h ? h + ' h' : '', m || !h ? m + ' min' : ''].filter(Boolean).join(' '); };
+const designHours = () => Math.round(between(+$('design').value, 1, 3, 8) * 2) / 2;
+function priceFor(qty, design) {
+  const k = PREISE[state.mat];
+  const piece = state.g / 1000 * k.kg * CONFIG.ausschuss + state.min / 60 * (CONFIG.strom + k.std);
+  const sum = piece * qty + CONFIG.pauschale + design * CONFIG.konstruktion;
+  return { total: Math.round(Math.max(sum, CONFIG.minimum) * 20) / 20, min: sum < CONFIG.minimum };
+}
+const qtyNow = () => Math.min(100, Math.max(1, parseInt($('qty').value, 10) || 1));
+function setSize(p) {
+  state.p = p; state.own = false;
+  state.g = Math.max(5, Math.round(between(p, 25, 100, 250) / 5) * 5);
+  state.min = Math.round(between(p, 1.5, 4, 9) * 60 / 5) * 5;
+  $('g').value = state.g; $('h').value = Math.floor(state.min / 60); $('m').value = state.min % 60;
+}
+// Gewicht aus der Datei: Wände und Deckflächen voll, innen 15 % Füllung
+const DICHTE = { 'pla': 1.24, 'petg': 1.27, 'asa': 1.07, 'pla-cf': 1.22, 'petg-cf': 1.25, 'abs-gf': 1.08, 'pa6-cf': 1.09 };
+const sizeText = o => o.dims.map(x => x < 10 ? x.toFixed(1).replace('.', ',') : Math.round(x)).join(' × ') + ' mm';
+function weigh() {
+  const o = showPart(); if (!o) return setSize(state.p);
+  const wall = Math.min(o.volume, o.area * .084);
+  state.own = false;
+  state.g = Math.max(1, Math.round((wall + (o.volume - wall) * .15) * DICHTE[state.mat]));
+  state.min = Math.round((40 + 2 * state.g) / 5) * 5;
+  $('g').value = state.g; $('h').value = Math.floor(state.min / 60); $('m').value = state.min % 60;
+}
+function setMat(id) {
+  state.mat = id;
+  if (showPart() && !state.own) weigh();
+  const list = matOf(id).colors;
+  if (!list.includes(state.color)) state.color = list[0];
+  $('color').innerHTML = list.map(c => '<option>' + c + '</option>').join('');
+}
+function update() {
+  const m = matOf(state.mat), k = state.mode === 'konstruktion', d = k ? designHours() : 0, q = qtyNow();
+  $$('[data-range]').forEach(r => { r.value = state.p; r.style.setProperty('--pct', state.p + '%'); r.setAttribute('aria-valuetext', state.g + ' Gramm, ' + timeText(state.min)); });
+  $$('[data-size]').forEach(e => { e.textContent = (state.own ? '' : 'ca. ') + state.g + ' g, ' + timeText(state.min); });
+  $$('[data-mat]').forEach(e => { e.value = state.mat; });
+  const o = showPart();
+  $$('[data-sizebox]').forEach(e => { e.hidden = !!o; });
+  $$('[data-partbox]').forEach(e => { e.hidden = !o; });
+  if (o) {
+    const max = Math.max(...o.dims);
+    $$('[data-partname]').forEach(e => { e.textContent = model.name; });
+    $$('[data-partdims]').forEach(e => { e.textContent = sizeText(o); });
+    $$('[data-parthint]').forEach(e => { e.textContent = max > PLATE ? 'Grösser als mein Bauraum von 256 mm. Schick es trotzdem, ich prüfe, was möglich ist.' : max < 5 ? 'Sehr klein. Ist die Datei in Millimetern gezeichnet?' : ''; });
+  }
+  $('color').value = state.color;
+  $$('[data-colname]').forEach(e => { e.textContent = state.color; });
+  $$('[data-dots]').forEach(e => { e.innerHTML = m.colors.filter(c => COLORS[c]).map(c => '<button type="button" class="dot" style="--c:' + COLORS[c] + '" data-c="' + c + '" aria-label="' + c + '" aria-pressed="' + (c === state.color) + '"></button>').join(''); });
+  $$('[data-price]').forEach(e => { e.textContent = chf(priceFor(1, 0).total); });
+  const pr = priceFor(q, d);
+  $$('[data-total]').forEach(e => { e.textContent = chf(pr.total); });
+  $('priceSum').textContent = q + ' Stück in ' + m.name + (k ? ', inklusive ' + String(d).replace('.', ',') + ' h Konstruktion' : '') + (pr.min ? '. Das ist der Mindestbetrag.' : '.') + (o && !state.own ? ' Gewicht und Zeit sind aus deiner Datei geschätzt, mit 15 % Füllung.' : '') + ' Den definitiven Preis nenne ich dir nach der Prüfung.';
+  $('matHint').innerHTML = esc(m.tagline) + ', hitzebeständig bis ' + esc(m.heat) + '. <a href="#material/' + m.id + '">Mehr zu ' + m.name + '</a>';
+  $('design').style.setProperty('--pct', $('design').value + '%');
+  $('designInfo').textContent = 'ca. ' + String(designHours()).replace('.', ',') + ' h, CHF ' + designHours() * CONFIG.konstruktion;
+  redraw();
+}
+$$('[data-mat]').forEach(s => { s.innerHTML = MATERIALS.map(m => '<option value="' + m.id + '">' + m.name + (s.id === 'mat' ? ' (' + PREISE[m.id].zusatz + ')' : '') + '</option>').join(''); s.addEventListener('change', () => { setMat(s.value); update(); }); });
+$$('[data-range]').forEach(r => r.addEventListener('input', () => { setSize(+r.value); update(); }));
+$('color').addEventListener('change', () => { state.color = $('color').value; update(); });
+$$('[data-dots]').forEach(e => e.addEventListener('click', ev => { const b = ev.target.closest('.dot'); if (!b) return; state.color = b.dataset.c; update(); const n = e.querySelector('[data-c="' + state.color + '"]'); if (n) n.focus(); }));
+['g', 'h', 'm'].forEach(id => $(id).addEventListener('input', () => {
+  const n = x => Math.max(0, parseFloat($(x).value) || 0);
+  state.own = true; state.g = Math.round(n('g')); state.min = Math.round(n('h') * 60 + n('m'));
+  // Regler und Teil folgen dem eingegebenen Gewicht
+  if (!showPart()) state.p = Math.round(Math.min(100, Math.max(0, state.g <= 100 ? (state.g - 25) / 75 * 50 : 50 + (state.g - 100) / 150 * 50)));
+  update();
+}));
+$('qty').addEventListener('input', update);
+$('design').addEventListener('input', update);
+
+/* ================= Auftrag ================= */
+function setMode(mode) {
+  state.mode = mode;
+  const k = mode === 'konstruktion';
+  $$('[name=art]').forEach(r => { r.checked = r.value === mode; });
+  $('modelBox').style.display = k ? 'none' : 'grid';
+  $('ideaBox').hidden = !k;
+  $('idea').required = k;
+  if (part && !state.own) weigh();
+  update();
+}
+$$('[name=art]').forEach(r => r.addEventListener('change', () => setMode(r.value)));
+document.addEventListener('click', e => { const a = e.target.closest('[data-mode]'); if (a) setMode(a.dataset.mode); });
+
+let model = null;
+async function setFile(f) {
+  let bad = '';
+  if (f && !/\.(stl|3mf)$/i.test(f.name)) bad = 'Bitte eine STL- oder 3MF-Datei wählen.';
+  else if (f && f.size > CONFIG.maxMB * 1048576) bad = 'Die Datei ist grösser als 10 MB. Schick mir stattdessen einen Link, zum Beispiel zu deiner Cloud.';
+  model = f && !bad ? f : null;
+  if (!model) $('file').value = '';
+  $('fileName').textContent = model ? model.name : 'STL- oder 3MF-Datei auswählen';
+  $('fileInfo').textContent = bad || (model ? (model.size < 1e5 ? Math.ceil(model.size / 1024) + ' KB' : (model.size / 1048576).toFixed(1).replace('.', ',') + ' MB') : 'Eine Datei, höchstens 10 MB');
+  $('fileInfo').classList.toggle('bad', !!bad);
+  $('fileClear').hidden = !model;
+  $('heroFileErr').textContent = bad;
+  const had = part; part = null;
+  if (model) clearErr($('link'));
+  if (!model) { $('file').value = $('heroFile').value = ''; if (had) { setSize(state.p); update(); } return; }
+  const mine = model, size = $('fileInfo').textContent;
+  $('fileInfo').textContent = 'Datei wird gelesen'; setMode('druck');
+  await new Promise(r => setTimeout(r, 30));
+  let o = null; try { o = await readModel(mine); } catch (x) {}
+  if (model !== mine) return;
+  part = o; state.own = false;
+  const no = 'Ohne Vorschau, die Datei wird trotzdem mitgeschickt';
+  $('fileInfo').textContent = size + (o ? ', ' + sizeText(o) : '. ' + no + '.');
+  if (o) { weigh(); update(); printOnce(); } else { setSize(state.p); update(); $('heroFileErr').textContent = mine.name + ': ' + no + '.'; }
+}
+$('file').addEventListener('change', () => setFile($('file').files[0]));
+$('heroFile').addEventListener('change', () => setFile($('heroFile').files[0]));
+$$('[data-partclear], #fileClear').forEach(b => b.addEventListener('click', () => setFile(null)));
+['drop', 'heroDrop'].forEach(id => {
+  const z = $(id);
+  ['dragenter', 'dragover'].forEach(n => z.addEventListener(n, e => { e.preventDefault(); z.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(n => z.addEventListener(n, e => { e.preventDefault(); z.classList.remove('over'); }));
+  z.addEventListener('drop', e => { if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); });
+});
+
+/* ================= Konto (Firebase) =================
+   Die Konfiguration ist öffentlich gedacht, der Schutz kommt aus den Firestore-Regeln.
+   Der App-Name 'shop' trennt die Anmeldung von der Rechnungsapp, die auf derselben Adresse liegt. */
+const FB_CONFIG = {
+  apiKey: "AIzaSyBL2a-1a1KAJCA2X14YrTqarr-FbKlTnWM",
+  authDomain: "rechnung-und-projekte.firebaseapp.com",
+  projectId: "rechnung-und-projekte",
+  storageBucket: "rechnung-und-projekte.firebasestorage.app",
+  messagingSenderId: "1068992303505",
+  appId: "1:1068992303505:web:a1308f5c0ee49b882eca30"
+};
+const FB_URL = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-';
+const STUECK = 900000;                               // Dateien werden in Stücken gespeichert, ein Dokument fasst 1 MB
+const STAND = {
+  neu: ['Eingegangen', 1, 'Ich schaue es mir an und melde mich.'],
+  offerte: ['Offerte offen', 2, 'Schau dir die Offerte an und gib mir Bescheid.'],
+  bestaetigt: ['Bestätigt', 2, 'Der Auftrag ist eingeplant.'],
+  druck: ['In Druck', 3, 'Dein Teil wird gerade gedruckt.'],
+  bereit: ['Bereit zum Abholen', 4, 'Melde dich für einen Termin in Ziefen.'],
+  versendet: ['Versendet', 4, 'Das Paket ist unterwegs zu dir.'],
+  fertig: ['Abgeschlossen', 5, 'Danke für deinen Auftrag.'],
+  storniert: ['Storniert', 0, 'Dieser Auftrag wird nicht ausgeführt.']
+};
+let fb = null, nutzer = null, profil = null, auftraege = null, listeAus = null, zurueck = null, legtAn = false;
+const bereit = () => !!(nutzer && nutzer.emailVerified && profil);
+const ortText = p => p.strasse + ', ' + p.plz + ' ' + p.ort;
+
+async function fbLaden() {
+  $('kNochmal').hidden = true; $('kLadenText').textContent = 'Konto wird geladen';
+  try {
+    const [a, u, s] = await Promise.all(['app.js', 'auth.js', 'firestore.js'].map(n => import(FB_URL + n)));
+    const app = a.initializeApp(FB_CONFIG, 'shop'), auth = u.getAuth(app);
+    auth.languageCode = 'de';
+    fb = { auth, db: s.getFirestore(app), u, s };
+    u.onAuthStateChanged(auth, angemeldet);
+  } catch (x) { $('kLadenText').textContent = 'Das Konto lässt sich gerade nicht laden. Prüfe deine Internetverbindung.'; $('kNochmal').hidden = false; }
+}
+$('kNochmal').addEventListener('click', () => location.reload());
+
+async function angemeldet(n) {
+  nutzer = n; profil = null; auftraege = null;
+  if (listeAus) { listeAus(); listeAus = null; }
+  if (n && !legtAn) {
+    try {
+      if (!n.emailVerified) { await n.reload(); if (n.emailVerified) await n.getIdToken(true); }
+      const d = await fb.s.getDoc(fb.s.doc(fb.db, 'shopKunden', n.uid));
+      if (nutzer !== n) return;
+      profil = d.exists() ? d.data() : null;
+    } catch (x) { $('kLadenText').textContent = 'Deine Angaben lassen sich gerade nicht laden. Prüfe deine Internetverbindung.'; $('kNochmal').hidden = false; kTeil('kLaden'); return; }
+    hoeren();
+  }
+  kZeigen();
+}
+function hoeren() {
+  if (listeAus || !bereit()) return;
+  const { s, db } = fb, zeit = a => a.erstellt ? a.erstellt.toMillis() : Date.now();
+  listeAus = s.onSnapshot(s.query(s.collection(db, 'shopAuftraege'), s.where('uid', '==', nutzer.uid)),
+    q => { auftraege = q.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => zeit(b) - zeit(a)); listeZeigen(); },
+    () => { $('kListe').innerHTML = '<p class="err">Deine Aufträge lassen sich gerade nicht laden. Lade die Seite neu.</p>'; });
+}
+
+/* Ansichten im Konto */
+function kTeil(id) { ['kLaden', 'kLogin', 'kNeu', 'kPruefen', 'kStart'].forEach(k => { $(k).hidden = k !== id; }); }
+function kFokus(id) { const h = $(id).querySelector('h2'); if (h && !$('konto').hidden) { scrollTo(0, 0); h.focus({ preventScroll: true }); } }
+function kZeigen() {
+  werZeigen();
+  if (legtAn) return;
+  if (!nutzer) kTeil($('kNeu').hidden ? 'kLogin' : 'kNeu');
+  else if (!profil) angabenForm();
+  else if (!nutzer.emailVerified) { $('kPruefMail').textContent = nutzer.email; kTeil('kPruefen'); }
+  else {
+    $('kAngaben').innerHTML = [profil.name, profil.firma, profil.strasse, profil.plz + ' ' + profil.ort, profil.tel, profil.email].filter(Boolean).map(esc).join('<br>');
+    kTeil('kStart'); listeZeigen(); weiter();
+  }
+}
+// Kontoangaben im Formular für Auftrag und Warenkorb
+function werZeigen() {
+  $$('[data-wer]').forEach(e => {
+    e.innerHTML = bereit()
+      ? '<b style="font-weight:600">' + esc(profil.name) + '</b><span class="adr">' + esc(ortText(profil)) + '<br>' + esc(profil.tel) + ', ' + esc(profil.email) + '</span><a href="#konto" data-zurueck="' + e.dataset.wer + '">Angaben ändern</a>'
+      : '<p>Dafür brauchst du ein Konto. Dort siehst du jederzeit, wie es um deinen Auftrag steht.</p><button type="button" class="btn btn-line" data-zurueck="' + e.dataset.wer + '">Anmelden oder Konto erstellen</button>';
+  });
+  $('orderSend').textContent = bereit() ? 'Anfrage schicken' : 'Weiter zur Anmeldung';
+  ['orderForm', 'cartForm'].forEach(f => $(f).applyDelivery());
+}
+function zumKonto(von) {
+  zurueck = von;
+  if ($('cart').open) closeCart(() => { location.hash = '#konto'; }); else location.hash = '#konto';
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-zurueck]'); if (b) { e.preventDefault(); zumKonto(bereit() ? null : b.dataset.zurueck); } });
+// Nach der Anmeldung geht es dort weiter, wo man war
+function weiter() {
+  const z = zurueck; zurueck = null;
+  if (!z || $('konto').hidden) return;
+  if (z === 'cart') addEventListener('hashchange', () => { openCart(); cartView('form'); }, { once: true });
+  location.hash = z === 'cart' ? '#shop' : '#auftrag';
+}
+$$('[data-kteil]').forEach(b => b.addEventListener('click', () => { $('nMail').value = $('nMail').value || $('lMail').value; kTeil(b.dataset.kteil); if (b.dataset.kteil === 'kNeu') neuForm(); kFokus(b.dataset.kteil); }));
+
+/* Anmelden, Konto erstellen, Angaben ändern */
+const FB_TEXT = {
+  'auth/invalid-credential': 'E-Mail oder Passwort stimmt nicht.', 'auth/wrong-password': 'E-Mail oder Passwort stimmt nicht.', 'auth/user-not-found': 'E-Mail oder Passwort stimmt nicht.',
+  'auth/invalid-email': 'Die E-Mail-Adresse stimmt noch nicht ganz.', 'auth/email-already-in-use': 'Für diese E-Mail gibt es schon ein Konto. Melde dich an oder setze das Passwort zurück.',
+  'auth/weak-password': 'Das Passwort ist zu einfach. Nimm mindestens 8 Zeichen.', 'auth/too-many-requests': 'Zu viele Versuche. Warte ein paar Minuten und versuche es noch einmal.',
+  'auth/user-disabled': 'Dieses Konto ist gesperrt. Schreib mir, dann schaue ich es an.'
+};
+const fbText = x => FB_TEXT[x && x.code] || 'Das hat nicht geklappt. Prüfe deine Internetverbindung und versuche es noch einmal.';
+async function mitKnopf(btn, text, tun, err) {
+  const alt = btn.textContent; btn.disabled = true; btn.textContent = text; err.hidden = true;
+  try { await tun(); } catch (x) { showErr(err, esc(fbText(x))); }
+  btn.disabled = false; if (btn.textContent === text) btn.textContent = alt;
+}
+$('kLogin').addEventListener('submit', e => {
+  e.preventDefault(); if (!checkForm(e.target)) return;
+  mitKnopf(e.submitter || e.target.querySelector('.btn-main'), 'Wird geprüft', async () => { await fb.u.signInWithEmailAndPassword(fb.auth, $('lMail').value.trim(), $('lPw').value); $('lPw').value = ''; }, $('lErr'));
+});
+$('lVergessen').addEventListener('click', e => {
+  if (!$('lMail').checkValidity()) return fieldErr($('lMail'), 'Trag zuerst deine E-Mail ein.');
+  mitKnopf(e.target, 'Wird geschickt', async () => { await fb.u.sendPasswordResetEmail(fb.auth, $('lMail').value.trim()); showErr($('lErr'), 'Falls es zu dieser E-Mail ein Konto gibt, ist der Link für ein neues Passwort unterwegs.'); }, $('lErr'));
+});
+function neuForm() {
+  $('kNeuTitel').textContent = $('nSend').textContent = 'Konto erstellen';
+  $$('#kNeu [data-nurneu]').forEach(e => { e.style.display = e.tagName === 'P' ? '' : 'grid'; }); $('nAbbrechen').hidden = true;
+}
+function angabenForm() {
+  const p = profil || {};
+  [['nName', 'name'], ['nFirma', 'firma'], ['nStrasse', 'strasse'], ['nPlz', 'plz'], ['nOrt', 'ort'], ['nTel', 'tel']].forEach(([id, k]) => { $(id).value = p[k] || ''; });
+  $('kNeuTitel').textContent = profil ? 'Angaben ändern' : 'Deine Angaben'; $('nSend').textContent = 'Speichern';
+  $$('#kNeu [data-nurneu]').forEach(e => { e.style.display = 'none'; }); $('nAbbrechen').hidden = !profil;
+  kTeil('kNeu');
+}
+$('kAendern').addEventListener('click', () => { angabenForm(); kFokus('kNeu'); });
+$('nAbbrechen').addEventListener('click', () => { kTeil('kStart'); kFokus('kStart'); });
+$('kNeu').addEventListener('submit', e => {
+  e.preventDefault(); if (!checkForm(e.target)) return;
+  const v = id => $(id).value.trim(), p = { name: v('nName'), firma: v('nFirma'), strasse: v('nStrasse'), plz: v('nPlz'), ort: v('nOrt'), tel: v('nTel') };
+  mitKnopf($('nSend'), 'Wird gespeichert', async () => {
+    const neu = !nutzer, erst = !profil; legtAn = true;
+    try {
+      if (neu) nutzer = (await fb.u.createUserWithEmailAndPassword(fb.auth, v('nMail'), $('nPw').value)).user;
+      p.email = nutzer.email;
+      await fb.s.setDoc(fb.s.doc(fb.db, 'shopKunden', nutzer.uid), p);
+      profil = p; $('nPw').value = '';
+      if (!nutzer.emailVerified && erst) await bestaetigungSchicken();
+    } finally { legtAn = false; if (nutzer) $('nSend').textContent = 'Speichern'; }
+    hoeren(); kZeigen(); kFokus(nutzer.emailVerified ? 'kStart' : 'kPruefen');
+  }, $('nErr'));
+});
+const bestaetigungSchicken = () => fb.u.sendEmailVerification(nutzer, { url: location.origin + location.pathname + '#konto' }).catch(() => {});
+$('kPruefNeu').addEventListener('click', e => mitKnopf(e.target, 'Wird geschickt', async () => { await fb.u.sendEmailVerification(nutzer, { url: location.origin + location.pathname + '#konto' }); showErr($('pErr'), 'Die E-Mail ist unterwegs.'); }, $('pErr')));
+async function pruefen() {
+  await nutzer.reload();
+  if (!nutzer.emailVerified) return false;
+  await nutzer.getIdToken(true); hoeren(); kZeigen(); return true;
+}
+$('kPruefOk').addEventListener('click', e => mitKnopf(e.target, 'Wird geprüft', async () => { if (!await pruefen()) showErr($('pErr'), 'Die E-Mail ist noch nicht bestätigt. Öffne zuerst den Link in der E-Mail.'); }, $('pErr')));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && nutzer && profil && !nutzer.emailVerified) pruefen().catch(() => {}); });
+$$('[data-abmelden]').forEach(b => b.addEventListener('click', async () => { neuForm(); $('kNeu').reset(); $('kNeu').hidden = true; await fb.u.signOut(fb.auth); }));
+
+/* Meine Aufträge */
+const datum = t => { const d = typeof t === 'string' ? new Date(t + 'T12:00') : t && t.toDate ? t.toDate() : new Date(); return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear(); };
+const zeilen = (l, total) => '<ul class="sum">' + l.map(z => '<li><span>' + esc(z.t) + '</span><span class="num">' + chf(+z.b) + '</span></li>').join('') + '<li><b>Total</b><b class="num">CHF ' + chf(+total) + '</b></li></ul>';
+function aufHtml(a, offen) {
+  const [name, schritt, text] = STAND[a.status] || STAND.neu, best = a.art === 'bestellung', q = a.anfrage || {}, o = a.offerte, r = a.rechnung;
+  const titel = best ? a.positionen.map(p => p.q + ' × ' + p.name).join(', ') : (q.art || 'Anfrage') + (a.datei ? ': ' + a.datei.name : '');
+  const alt = o && o.bis && new Date(o.bis + 'T23:59:59') < new Date(), fragt = a.status === 'offerte' && o && !a.antwort && !alt;
+  return '<details class="auf" data-id="' + esc(a.id) + '"' + (offen || fragt ? ' open' : '') + '><summary><b>' + esc(titel) + '</b><span class="stand' + (fragt ? ' frag' : schritt ? '' : ' aus') + '">' + (a.antwort && a.status === 'offerte' ? 'Offerte ' + esc(a.antwort.wert) : name) + '</span><span class="small muted num">' + esc(a.nr) + ', ' + datum(a.erstellt) + '</span>' +
+    '<span class="bar" aria-hidden="true">' + [1, 2, 3, 4, 5].map(i => '<i' + (i <= schritt ? ' class="on"' : '') + '></i>').join('') + '</span></summary><div class="auf-in"><p>' + (a.antwort && a.status === 'offerte' ? 'Danke für deine Antwort. Ich melde mich.' : a.status === 'offerte' && alt ? 'Die Offerte ist abgelaufen. Schreib mir, dann erneuere ich sie.' : text) + '</p>' +
+    (o && !r ? '<h3>Offerte ' + esc(o.nr) + '</h3>' + zeilen(o.zeilen, o.betrag) + (o.bis ? '<p class="small muted">Gültig bis ' + datum(o.bis) + '</p>' : '') +
+      (fragt ? '<div class="ja-nein"><button type="button" class="btn btn-main" data-antwort="angenommen">Offerte annehmen</button><button type="button" class="btn btn-line" data-antwort="abgelehnt">Ablehnen</button></div><p class="small muted">Mit dem Annehmen bestellst du verbindlich zu diesem Preis. Es gelten die <a href="#infos/agb">AGB</a>.</p><div class="err" role="alert" hidden></div>' : '') : '') +
+    (r ? '<h3>Rechnung ' + esc(r.nr) + '</h3>' + zeilen(r.zeilen, r.betrag) + '<p class="small muted">' + (r.bezahlt ? 'Bezahlt, vielen Dank.' : 'Zahlbar bis ' + datum(r.faellig) + '. Die Rechnung bekommst du per E-Mail.') + '</p>' : '') +
+    (!o && !r && best ? zeilen(a.positionen.map(p => ({ t: p.q + ' × ' + p.name + (p.v ? '\n' + p.v : ''), b: p.q * p.preis })), a.total) : '') +
+    (best ? '' : '<dl class="pd-facts">' + Object.entries(q).filter(([k, v]) => v && k !== 'art').map(([k, v]) => '<dt>' + esc(k) + '</dt><dd style="overflow-wrap:anywhere">' + esc(v) + '</dd>').join('') + '</dl>') +
+    '<p class="small muted">' + esc(a.uebergabe) + (a.lieferadresse ? ': ' + esc(a.lieferadresse) : '') + '. Bezahlung: ' + esc(a.zahlung) + '.</p></div></details>';
+}
+function listeZeigen() {
+  if (!auftraege) { $('kListe').innerHTML = '<p class="muted" role="status">Aufträge werden geladen</p>'; return; }
+  const auf = $$('#kListe details[open]').map(d => d.dataset.id);
+  $('kListe').innerHTML = auftraege.length ? auftraege.map(a => aufHtml(a, auf.includes(a.id))).join('')
+    : '<div class="karte"><p>Du hast noch nichts bestellt.</p><div class="ja-nein"><a class="btn btn-main" href="#auftrag">Auftrag anfragen</a><a class="btn btn-line" href="#shop">Zum Shop</a></div></div>';
+}
+$('kListe').addEventListener('click', async e => {
+  const b = e.target.closest('[data-antwort]'); if (!b) return;
+  const box = b.closest('.auf'), err = box.querySelector('.err');
+  box.querySelectorAll('[data-antwort]').forEach(x => { x.disabled = true; }); err.hidden = true;
+  try {
+    await fb.s.updateDoc(fb.s.doc(fb.db, 'shopAuftraege', box.dataset.id), { antwort: { wert: b.dataset.antwort, am: fb.s.serverTimestamp() } });
+    const a = auftraege.find(x => x.id === box.dataset.id);
+    melden({ _subject: 'Offerte ' + a.offerte.nr + ' ' + b.dataset.antwort + ' von ' + profil.name, _replyto: profil.email, Auftrag: a.nr, Offerte: a.offerte.nr, Antwort: b.dataset.antwort, Name: profil.name });
+  } catch (x) { box.querySelectorAll('[data-antwort]').forEach(y => { y.disabled = false; }); showErr(err, esc(fbText(x))); }
+});
+
+/* Auftrag speichern: zuerst in der Datenbank, danach geht die E-Mail an mich */
+const melden = data => send({ _template: 'table', _captcha: 'false', ...data }).catch(() => {});
+async function auftragSpeichern(a, file, schritt) {
+  if (!navigator.onLine) throw new Error('offline');
+  const { s, db } = fb, ref = s.doc(s.collection(db, 'shopAuftraege')), h = new Date(), z = n => String(n).padStart(2, '0');
+  if (file) {
+    const n = Math.ceil(file.size / STUECK);
+    for (let i = 0; i < n; i++) {
+      const teil = new Uint8Array(await file.slice(i * STUECK, (i + 1) * STUECK).arrayBuffer());
+      await s.setDoc(s.doc(ref, 'teile', String(i)), { uid: nutzer.uid, d: s.Bytes.fromUint8Array(teil) });
+      schritt(Math.round((i + 1) / n * 100));
+    }
+    a.datei = { name: file.name.slice(0, 200), groesse: file.size, teile: n };
+  }
+  a.nr = String(h.getFullYear()).slice(2) + z(h.getMonth() + 1) + z(h.getDate()) + '-' + ref.id.replace(/[^A-Za-z0-9]/g, '').slice(0, 4).toUpperCase();
+  await s.setDoc(ref, { uid: nutzer.uid, status: 'neu', erstellt: s.serverTimestamp(), kunde: { ...profil }, ...a });
+  return a.nr;
+}
+
+// Übergabe und Zahlung, in Auftrag und Warenkorb gleich
+[['orderForm', 'pay', 'address'], ['cartForm', 'cPay', 'cAddress']].forEach(([f, pay, adr]) => {
+  const form = $(f), apply = () => {
+    const post = form.querySelector('[data-delivery] input:checked').value === 'Versand', old = $(pay).value;
+    form.querySelector('[data-address]').hidden = !post;
+    $(adr).required = post;
+    if (post && profil && !$(adr).value) $(adr).value = ortText(profil);
+    if (f === 'cartForm') $('cartPost').hidden = !post;
+    const list = ZAHLUNG.filter(z => !(post && z === 'Bar bei Abholung'));
+    $(pay).innerHTML = list.map(z => '<option>' + z + '</option>').join('');
+    if (list.includes(old)) $(pay).value = old;
+  };
+  form.querySelector('[data-delivery]').addEventListener('change', apply); apply();
+  form.applyDelivery = apply;
+});
+
+async function send(data) {
+  const opt = { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) };
+  const res = await fetch(ENDPOINT, opt), out = await res.json();
+  if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'Status ' + res.status);
+}
+const failText = 'Das Senden hat nicht geklappt. Prüfe deine Internetverbindung und versuche es noch einmal, oder schreib mir an <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>. Deine Eingaben bleiben stehen.';
+function showErr(box, html) { box.innerHTML = html; box.hidden = false; }
+// Fehler stehen direkt beim Feld und verschwinden, sobald es stimmt
+function clearErr(el) { const p = $(el.id + '-err'); if (p) p.remove(); el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
+function fieldErr(el, html) {
+  clearErr(el);
+  const p = document.createElement('p'); p.className = 'ferr'; p.id = el.id + '-err'; p.innerHTML = html;
+  (el.closest('label') || el).after(p); el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', p.id);
+}
+const wrong = form => [...form.elements].filter(e => e.id && e.offsetParent && e.willValidate && !e.checkValidity());
+function checkForm(form, extra) {
+  [...form.elements].forEach(e => { if (e.id) clearErr(e); });
+  const bad = wrong(form); bad.forEach(e => fieldErr(e, fieldText(e)));
+  if (extra && !bad.includes(extra[0])) { fieldErr(...extra); bad.unshift(extra[0]); }
+  if (bad[0]) { bad[0].focus({ preventScroll: true }); bad[0].scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); }
+  return !bad.length;
+}
+['orderForm', 'cartForm', 'kLogin', 'kNeu'].forEach(id => ['input', 'change'].forEach(n => $(id).addEventListener(n, e => { const el = e.target; if (el.hasAttribute('aria-invalid') && el.checkValidity()) clearErr(el); })));
+function fieldText(el) {
+  if (el.type === 'checkbox') return 'Bitte bestätige noch das Einverständnis.';
+  const l = document.querySelector('label[for="' + el.id + '"]'), n = l ? l.firstChild.textContent.trim() : 'das Feld';
+  if (el.validity.valueMissing) return 'Es fehlt noch: ' + esc(n) + '.';
+  if (el.type === 'email') return 'Die E-Mail-Adresse stimmt noch nicht ganz.';
+  if (el.type === 'date') return 'Der Wunschtermin ist zu früh. Möglich ist er ab drei Tagen nach heute.';
+  if (el.id === 'nPw') return 'Das Passwort braucht mindestens 8 Zeichen.';
+  if (el.id === 'nPlz') return 'Die Postleitzahl hat vier Ziffern.';
+  if (el.type === 'url') return 'Der Link ist unvollständig. Er beginnt mit https://';
+  return 'Bitte prüfe: ' + esc(n) + '.';
+}
+function setMinDate() {
+  const d = new Date(); d.setDate(d.getDate() + CONFIG.vorlauf);
+  const z = n => String(n).padStart(2, '0');
+  $('date').min = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  $('dateHint').textContent = 'ab ' + d.getDate() + '.' + (d.getMonth() + 1) + '.';
+}
+// Am Handy steht die Vorschau gleich nach der Dateiwahl, nicht erst nach dem Senden-Knopf
+const narrow = matchMedia('(max-width: 960px)'), side = document.querySelector('.side');
+function placeSide() { (narrow.matches ? $('orderForm').querySelector('fieldset') : $('orderForm')).after(side); }
+narrow.addEventListener('change', placeSide); placeSide();
+$('orderForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, err = $('orderErr'), k = state.mode === 'konstruktion';
+  err.hidden = true;
+  if (!checkForm(f, !k && !$('link').value.trim() && !model ? [$('link'), 'Es fehlt noch dein Modell: Füge einen Link ein oder wähle eine Datei.'] : null)) return;
+  if (f.elements._honey.value) return;
+  if (!bereit()) return zumKonto('auftrag');
+  const q = qtyNow(), preis = priceFor(q, k ? designHours() : 0).total, post = $('address').required;
+  const anfrage = {
+    art: k ? 'Konstruktion' : 'Modell drucken',
+    ...(k ? { Beschreibung: $('idea').value.trim(), Aufwand: 'ca. ' + designHours() + ' h' } : { Link: $('link').value.trim(), Datei: model ? model.name : '', Masse: part ? sizeText(part) : '' }),
+    Material: matOf(state.mat).name, Farbe: state.color, Anzahl: String(q), 'Gewicht pro Stück': state.g + ' g', 'Druckzeit pro Stück': timeText(state.min),
+    'Geschätzter Preis': 'CHF ' + chf(preis), Wunschtermin: $('date').value ? datum($('date').value) : '', Bemerkungen: $('notes').value.trim()
+  };
+  const btn = $('orderSend'); btn.disabled = true; btn.textContent = 'Wird geschickt';
+  try {
+    const nr = await auftragSpeichern({ art: 'anfrage', positionen: [], anfrage, total: preis, uebergabe: f.elements.uebergabe.value, lieferadresse: post ? $('address').value.trim() : '', zahlung: $('pay').value, bemerkung: $('notes').value.trim() },
+      k ? null : model, p => { btn.textContent = 'Datei wird geladen, ' + p + ' %'; });
+    melden({ _subject: (k ? 'Neue Konstruktionsanfrage von ' : 'Neuer 3D-Druck Auftrag von ') + profil.name, _replyto: profil.email, Auftrag: nr, Name: profil.name, Email: profil.email, Telefon: profil.tel, Adresse: ortText(profil),
+      ...Object.fromEntries(Object.entries(anfrage).filter(([, v]) => v)), Uebergabe: f.elements.uebergabe.value, ...(post ? { Lieferadresse: $('address').value.trim() } : {}), Bezahlung: $('pay').value, Hinweis: model && !k ? 'Die Datei liegt in der Rechnungsapp im Eingang.' : 'Alle Angaben stehen auch in der Rechnungsapp im Eingang.' });
+    $('orderDoneText').textContent = 'Auftrag ' + nr + '. ' + (k ? 'Ich melde mich per E-Mail bei dir. Auf diese E-Mail kannst du Bilder, Skizzen und Masse schicken.' : 'Ich prüfe dein Modell und mache dir ein Angebot. Den Stand siehst du jederzeit in deinem Konto.');
+    f.reset(); setFile(null); setMode('druck'); f.applyDelivery();
+    $('orderBox').hidden = true; $('orderDone').hidden = false; document.body.classList.remove('on-order');
+    scrollTo(0, 0); $('orderDone').querySelector('h2').focus();
+  } catch (x) { showErr(err, failText); }
+  btn.disabled = false; btn.textContent = 'Anfrage schicken';
+});
+$('orderAgain').addEventListener('click', () => { $('orderDone').hidden = true; $('orderBox').hidden = false; document.body.classList.add('on-order'); redraw(); });
+
+/* ================= Material ================= */
+const RATE = { festigkeit: 'Festigkeit', hitze: 'Hitze', wetter: 'Wetter und UV', detail: 'Feine Details', preis: 'Preisklasse' };
+const WORD = ['', 'sehr gering', 'gering', 'mittel', 'hoch', 'sehr hoch'], COST = ['', 'sehr günstig', 'günstig', 'mittel', 'teuer', 'sehr teuer'];
+const word = (k, v) => (k === 'preis' ? COST : WORD)[v];
+const bar = (k, v) => '<div class="bar' + (k === 'preis' ? ' cost' : '') + '" aria-hidden="true">' + [1, 2, 3, 4, 5].map(i => '<i' + (i <= v ? ' class="on"' : '') + '></i>').join('') + '</div>';
+let shown = 'pla';
+$('finder').innerHTML = GUIDE.map(([t, id]) => '<button type="button" class="chip" data-id="' + id + '" aria-pressed="false">' + esc(t) + '</button>').join('');
+$('tabs').innerHTML = MATERIALS.map(m => '<button type="button" role="tab" id="tab-' + m.id + '" data-id="' + m.id + '" aria-controls="matBody">' + m.name + '</button>').join('') + '<span class="nav-line" id="tabLine"></span>';
+function showMat(id) {
+  const m = matOf(id) || MATERIALS[0]; shown = m.id;
+  const li = a => '<ul>' + a.map(x => '<li><b>' + esc(x[0]) + '.</b> ' + esc(x[1]) + '</li>').join('') + '</ul>';
+  $$('#finder .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === m.id));
+  $$('#tabs button').forEach(b => { const on = b.dataset.id === m.id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  $('matBody').setAttribute('aria-labelledby', 'tab-' + m.id);
+  $('matBody').innerHTML = '<div><h2>' + m.name + '</h2><p class="muted">' + esc(m.tagline) + '</p><div class="mat-intro">' + m.intro.map(p => '<p>' + esc(p) + '</p>').join('') + '</div>' +
+    '<h3>Eigenschaften</h3>' + li(m.props) + '<h3>Gut geeignet für</h3>' + li(m.uses) + '<h3>Weniger geeignet für</h3><ul>' + m.avoid.map(a => '<li>' + esc(a) + '</li>').join('') + '</ul></div>' +
+    '<aside class="glance">' + Object.keys(RATE).map(k => '<div class="rate"><div><span>' + RATE[k] + '</span><span class="muted">' + word(k, m.ratings[k]) + '</span></div>' + bar(k, m.ratings[k]) + '</div>').join('') +
+    '<div><b>Hitzebeständig bis</b><br>' + esc(m.heat) + '</div><div><b>Farben</b><div class="sw">' + m.colors.map(c => '<span>' + (COLORS[c] ? '<i style="--c:' + COLORS[c] + '"></i>' : '') + c + '</span>').join('') + '</div></div>' +
+    '<p>' + esc(m.fazit) + '</p><a class="btn btn-main" href="#auftrag" data-use="' + m.id + '">Mit ' + m.name + ' anfragen</a></aside>';
+  placeLines();
+  const t = $('tab-' + m.id), box = $('tabs'); box.scrollTo({ left: t.offsetLeft - (box.clientWidth - t.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
+}
+document.addEventListener('click', e => { const a = e.target.closest('[data-use]'); if (a) { setMat(a.dataset.use); update(); } });
+$('finder').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { showMat(b.dataset.id); $('matCard').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' }); } });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showMat(b.dataset.id); });
+$('tabs').addEventListener('keydown', e => {
+  const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+  e.preventDefault(); const i = MATERIALS.findIndex(m => m.id === shown), n = MATERIALS[(i + d + MATERIALS.length) % MATERIALS.length];
+  showMat(n.id); $('tab-' + n.id).focus();
+});
+// Hitzetest
+const pct = t => (t - 20) / 120 * 100;
+const byHeat = [...MATERIALS].sort((a, b) => b.heatMin - a.heatMin);
+$('heatList').innerHTML = byHeat.map(m => '<div class="heat-row"><b>' + m.name + '</b><div class="track" style="--g:' + pct(m.heatMin) + '%;--a:' + (m.heatMax ? pct(m.heatMax) : 100) + '%"></div><span data-h="' + m.id + '"></span></div>').join('');
+$('tempPre').innerHTML = [['Spülmaschine', 65], ['Auto im Sommer', 80], ['Motornähe', 110]].map(([t, v]) => '<button type="button" class="chip" data-t="' + v + '">' + t + '</button>').join('');
+function setTemp(t) {
+  $('temp').value = t; $('temp').style.setProperty('--pct', pct(t) + '%'); $('tempVal').textContent = t;
+  $('tempScene').textContent = t <= 25 ? 'Raumtemperatur' : t <= 40 ? 'Heisser Sommertag' : t <= 60 ? 'Heisses Leitungswasser' : t <= 70 ? 'Spülmaschine' : t <= 85 ? 'Armaturenbrett im Sommer' : t <= 100 ? 'Kochendes Wasser' : 'In der Nähe eines Motors';
+  $$('#tempPre .chip').forEach(b => b.setAttribute('aria-pressed', +b.dataset.t === t));
+  $('heatList').style.setProperty('--t', pct(t) + '%');
+  MATERIALS.forEach(m => { const s = t <= m.heatMin ? ['ok', 'hält'] : !m.heatMax ? ['warn', 'je nach Typ'] : t <= m.heatMax ? ['warn', 'grenzwertig'] : ['bad', 'verformt sich']; const e = document.querySelector('[data-h="' + m.id + '"]'); e.className = s[0]; e.textContent = s[1]; });
+}
+$('temp').addEventListener('input', () => setTemp(+$('temp').value));
+$('tempPre').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setTemp(+b.dataset.t); });
+// Vergleich
+let sortKey = '', sortUp = false;
+function compare() {
+  $('cmpHead').innerHTML = '<th scope="col">Material</th>' + Object.keys(RATE).map(k => '<th scope="col" aria-sort="' + (k === sortKey ? (sortUp ? 'ascending' : 'descending') : 'none') + '"><button type="button" data-k="' + k + '">' + RATE[k] + '<span aria-hidden="true">' + (k === sortKey ? (sortUp ? ' ↑' : ' ↓') : '') + '</span></button></th>').join('');
+  const list = [...MATERIALS]; if (sortKey) list.sort((a, b) => (a.ratings[sortKey] - b.ratings[sortKey]) * (sortUp ? 1 : -1));
+  $('cmpBody').innerHTML = list.map(m => '<tr><td><button type="button" class="btn-text" data-id="' + m.id + '">' + m.name + '</button></td>' + Object.keys(RATE).map(k => '<td>' + bar(k, m.ratings[k]) + '<span class="small muted">' + word(k, m.ratings[k]) + '</span></td>').join('') + '</tr>').join('');
+}
+$('cmpHead').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; if (k === sortKey) sortUp = !sortUp; else { sortKey = k; sortUp = k === 'preis'; } compare(); $('cmpHead').querySelector('[data-k="' + k + '"]').focus(); });
+$('cmpBody').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { showMat(b.dataset.id); $('matCard').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); $('tab-' + b.dataset.id).focus({ preventScroll: true }); } });
+
+/* ================= Shop ================= */
+const pick = {}; PRODUCTS.forEach(p => { pick[p.id] = { q: 1, o: 0 }; });
+const priceOf = p => p.options ? p.options[pick[p.id].o].price : p.price;
+const fromPrice = p => (p.options && p.options.some(o => o.price > p.options[0].price) ? 'ab ' : '') + 'CHF ' + chf(p.options ? p.options[0].price : p.price);
+const tile = (p, inner) => '<a class="tease" data-p="' + p.id + '" href="#shop/' + p.id + '"><img src="' + p.img + '" alt="" loading="lazy"><div>' + inner + '</div></a>';
+$('teaser').innerHTML = PRODUCTS.slice(0, 4).map(p => tile(p, '<span>' + (p.tile || p.name) + '</span><span class="num muted">' + fromPrice(p) + '</span>')).join('');
+$('prods').innerHTML = PRODUCTS.map(p => tile(p, '<b>' + (p.tile || p.name) + '</b><small>' + p.short + '</small><span class="num">' + fromPrice(p) + '</span>')).join('') +
+  '<a class="tease own" href="#auftrag"><b>Nicht das Richtige dabei?</b><small>Ich drucke auch dein eigenes Modell oder zeichne ein Teil nach deiner Idee.</small><span class="go">Auftrag starten</span></a>';
+
+// Produkt im Detail: eigene Adresse (#shop/ring), Karte wächst aus der Kachel und schrumpft zurück
+let current = null, inShop = false, anim = null;
+function growFrom(p, back) {
+  const t = document.querySelector('#prods [data-p="' + p.id + '"]'), a = t && t.getBoundingClientRect(), b = $('prod').getBoundingClientRect();
+  if (calm || !a || !a.width) return null;
+  const small = { transform: 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) scale(' + a.width / b.width + ')', opacity: 0 }, full = { transform: 'none', opacity: 1 };
+  return $('prod').animate(back ? [full, small] : [small, full], { duration: back ? 180 : 300, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: back ? 'forwards' : 'none' });
+}
+function showProd(p, stay) {
+  const d = $('prod'), was = current; current = p || null;
+  if (anim) { anim.cancel(); anim = null; }
+  if (!p) {
+    if (!d.open) return;
+    if (stay && was) anim = growFrom(was, true);
+    if (anim) anim.onfinish = () => { d.close(); anim.cancel(); anim = null; }; else d.close();
+    return;
+  }
+  inShop = stay;
+  const s = pick[p.id]; s.q = 1;
+  $('prodBody').innerHTML = '<div class="pd-pic"><img src="' + p.img + '" alt="' + p.name + '"></div><div class="pd-text"><h2 id="prodTitle" tabindex="-1" autofocus>' + p.name + '</h2><p class="muted">' + p.line + '</p><p>' + p.text + '</p><ul>' + p.feats.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
+    (p.options ? '<div class="choice" role="radiogroup" aria-label="Ausführung">' + p.options.map((o, i) => '<label><input type="radio" name="opt" value="' + i + '"' + (i === s.o ? ' checked' : '') + '><span>' + o.name + '<span class="num">CHF ' + chf(o.price) + '</span></span></label>').join('') + '</div>' : '') +
+    '<dl class="pd-facts">' + (p.size ? '<dt>Masse</dt><dd>' + p.size + '</dd>' : '') + '<dt>Bereit</dt><dd>in ' + LIEFERZEIT + '</dd><dt>Abholen</dt><dd>in Ziefen, ohne Zusatzkosten</dd><dt>Versand</dt><dd>Kosten gemäss Bestätigung</dd><dt>Rückgabe</dt><dd><a href="#infos/agb">nach Absprache innert 14 Tagen</a></dd></dl>' +
+    '<div class="prod-buy"><span class="price">CHF <span data-pp></span></span><span class="qty"><button type="button" data-d="-1" aria-label="Weniger">−</button><output class="num">1</output><button type="button" data-d="1" aria-label="Mehr">+</button></span><button type="button" class="btn btn-main" data-add>In den Warenkorb</button><button type="button" class="btn btn-line" data-cart hidden>Warenkorb ansehen</button><span class="sr" role="status"></span></div></div>';
+  prodPrice();
+  if (!d.open) { d.showModal(); anim = growFrom(p); }
+  $('prodBody').scrollTop = 0;
+}
+function prodPrice() { const s = pick[current.id]; $('prodBody').querySelector('[data-pp]').textContent = chf(priceOf(current) * s.q); $('prodBody').querySelector('output').textContent = s.q; }
+function closeProd() { if (inShop) history.back(); else location.replace('#shop'); }
+$('prodClose').addEventListener('click', closeProd);
+$('prod').addEventListener('cancel', e => { e.preventDefault(); closeProd(); });
+$('prod').addEventListener('click', e => { if (e.target === $('prod')) closeProd(); });
+$('prodBody').addEventListener('change', e => { if (e.target.name === 'opt') { pick[current.id].o = +e.target.value; prodPrice(); } });
+$('prodBody').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const p = current, s = pick[p.id];
+  if (b.dataset.d) s.q = Math.min(99, Math.max(1, s.q + +b.dataset.d));
+  else if ('cart' in b.dataset) return openCart();
+  else {
+    const ex = items.find(i => i.key === p.id + s.o);
+    if (ex) ex.q = Math.min(99, ex.q + s.q); else items.push(itemOf(p, s.o, s.q));
+    s.q = 1; renderCart(); b.textContent = 'Hinzugefügt'; setTimeout(() => { b.textContent = 'In den Warenkorb'; }, 1400);
+    $('prodBody').querySelector('[data-cart]').hidden = false; $('prodBody').querySelector('[role=status]').textContent = p.name + ' im Warenkorb';
+  }
+  prodPrice();
+});
+
+const KORB = 'jundt3d_korb', itemOf = (p, o, q) => ({ key: p.id + o, id: p.id, o, name: p.name, v: p.options ? p.options[o].name : p.variant, img: p.img, price: p.options ? p.options[o].price : p.price, q });
+let items = [];
+try { items = JSON.parse(sessionStorage.getItem(KORB) || '[]').map(i => { const p = PRODUCTS.find(x => x.id === i.id); return p && (!p.options || p.options[i.o]) && i.q > 0 ? itemOf(p, i.o, i.q) : null; }).filter(Boolean); } catch (e) {}
+const sum = () => items.reduce((n, i) => n + i.q * i.price, 0);
+function renderCart() {
+  try { sessionStorage.setItem(KORB, JSON.stringify(items.map(({ id, o, q }) => ({ id, o, q })))); } catch (e) {}
+  const n = items.reduce((a, i) => a + i.q, 0);
+  $('cartCount').textContent = n; $('cartCount').hidden = !n;
+  $('cartOpen').setAttribute('aria-label', 'Warenkorb öffnen, ' + n + ' Artikel');
+  $('cartTotal2').textContent = chf(sum());
+  $('cartList').innerHTML = !items.length
+    ? '<div class="cart-body"><div class="empty"><h3>Noch nichts drin</h3><p class="muted">Leg im Shop etwas in den Warenkorb, dann kannst du hier bestellen.</p><button type="button" class="btn btn-line" data-shop>Zum Shop</button></div></div>'
+    : '<div class="cart-body">' + items.map(i => '<div class="item"><img src="' + i.img + '" alt=""><div><b style="font-weight:600">' + i.name + '</b><div class="small muted">' + i.v + '</div><span class="qty"><button type="button" data-k="' + i.key + '" data-d="-1" aria-label="Weniger ' + i.name + '">−</button><output class="num">' + i.q + '</output><button type="button" data-k="' + i.key + '" data-d="1" aria-label="Mehr ' + i.name + '">+</button></span></div><b class="num" style="font-weight:600">' + chf(i.q * i.price) + '</b></div>').join('') + '</div>' +
+      '<div class="cart-foot"><div class="total"><span>Total</span><span class="price" style="font-size:1.6rem">CHF ' + chf(sum()) + '</span></div><button type="button" class="btn btn-main" data-next>Weiter zur Bestellung</button></div>';
+}
+let sent = null;
+function cartView(v) {
+  $('cartList').style.display = v === 'form' ? 'none' : 'contents';
+  $('cartForm').hidden = v !== 'form';
+  $('cartTitle').textContent = v === 'form' ? 'Bestellung' : v === 'done' ? 'Danke für deine Bestellung' : 'Warenkorb';
+  if (v === 'done') $('cartList').innerHTML = '<div class="cart-body"><div class="empty" role="status"><p>Deine Bestellung ist bei mir angekommen. Die Rechnung schicke ich dir per E-Mail an <b style="font-weight:600;overflow-wrap:anywhere">' + esc(sent.email) + '</b>.</p><ul class="sum">' + sent.items.map(i => '<li><span>' + i.q + ' × ' + i.name + (i.v ? '<span class="small muted">' + i.v + '</span>' : '') + '</span><span class="num">' + chf(i.q * i.price) + '</span></li>').join('') + '<li><b>Total' + (sent.post ? ', zuzüglich Versand' : '') + '</b><b class="num">CHF ' + chf(sent.total) + '</b></li></ul><p class="muted">Auftrag ' + esc(sent.nr) + ', bereit in ' + LIEFERZEIT + '. Den Stand siehst du jederzeit in deinem Konto.</p><button type="button" class="btn btn-main" data-konto>Meine Aufträge ansehen</button><button type="button" class="btn btn-line" data-close>Schliessen</button></div></div>';
+}
+// Die Zurück-Taste schliesst zuerst den Warenkorb
+let after = null;
+function openCart() { if ($('cart').open) return; renderCart(); cartView('list'); $('cart').showModal(); history.pushState({ cart: 1 }, ''); }
+function closeCart(then) { if (!$('cart').open) return; after = then || null; history.back(); }
+addEventListener('popstate', () => { if ($('cart').open) { $('cart').close(); if (after) { const f = after; after = null; f(); } } });
+$('cartOpen').addEventListener('click', openCart);
+$('cartClose').addEventListener('click', () => closeCart());
+$('cart').addEventListener('cancel', e => { e.preventDefault(); closeCart(); });
+$('cart').addEventListener('click', e => { if (e.target === $('cart')) closeCart(); });
+$('cartBack').addEventListener('click', () => cartView('list'));
+$('cartList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if ('shop' in b.dataset) closeCart(() => { location.hash = '#shop'; });
+  else if ('close' in b.dataset) closeCart();
+  else if ('konto' in b.dataset) closeCart(() => { location.hash = '#konto'; });
+  else if ('next' in b.dataset) { if (!bereit()) return zumKonto('cart'); cartView('form'); $('cartTitle').focus(); }
+  else { const i = items.find(x => x.key === b.dataset.k); i.q = Math.min(99, i.q + +b.dataset.d); if (i.q < 1) items = items.filter(x => x !== i); renderCart(); }
+});
+$('cartForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, err = $('cartErr');
+  err.hidden = true;
+  if (!checkForm(f)) return;
+  if (f.elements._honey.value) return;
+  if (!bereit()) return zumKonto('cart');
+  const post = $('cAddress').required, uebergabe = f.elements.cUebergabe.value;
+  const btn = $('cartSend'); btn.disabled = true; btn.textContent = 'Wird geschickt';
+  try {
+    const nr = await auftragSpeichern({ art: 'bestellung', positionen: items.map(i => ({ id: i.id, o: i.o, name: i.name, v: i.v, q: i.q, preis: i.price })), total: sum(), uebergabe, lieferadresse: post ? $('cAddress').value.trim() : '', zahlung: $('cPay').value, bemerkung: $('cNotes').value.trim() });
+    melden({ _subject: 'Neue Shop-Bestellung von ' + profil.name, _replyto: profil.email, Auftrag: nr, Name: profil.name, Email: profil.email, Telefon: profil.tel, Adresse: ortText(profil),
+      Artikel: items.map(i => i.q + ' x ' + i.name + (i.v ? ' (' + i.v + ')' : '') + ' = CHF ' + chf(i.q * i.price)).join('\n'), Total: 'CHF ' + chf(sum()) + (post ? ' zuzüglich Versand' : ''),
+      Uebergabe: uebergabe, ...(post ? { Lieferadresse: $('cAddress').value.trim() } : {}), Bezahlung: $('cPay').value, Bemerkungen: $('cNotes').value.trim() || 'keine' });
+    sent = { items, total: sum(), email: profil.email, post, nr };
+    items = []; renderCart(); f.reset(); f.applyDelivery(); cartView('done'); $('cartTitle').focus();
+  } catch (x) { showErr(err, failText); err.scrollIntoView({ block: 'nearest' }); }
+  btn.disabled = false; btn.textContent = 'Bestellung abschicken';
+});
+
+/* ================= Navigation ================= */
+const VIEWS = { start: '3D-Druck aus Ziefen', auftrag: 'Auftrag anfragen', material: 'Material finden', shop: 'Shop', konto: 'Mein Konto', infos: 'Rechtliche Infos' };
+function placeLine(line, el) { if (!line) return; line.style.transform = el && el.offsetWidth ? 'translateX(' + el.offsetLeft + 'px) scaleX(' + el.offsetWidth / 100 + ')' : 'scaleX(0)'; }
+function placeLines() { placeLine($('navLine'), document.querySelector('#nav a[aria-current]')); placeLine($('tabLine'), document.querySelector('#tabs [aria-selected="true"]')); }
+function menu(open) { $('nav').classList.toggle('open', open); $('burger').setAttribute('aria-expanded', open); }
+$('burger').addEventListener('click', () => menu(!$('nav').classList.contains('open')));
+$('nav').addEventListener('click', () => menu(false));
+document.addEventListener('click', e => { if (!e.target.closest('.head')) menu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('nav').classList.contains('open')) { menu(false); $('burger').focus(); } });
+function route(first) {
+  const [v, sub] = location.hash.slice(1).split('/'), view = VIEWS[v] ? v : 'start';
+  const stay = first !== true && view === 'shop' && !$('shop').hidden, prod = view === 'shop' && PRODUCTS.find(p => p.id === sub);
+  if (!stay) Object.keys(VIEWS).forEach(k => { $(k).hidden = k !== view; $(k).classList.toggle('in', k === view && first !== true); });
+  $$('#nav a').forEach(a => a.getAttribute('href') === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.title = view === 'start' ? '3D printed by Jundt | ' + VIEWS.start : (prod ? prod.name : VIEWS[view]) + ' | 3D printed by Jundt';
+  document.body.classList.toggle('on-order', view === 'auftrag' && !$('orderBox').hidden);
+  menu(false);
+  if (view === 'material' && sub) showMat(sub);
+  if (first !== true && !stay) { scrollTo(0, 0); $(view).querySelector('h1').focus({ preventScroll: true }); }
+  if (view === 'infos' && sub && $(sub)) $(sub).scrollIntoView();
+  redraw(); placeLines(); showProd(prod, stay);
+}
+addEventListener('hashchange', route);
+$('skip').addEventListener('click', e => { e.preventDefault(); $('inhalt').focus(); });
+$$('[data-go]').forEach(b => b.addEventListener('click', () => $(b.dataset.go).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })));
+
+/* ================= Los ================= */
+const words = $('heroTitle').textContent.split(' ');
+$('heroTitle').setAttribute('aria-label', words.join(' '));
+$('heroTitle').innerHTML = words.map((w, i) => '<span class="w" aria-hidden="true"><span style="--i:' + i + '">' + w + '</span></span>').join(' ');
+setSize(50); setMat('pla'); setMinDate(); setMode('druck'); showMat('pla'); setTemp(65); compare(); renderCart(); werZeigen();
+route(true); printOnce(); fbLaden();
+if (document.fonts) document.fonts.ready.then(placeLines);
+
+// Als App installierbar und ohne Internet startbar
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
