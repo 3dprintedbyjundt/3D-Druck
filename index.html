@@ -36,6 +36,7 @@
   --title: "Familjen Grotesk", "Segoe UI", sans-serif;
   --body: "Figtree", "Segoe UI", sans-serif;
   --ease: cubic-bezier(.22, 1, .36, 1);
+  --feder: cubic-bezier(.34, 1.56, .64, 1);   /* leicht federnd: schwingt einmal kurz über */
   --gutter: clamp(16px, 4vw, 40px);
 }
 * { box-sizing: border-box; }
@@ -62,8 +63,8 @@ h1:focus, h2:focus { outline: none; }
 .skip:focus { left: 16px; top: 12px; z-index: 99; background: var(--surface); padding: 8px 16px; }
 
 /* Knöpfe */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 10px; border: 1px solid transparent; font-weight: 600; text-decoration: none; transition: background-position .3s var(--ease), background-color .2s, border-color .2s, box-shadow .25s var(--ease), transform .2s var(--ease); }
-.btn:active { transform: scale(.95); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 10px; border: 1px solid transparent; font-weight: 600; text-decoration: none; transition: background-position .3s var(--ease), background-color .2s, border-color .2s, box-shadow .25s var(--ease), transform .35s var(--feder); }
+.btn:active { transform: scale(.95); transition-duration: .1s; }
 .btn-main { color: #fff; background: linear-gradient(100deg, #047857 0 45%, #065F46 100%) 0 0 / 220% 100%; }
 .btn-main:hover { background-position: 90% 0; box-shadow: 0 6px 16px -6px rgba(17, 24, 39, .35); }
 .btn-main:disabled { opacity: .6; cursor: progress; }
@@ -89,8 +90,8 @@ h1:focus, h2:focus { outline: none; }
 .nav a:hover { color: var(--mint); }
 .nav a[aria-current] { color: var(--mint); }
 .nav .nav-line { background: var(--mint); }
-.nav-line { position: absolute; left: 0; bottom: 0; width: 100px; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .32s var(--ease); }
-.icon-btn { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .28); border-radius: 10px; background: none; transition: border-color .2s, transform .2s var(--ease); }
+.nav-line { position: absolute; left: 0; bottom: 0; width: 100px; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .42s var(--feder); }
+.icon-btn { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .28); border-radius: 10px; background: none; transition: border-color .2s, transform .35s var(--feder); }
 .icon-btn:hover { border-color: #fff; }
 dialog .icon-btn { border-color: #CDD3DA; }
 dialog .icon-btn:hover { border-color: var(--text); }
@@ -98,7 +99,7 @@ dialog .icon-btn:hover { border-color: var(--text); }
 .icon-btn svg { width: 20px; height: 20px; }
 .count { position: absolute; top: -7px; right: -7px; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 11px; background: var(--mint); color: var(--deep); font-size: .78rem; font-weight: 600; line-height: 21px; text-align: center; }
 .burger { display: none; }
-.burger span { grid-area: 1 / 1; width: 20px; height: 2px; background: currentColor; transition: transform .3s var(--ease); }
+.burger span { grid-area: 1 / 1; width: 20px; height: 2px; background: currentColor; transition: transform .35s var(--feder); }
 .burger span:first-child { transform: translateY(-4px); }
 .burger span:last-child { transform: translateY(4px); }
 .burger[aria-expanded="true"] span:first-child { transform: rotate(45deg); }
@@ -109,8 +110,11 @@ dialog .icon-btn:hover { border-color: var(--text); }
 .view > section + section { margin-top: 104px; }
 .view-head { display: grid; gap: 12px; margin-bottom: 56px; padding-block: 48px 56px; color: #fff; border-image: linear-gradient(var(--deep), var(--deep)) fill 0 / 0 / 0 100vmax; }
 .view-head p { font-size: 1.12rem; color: #C5DDD3; }
-.view.in { animation: fade .25s var(--ease); }
-@keyframes fade { from { opacity: 0; } }
+/* Seitenwechsel: Der Inhalt federt aus der Richtung herein, in der die Seite im Menü liegt (--von) */
+main { overflow-x: clip; }
+.view.in > .view-head > *, .view.in > :not(.view-head):not(.hero), .view.in .hero-text > :not(h1), .view.in .controls .wrap { animation: rein .42s var(--feder) backwards; }
+.view.in > .view-head + * { animation-delay: .05s; }
+@keyframes rein { from { transform: translateX(var(--von, 40px)); opacity: 0; } }
 
 /* Start: Bühne mit Bauplatte */
 .hero { display: grid; grid-template-rows: 1fr auto; min-height: min(860px, calc(100svh - 72px)); }
@@ -118,7 +122,7 @@ dialog .icon-btn:hover { border-color: var(--text); }
 .scene canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 .scene canvas:active { cursor: grabbing; }
 .scene.no-gl::after { content: "Dein Browser zeigt keine 3D-Vorschau. Preis und Anfrage funktionieren trotzdem."; position: absolute; right: 24px; bottom: 24px; max-width: 32ch; color: #C5DDD3; }
-.turn { position: absolute; right: 16px; bottom: 16px; width: 44px; height: 44px; display: grid; place-items: center; color: #fff; background: rgba(6, 57, 44, .6); border: 1px solid rgba(255, 255, 255, .28); border-radius: 10px; transition: border-color .2s, transform .2s var(--ease); }
+.turn { position: absolute; right: 16px; bottom: 16px; width: 44px; height: 44px; display: grid; place-items: center; color: #fff; background: rgba(6, 57, 44, .6); border: 1px solid rgba(255, 255, 255, .28); border-radius: 10px; transition: border-color .2s, transform .35s var(--feder); }
 .turn:hover { border-color: #fff; }
 .turn:active { transform: scale(.95); }
 .turn svg { width: 20px; height: 20px; }
@@ -135,7 +139,7 @@ dialog .icon-btn:hover { border-color: var(--text); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 .controls { background: var(--surface); border-bottom: 1px solid var(--border); }
 .controls .wrap { display: grid; grid-template-columns: minmax(230px, 1.3fr) minmax(140px, 1fr) auto auto; gap: 24px 32px; align-items: start; padding-block: 20px 24px; }
-.controls input[type=range] { margin-top: 10px; }
+.controls .regler { margin-top: 10px; }
 .controls-price { display: flex; align-items: end; gap: 24px; padding-left: 32px; border-left: 1px solid var(--border); }
 .controls-price .price { margin-top: 12px; }
 .partbox { min-width: 0; }
@@ -161,20 +165,51 @@ input[type=date]::-webkit-date-and-time-value { text-align: left; }
 textarea { min-height: 112px; resize: vertical; }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-hover); box-shadow: 0 0 0 3px rgba(5, 150, 105, .22); }
 [aria-invalid="true"] { border-color: var(--bad) !important; }
-input[type=range] { --pct: 50%; -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 0; background: linear-gradient(var(--accent), var(--accent)) left center / var(--pct) 4px no-repeat, linear-gradient(#D5DAE0, #D5DAE0) center / 100% 4px no-repeat; cursor: pointer; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 0; background: none; cursor: pointer; }
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); border: 6px solid var(--accent-hover); }
 input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 6px solid var(--accent-hover); }
 input[type=checkbox], input[type=radio] { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent-hover); flex: none; }
+/* Regler: Das echte Feld liegt unsichtbar darüber, Spur, Knopf und Blase folgen ihm mit einer Feder (--x von 0 bis 1, setzt zeig) */
+.regler { position: relative; display: block; height: 28px; --x: .5; --s: 0; --r: 0deg; }
+.regler input { position: absolute; inset: 0; z-index: 1; opacity: 0; }
+.regler > span { position: absolute; inset: 0; pointer-events: none; }
+.spur, .fuell { position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 2px; background: #D5DAE0; }
+.fuell { background: var(--accent); transform: scaleX(var(--x)); transform-origin: left; }
+.bahn { position: absolute; left: 0; right: 24px; top: 2px; height: 24px; transform: translateX(calc(var(--x) * 100%)); }
+.dehn { position: absolute; left: 0; width: 24px; height: 24px; transform: scale(calc(1 + var(--s)), calc(1 - var(--s))); }
+.knopf { position: absolute; inset: 0; border-radius: 50%; background: var(--surface); border: 6px solid var(--accent-hover); transition: transform .35s var(--feder), box-shadow .2s; }
+.blase { position: absolute; left: 12px; bottom: 38px; padding: 4px 10px; border-radius: 8px; background: var(--deep); color: #fff; font-size: .9rem; font-weight: 600; line-height: 1.4; white-space: nowrap; transform-origin: 0 calc(100% + 8px); transform: rotate(var(--r)) scale(0) translateX(-50%); opacity: 0; transition: transform .35s var(--feder), opacity .15s; }
+.blase::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 10px; height: 10px; margin-left: -5px; background: inherit; transform: rotate(45deg); }
+@media (hover: hover) { .regler:hover .knopf { transform: scale(1.12); } }
+.regler.zieht .knopf, .regler input:focus-visible + span .knopf { transform: scale(1.3); box-shadow: 0 0 0 6px rgba(5, 150, 105, .18); }
+.regler.zieht .blase, .regler input:focus-visible + span .blase { transform: rotate(var(--r)) scale(1) translateX(-50%); opacity: 1; }
+
+/* Auswahlfelder: Das echte Feld bleibt darunter und zeigt den Wert, die Liste ist eine eigene */
+.wahlfeld { position: relative; display: block; }
+.wahlfeld select { background-image: none; }
+.wahl-knopf { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 10px; background: none; }
+.wahl-knopf svg { position: absolute; right: 12px; top: 50%; width: 20px; height: 20px; margin-top: -10px; pointer-events: none; transition: transform .35s var(--feder); }
+.wahl-knopf[aria-expanded="true"] svg { transform: rotate(180deg); }
+.wahl-knopf:focus-visible, .wahl-knopf[aria-expanded="true"] { outline: none; box-shadow: 0 0 0 1px var(--accent-hover), 0 0 0 4px rgba(5, 150, 105, .22); }
+.liste { position: fixed; z-index: 60; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 6px; background: var(--surface); border: 1px solid #CDD3DA; border-radius: 12px; box-shadow: 0 16px 36px -12px rgba(17, 24, 39, .35); transform-origin: 50% 0; animation: aufgehen .35s var(--feder); }
+.liste.hoch { transform-origin: 50% 100%; --weg: 10px; }
+.liste div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 8px; line-height: 1.35; cursor: pointer; animation: zeile .35s var(--feder) backwards; animation-delay: calc(min(var(--i), 8) * 18ms); }
+.liste div.an { background: var(--accent-soft); }
+.liste div[aria-selected="true"] { font-weight: 600; color: #065F46; }
+.liste div[aria-selected="true"]::after { content: ""; flex: none; width: 6px; height: 11px; margin: -4px 4px 0 0; border: solid var(--accent-hover); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.liste div[aria-disabled="true"] { color: var(--muted); cursor: not-allowed; }
+@keyframes aufgehen { from { transform: translateY(var(--weg, -10px)) scale(.92); opacity: 0; } }
+@keyframes zeile { from { transform: translateY(var(--weg, -10px)); opacity: 0; } }
 .dots { display: flex; flex-wrap: wrap; gap: 0; margin-inline: -4px; min-height: 48px; align-items: center; }
 .dot { width: 36px; height: 44px; border: 0; padding: 0; background: none; display: grid; place-items: center; border-radius: 10px; }
-.dot::before { content: ""; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(17, 24, 39, .22); background: var(--c); transition: transform .2s var(--ease), box-shadow .2s; }
+.dot::before { content: ""; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(17, 24, 39, .22); background: var(--c); transition: transform .35s var(--feder), box-shadow .2s; }
 .dot:hover::before { transform: scale(1.08); }
-.dot[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent-hover); }
+.dot[aria-pressed="true"]::before { transform: scale(1.06); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent-hover); }
 
 /* Drei Wege */
 .ways { border-top: 1px solid var(--border); margin-top: 32px; }
 .way { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 190px; gap: 8px 32px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--border); color: inherit; text-decoration: none; }
-.way strong { font: 600 clamp(1.35rem, 2.4vw, 1.8rem)/1.15 var(--title); transition: color .2s, transform .3s var(--ease); }
+.way strong { font: 600 clamp(1.35rem, 2.4vw, 1.8rem)/1.15 var(--title); transition: color .2s, transform .35s var(--feder); }
 @media (hover: hover) { .way:hover strong { color: var(--accent-hover); transform: translateX(6px); } }
 .way em { justify-self: end; font-style: normal; font-weight: 600; color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -198,7 +233,7 @@ input[type=checkbox], input[type=radio] { width: 20px; height: 20px; margin: 2px
 .sec-head a { padding: 9px 0; margin-bottom: -9px; }
 .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
 .teaser { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.5fr; gap: 16px; }
-.tease { display: grid; grid-template-rows: 1fr auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; color: inherit; text-decoration: none; overflow: hidden; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.tease { display: grid; grid-template-rows: 1fr auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; color: inherit; text-decoration: none; overflow: hidden; transition: transform .35s var(--feder), box-shadow .25s var(--ease); }
 @media (hover: hover) { .tease:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -10px rgba(17, 24, 39, .25); } }
 .tease img { width: 100%; height: 200px; object-fit: contain; padding: 24px; }
 .tease div { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 12px 16px 16px; font-weight: 500; }
@@ -246,7 +281,7 @@ input[type=checkbox], input[type=radio] { width: 20px; height: 20px; margin: 2px
 .faq details:last-child { border-bottom: 1px solid var(--border); }
 .faq summary, .side summary { list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 20px 0; font-weight: 600; cursor: pointer; }
 .faq summary::-webkit-details-marker, .side summary::-webkit-details-marker { display: none; }
-.faq summary::after, .side summary::after { content: ""; flex: none; width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) center / 16px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 16px no-repeat; transition: transform .3s var(--ease); }
+.faq summary::after, .side summary::after { content: ""; flex: none; width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) center / 16px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 16px no-repeat; transition: transform .35s var(--feder); }
 .faq details[open] summary::after, .side details[open] summary::after { transform: rotate(45deg); }
 .faq details p { padding: 0 40px 24px 0; color: #374151; }
 
@@ -356,7 +391,7 @@ legend { font: 600 1.5rem var(--title); padding: 0; margin-bottom: 20px; }
 
 /* Material */
 .finder { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-.chip { min-height: 44px; padding: 8px 16px; border: 1px solid #CDD3DA; border-radius: 10px; background: var(--surface); font-weight: 500; text-align: left; transition: border-color .2s, background-color .2s, transform .2s var(--ease); }
+.chip { min-height: 44px; padding: 8px 16px; border: 1px solid #CDD3DA; border-radius: 10px; background: var(--surface); font-weight: 500; text-align: left; transition: border-color .2s, background-color .2s, transform .35s var(--feder); }
 .chip:hover { border-color: var(--text); }
 .chip:active { transform: scale(.97); }
 .chip:disabled { border: 1px dashed #CDD3DA; background: none; color: var(--muted); cursor: not-allowed; transform: none; }
@@ -389,6 +424,7 @@ legend { font: 600 1.5rem var(--title); padding: 0; margin-bottom: 20px; }
 .temp { font: 600 4rem/1 var(--title); font-variant-numeric: tabular-nums; letter-spacing: -.03em; margin: 24px 0 4px; }
 .heat-row { display: grid; grid-template-columns: 96px 1fr 132px; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); transition: opacity .2s; }
 @media (hover: hover) { .heat-list:hover .heat-row:not(:hover) { opacity: .45; } }
+.heat .regler { margin-top: 20px; }
 .heat-list { overflow-x: clip; padding-right: 2px; }
 .heat-row b { font-weight: 600; }
 .track { position: relative; height: 20px; border-radius: 4px; background: linear-gradient(90deg, #10A574 0 var(--g), #F2C266 var(--g) var(--a), #E9ECEF var(--a)); }
@@ -428,8 +464,10 @@ th:first-child, td:first-child { position: sticky; left: 0; z-index: 1; backgrou
 .foot img { width: 84px; }
 
 /* Warenkorb */
-dialog { border: 0; padding: 0; margin: 0 0 0 auto; width: min(460px, 100%); max-width: none; height: 100dvh; max-height: none; background: var(--bg); color: var(--text); box-shadow: -12px 0 32px rgba(17, 24, 39, .16); }
-dialog[open] { display: flex; flex-direction: column; animation: slide .3s var(--ease); }
+dialog { border: 0; padding: 0; margin: 0 0 0 auto; width: min(460px, 100%); max-width: none; height: 100dvh; max-height: none; background: var(--bg); color: var(--text); box-shadow: -12px 0 32px rgba(17, 24, 39, .16), 32px 0 0 var(--bg); }
+dialog[open] { display: flex; flex-direction: column; animation: slide .4s var(--feder); }
+.korb-kopie { position: fixed; z-index: 9; margin: 0; display: grid; place-items: center; color: #fff; background: var(--deep); border: 1px solid var(--mint); border-radius: 10px; pointer-events: none; }
+.korb-kopie svg { width: 20px; height: 20px; }
 dialog::backdrop { background: rgba(17, 24, 39, .4); }
 @keyframes slide { from { transform: translateX(60px); opacity: 0; } }
 .cart-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--border); }
@@ -485,7 +523,10 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
   .burger { display: grid; }
   .head .wrap { gap: 12px; height: 64px; }
   .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--deep); border-top: 1px solid rgba(255, 255, 255, .16); border-bottom: 1px solid rgba(255, 255, 255, .16); padding: 8px var(--gutter) 16px; }
-  .nav.open { display: flex; animation: fade .2s var(--ease); }
+  .nav.open { display: flex; }
+  .nav.open a { animation: menue .35s var(--feder) backwards; }
+  .nav.open a:nth-child(2) { animation-delay: 25ms; } .nav.open a:nth-child(3) { animation-delay: 50ms; } .nav.open a:nth-child(4) { animation-delay: 75ms; } .nav.open a:nth-child(5) { animation-delay: 100ms; }
+  @keyframes menue { from { transform: translateY(-14px); opacity: 0; } }
   .nav a { padding: 12px 0; font-size: 1.1rem; }
   .nav-line { display: none; }
   .view { padding-block: 0 72px; }
@@ -751,7 +792,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
         <legend>Deine Angaben</legend>
         <div class="wer" data-wer="auftrag"></div>
         <div><label class="lbl" for="notes">Bemerkungen <span>freiwillig</span></label><textarea id="notes" maxlength="4000"></textarea></div>
-        <label class="check"><input type="checkbox" id="consent" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr dazu in der <a href="#infos/datenschutz">Datenschutzerklärung</a>.</span></label>
+        <label class="check"><input type="checkbox" id="consent" required><span>Ich akzeptiere die <a href="#infos/agb" target="_blank">AGB</a>. Rückgabe und Rückerstattung sind ausgeschlossen, fehlerhafte Teile drucke ich dir neu. Meine Angaben dürfen für die Anfrage verwendet werden, mehr dazu in der <a href="#infos/datenschutz" target="_blank">Datenschutzerklärung</a>.</span></label>
       </fieldset>
       <div class="err" id="orderErr" role="alert" hidden style="margin-bottom:20px"></div>
       <p class="hint" id="orderBind" style="margin:0 0 16px" hidden>Damit bestellst du verbindlich. Der Preis richtet sich nach Material und Druckzeit. Es gelten die <a href="#infos/agb">AGB</a>.</p>
@@ -808,7 +849,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
       <h2>Was hält die Hitze aus?</h2>
       <div class="temp"><span id="tempVal">65</span> °C</div>
       <p class="muted" id="tempScene"></p>
-      <input type="range" id="temp" min="20" max="140" value="65" step="5" aria-label="Temperatur" style="margin-top:20px">
+      <input type="range" id="temp" min="20" max="140" value="65" step="5" aria-label="Temperatur">
       <div class="finder" id="tempPre"></div>
     </div>
     <div class="heat-list" id="heatList"></div>
@@ -906,23 +947,23 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
 </article>
 <article id="agb"><h2>AGB (Allgemeine Geschäftsbedingungen)</h2>
 <h3>1. Geltungsbereich und Vertragspartner</h3>
-<ul><li>Diese Allgemeinen Geschäftsbedingungen (nachfolgend „AGB“) gelten für alle Verträge, Bestellungen und Dienstleistungen zwischen 3D printed by Jundt (Inhaber: Nicola Jundt, nachfolgend „Anbieter“) und seinen Kunden (nachfolgend „Kunde“), die über diese Website oder auf anderem schriftlichen/elektronischen Weg (z. B. per E-Mail) abgeschlossen werden.</li><li>Das Angebot richtet sich vorwiegend an Kunden mit Wohn- bzw. Geschäftssitz in der Schweiz und im Fürstentum Liechtenstein.</li><li>Abweichende, entgegenstehende oder ergänzende Bedingungen des Kunden werden nicht Vertragsbestandteil, es sei denn, der Anbieter stimmt deren Geltung ausdrücklich schriftlich zu.</li></ul>
+<ul><li>Diese Allgemeinen Geschäftsbedingungen (nachfolgend „AGB“) gelten für alle Verträge, Bestellungen und Dienstleistungen zwischen 3D printed by Jundt (Inhaber: Nicola Jundt, nachfolgend „Anbieter“) und seinen Kunden (nachfolgend „Kunde“), die über diese Website oder auf anderem schriftlichen/elektronischen Weg (z. B. per E-Mail) abgeschlossen werden.</li><li>Das Angebot richtet sich ausschliesslich an Kunden mit Wohn- bzw. Geschäftssitz in der Schweiz. Lieferungen ins Ausland gibt es nicht.</li><li>Abweichende, entgegenstehende oder ergänzende Bedingungen des Kunden werden nicht Vertragsbestandteil, es sei denn, der Anbieter stimmt deren Geltung ausdrücklich schriftlich zu.</li></ul>
 <h3>2. Angebot und Vertragsschluss</h3>
-<ul><li>Für Bestellungen und Anfragen über die Website braucht der Kunde ein Kundenkonto mit wahren und vollständigen Angaben. Er hält sein Passwort geheim.</li><li>Produkte im Online-Shop: Die Darstellung der Artikel im Webshop stellt kein rechtlich bindendes Angebot dar, sondern eine unverbindliche Aufforderung zur Bestellung. Mit dem Absenden der Bestellung gibt der Kunde ein verbindliches Kaufangebot ab. Der Vertrag kommt zustande, sobald der Anbieter die Bestellung per E-Mail oder im Kundenkonto bestätigt oder die Ware versendet.</li><li>Individuelle 3D-Druck-Aufträge (Sonderanfertigungen):<ul><li>Die Übermittlung von CAD-Daten, 3D-Modellen (.stl, .step, .3mf etc.) oder Skizzen durch den Kunden über das Anfrageformular gilt als unverbindliche Preisanfrage.</li><li>Der Anbieter unterbreitet dem Kunden daraufhin ein verbindliches Angebot (Offerte).</li><li>Der Vertrag kommt zustande, sobald der Kunde dieses Angebot in seinem Kundenkonto oder schriftlich (z. B. per E-Mail) annimmt oder die geforderte Anzahlung/Vorauszahlung leistet.</li></ul></li><li>Der Anbieter behält sich das Recht vor, Anfragen oder Bestellungen ohne Angabe von Gründen abzulehnen – insbesondere dann, wenn Fertigungsdaten gegen geltendes Recht, Urheberrechte Dritter oder ethische Grundsätze verstossen (siehe Ziffer 5).</li></ul>
+<ul><li>Für Bestellungen und Anfragen über die Website braucht der Kunde ein Kundenkonto mit wahren und vollständigen Angaben. Er hält sein Passwort geheim.</li><li>Produkte im Online-Shop: Die Darstellung der Artikel im Webshop stellt kein rechtlich bindendes Angebot dar, sondern eine unverbindliche Aufforderung zur Bestellung. Mit dem Absenden der Bestellung gibt der Kunde ein verbindliches Kaufangebot ab. Der Vertrag kommt zustande, sobald der Anbieter die Bestellung per E-Mail oder im Kundenkonto bestätigt oder die Ware versendet.</li><li>Individuelle 3D-Druck-Aufträge (Sonderanfertigungen):<ul><li>Die Übermittlung von CAD-Daten, 3D-Modellen (.stl, .step, .3mf etc.) oder Skizzen durch den Kunden über das Anfrageformular gilt als unverbindliche Preisanfrage.</li><li>Der Anbieter unterbreitet dem Kunden daraufhin ein verbindliches Angebot (Offerte).</li><li>Der Vertrag kommt zustande, sobald der Kunde dieses Angebot in seinem Kundenkonto oder schriftlich (z. B. per E-Mail) annimmt oder die geforderte Anzahlung/Vorauszahlung leistet.</li><li>Kunden mit freigeschalteter Sammelrechnung bestellen ohne vorherige Offerte. Mit dem Absenden erteilen sie einen verbindlichen Auftrag zu den üblichen Ansätzen des Anbieters. Die Teile werden gesammelt verrechnet.</li></ul></li><li>Der Anbieter behält sich das Recht vor, Anfragen oder Bestellungen ohne Angabe von Gründen abzulehnen – insbesondere dann, wenn Fertigungsdaten gegen geltendes Recht, Urheberrechte Dritter oder ethische Grundsätze verstossen (siehe Ziffer 5).</li></ul>
 <h3>3. Preise, Versandkosten und Zahlungsbedingungen</h3>
-<ul><li>Alle Preise verstehen sich in Schweizer Franken (CHF).</li><li>Da der Anbieter der Kleinunternehmerregelung unterliegt bzw. nicht MWST-pflichtig ist, wird keine Mehrwertsteuer ausgewiesen (bzw. ist im Endpreis enthalten).</li><li>Bei der Abholung in Ziefen fallen keine Versandkosten an. Wünscht der Kunde den Versand, kommen Versandkosten hinzu. Sie werden in der Offerte bzw. in der Auftragsbestätigung ausgewiesen.</li><li>Der Kunde bezahlt per Rechnung mit QR-Zahlteil, mit TWINT oder bei Abholung in bar. Auf der Website selbst wird keine Zahlung ausgelöst.</li><li>Bei individuellen Druckaufträgen behält sich der Anbieter vor, die Fertigung erst nach vollständigem Zahlungseingang oder Leistung einer vereinbarten Anzahlung zu starten.</li></ul>
+<ul><li>Alle Preise verstehen sich in Schweizer Franken (CHF).</li><li>Der Anbieter ist nicht mehrwertsteuerpflichtig. Es wird deshalb keine Mehrwertsteuer verrechnet.</li><li>Bei der Abholung in Ziefen fallen keine Versandkosten an. Wünscht der Kunde den Versand, kommen Versandkosten hinzu. Sie werden in der Offerte bzw. in der Auftragsbestätigung ausgewiesen.</li><li>Der Kunde bezahlt per Rechnung mit QR-Zahlteil, mit TWINT oder bei Abholung in bar. Auf der Website selbst wird keine Zahlung ausgelöst.</li><li>Bei individuellen Druckaufträgen behält sich der Anbieter vor, die Fertigung erst nach vollständigem Zahlungseingang oder Leistung einer vereinbarten Anzahlung zu starten.</li></ul>
 <h3>4. Fertigung, Toleranzen und Materialeigenschaften (FDM-Verfahren)</h3>
-<ul><li>Verfahrensbedingte Besonderheiten: Die Herstellung erfolgt im Fused Deposition Modeling (FDM)-Verfahren. Dem Kunden ist bekannt, dass Bauteile schichtweise aufgebaut werden. Sichtbare Schichtlinien (Layer Lines), minimale Rauheiten, feine Fadenbildungen (Stringing) oder minimale Unebenheiten an Nahtstellen (Seams) und Überhängen sind technisch bedingt und stellen keinen Mangel dar.</li><li>Fertigungstoleranzen: Sofern nicht ausdrücklich anders vereinbart, gelten die im FDM-Bereich üblichen Masstoleranzen (in der Regel ca. ±0,2 mm bis ±0,5 mm bzw. ±0,5 % der Nennmasse, abhängig von Geometrie und Material).</li><li>Eignung und Belastbarkeit:<ul><li>Der Anbieter druckt Bauteile nach den vom Kunden beigestellten Daten oder vereinbarten Spezifikationen.</li><li>Die Auswahl des Materials (z. B. PLA, PETG, ASA, ABS, PP etc.) erfolgt nach bestem Wissen oder Kundenvorgabe. Der Kunde ist jedoch selbst dafür verantwortlich, vorab zu prüfen, ob das gewählte Material und das FDM-Verfahren den mechanischen, thermischen, chemischen und sicherheitsrelevanten Anforderungen seines Einsatzzwecks genügen.</li><li>Die gefertigten Bauteile sind nicht für den Einsatz in sicherheitskritischen Anwendungen (z. B. Luftfahrt, Motorsport, Medizintechnik, Schutzkleidung) zugelassen, es sei denn, dies wurde im Einzelfall ausdrücklich schriftlich vereinbart.</li></ul></li></ul>
+<ul><li>Verfahrensbedingte Besonderheiten: Die Herstellung erfolgt im Fused Deposition Modeling (FDM)-Verfahren. Dem Kunden ist bekannt, dass Bauteile schichtweise aufgebaut werden. Sichtbare Schichtlinien (Layer Lines), minimale Rauheiten, feine Fadenbildungen (Stringing) oder minimale Unebenheiten an Nahtstellen (Seams) und Überhängen sind technisch bedingt und stellen keinen Mangel dar.</li><li>Fertigungstoleranzen: Sofern nicht ausdrücklich anders vereinbart, gelten die im FDM-Bereich üblichen Masstoleranzen (in der Regel ca. ±0,2 mm bis ±0,5 mm bzw. ±0,5 % der Nennmasse, abhängig von Geometrie und Material).</li><li>Eignung und Belastbarkeit:<ul><li>Der Anbieter druckt Bauteile nach den vom Kunden beigestellten Daten oder vereinbarten Spezifikationen.</li><li>Die Auswahl des Materials (z. B. PLA, PETG, ASA, ABS, PP etc.) erfolgt nach bestem Wissen oder Kundenvorgabe. Der Kunde ist jedoch selbst dafür verantwortlich, vorab zu prüfen, ob das gewählte Material und das FDM-Verfahren den mechanischen, thermischen, chemischen und sicherheitsrelevanten Anforderungen seines Einsatzzwecks genügen.</li><li>Materialvorschläge, Temperaturangaben und andere Werte auf der Website sind unverbindliche Richtwerte. Sie sind keine zugesicherten Eigenschaften.</li><li>Der Anbieter prüft Kundendateien nur auf Druckbarkeit, nicht auf Konstruktion, Festigkeit oder Eignung.</li><li>Die gefertigten Bauteile sind nicht für sicherheitsrelevante Anwendungen bestimmt. Dazu gehören insbesondere tragende und hebende Teile, Teile an Fahrzeugen, die für die Fahrsicherheit nötig sind, Luftfahrt, Medizintechnik, Schutzausrüstung, Teile unter Netzspannung oder Druck, Kinderspielzeug und Teile mit Lebensmittelkontakt. Setzt der Kunde sie trotzdem so ein, tut er das auf eigene Verantwortung.</li></ul></li></ul>
 <h3>5. Urheberrechte, Schutzrechte Dritter und Dateiprüfung</h3>
 <ul><li>Der Kunde versichert, dass er alle erforderlichen Rechte (Urheber-, Marken-, Patent- und Designrechte) an den übermittelten Daten, Modellen, Texten und Logos besitzt und durch deren Vervielfältigung keine Rechte Dritter verletzt werden.</li><li>Der Kunde stellt den Anbieter von sämtlichen Ansprüchen, Forderungen, Kosten und Anwaltsgebühren vollumfänglich frei, die Dritte wegen der Verletzung ihrer Rechte gegen den Anbieter geltend machen.</li><li>Der Anbieter druckt grundsätzlich keine verbotenen Gegenstände (z. B. funktionale Waffenteile, rassistische oder verfassungswidrige Symbole, Gegenstände für rechtswidrige Zwecke).</li></ul>
 <h3>6. Lieferung und Eigentumsvorbehalt</h3>
 <ul><li>Der Kunde wählt zwischen der Abholung in Ziefen nach Absprache und dem Versand. Der Versand erfolgt an die angegebene Lieferadresse über die Schweizerische Post oder einen vergleichbaren Versanddienstleister.</li><li>Liefer- und Fertigungsfristen sind Richtwerte, sofern sie nicht ausdrücklich schriftlich als Fixtermin vereinbart wurden. Bei unvorhersehbaren Verzögerungen (z. B. Maschinendefekt, Materialengpass) wird der Kunde unverzüglich informiert.</li><li>Beim Versand gehen Nutzen und Gefahr mit der Übergabe der Ware an das Transportunternehmen auf den Kunden über (Art. 185 OR), bei der Abholung mit der Übergabe an den Kunden.</li><li>Die Ware bleibt bis zur vollständigen Bezahlung aller Forderungen im Eigentum von 3D printed by Jundt.</li></ul>
 <h3>7. Rückgaberecht und Widerruf</h3>
-<ul><li>Im Schweizerischen Recht besteht kein gesetzliches Widerrufs- oder Rückgaberecht bei Online-Käufen.</li><li>Individuelle Druckaufträge &amp; Sonderanfertigungen: Ein Rückgabe- oder Widerrufsrecht für individuell angefertigte Produkte, Ersatzteile, Prototypen oder auf Kundenwunsch gedruckte Artikel ist ausdrücklich ausgeschlossen.</li><li>Standardartikel aus dem Shop: Eine Rückgabe von Standardartikeln wird nur nach vorheriger Absprache und innerhalb von 14 Tagen nach Erhalt akzeptiert, sofern die Ware unbenutzt, unbeschädigt und in der Originalverpackung ist. Die Rücksendekosten trägt der Kunde.</li></ul>
+<ul><li>Im Schweizerischen Recht besteht kein gesetzliches Widerrufs- oder Rückgaberecht bei Online-Käufen. Der Anbieter gewährt auch kein freiwilliges.</li><li><b>Rückgabe, Umtausch und Rückerstattung sind ausgeschlossen.</b> Das gilt für individuelle Druckaufträge und Sonderanfertigungen ebenso wie für Artikel aus dem Shop.</li><li>Tritt der Kunde nach Vertragsschluss zurück, schuldet er den vereinbarten Preis abzüglich der Kosten, die der Anbieter dadurch einspart.</li><li>Vorbehalten bleibt Ziffer 8, wenn ein Teil mangelhaft ist.</li></ul>
 <h3>8. Gewährleistung und Mängelrüge</h3>
-<ul><li>Der Kunde hat gelieferte Ware unverzüglich nach Empfang auf Vollständigkeit und offensichtliche Mängel zu prüfen.</li><li>Mängel sind dem Anbieter innerhalb von 5 Kalendertagen nach Erhalt schriftlich (inklusive Fotos des beanstandeten Teils und kurzer Fehlerbeschreibung) mitzuteilen. Verdeckte Mängel sind sofort nach Entdeckung zu rügen. Versäumt der Kunde die rechtzeitige Rüge, gilt die Ware als genehmigt (Art. 201 OR).</li><li>Liegt ein berechtigter Mangel vor, steht dem Anbieter das Recht zu, nach eigener Wahl innerhalb angemessener Frist einen kostenlosen Ersatzdruck (Nachbesserung / Neulieferung) durchzuführen. Ein Anspruch auf Minderung oder Rückabwicklung (Wandlung) besteht erst, wenn eine Nachbesserung fehlschlägt.</li><li>Keine Mängel sind Schäden oder Abweichungen, die auf:<ul><li>unvollständige, fehlerhafte oder ungeeignete CAD-Daten des Kunden zurückzuführen sind (z. B. zu dünne Wandstärken, falsche Wandanschlüsse),</li><li>normale Abnutzung, unsachgemässe Montage, Überlastung oder thermische/mechanische Fehlanwendung zurückzuführen sind.</li></ul></li></ul>
+<ul><li>Der Kunde hat gelieferte Ware unverzüglich nach Empfang auf Vollständigkeit und offensichtliche Mängel zu prüfen.</li><li>Mängel sind dem Anbieter innerhalb von 5 Kalendertagen nach Erhalt schriftlich (inklusive Fotos des beanstandeten Teils und kurzer Fehlerbeschreibung) mitzuteilen. Verdeckte Mängel sind sofort nach Entdeckung zu rügen. Versäumt der Kunde die rechtzeitige Rüge, gilt die Ware als genehmigt (Art. 201 OR).</li><li><b>Liegt ein berechtigter Mangel vor, bessert der Anbieter das Teil innerhalb angemessener Frist kostenlos nach oder druckt es neu.</b> Alle weiteren Ansprüche, namentlich auf Rückerstattung (Wandelung), Preisminderung und Schadenersatz, sind ausgeschlossen, soweit das Gesetz es zulässt. Gelingt der Ersatz endgültig nicht, gelten die gesetzlichen Rechte.</li><li>Keine Mängel sind Schäden oder Abweichungen, die auf:<ul><li>unvollständige, fehlerhafte oder ungeeignete CAD-Daten des Kunden zurückzuführen sind (z. B. zu dünne Wandstärken, falsche Wandanschlüsse),</li><li>normale Abnutzung, unsachgemässe Montage, Überlastung oder thermische/mechanische Fehlanwendung zurückzuführen sind.</li></ul></li></ul>
 <h3>9. Haftungsbeschränkung</h3>
-<ul><li>Der Anbieter haftet nur für Schäden, die auf vorsätzlicher oder grob fahrlässiger Pflichtverletzung beruhen. Die Haftung für leichte Fahrlässigkeit, indirekte Schäden, Mangelfolgeschäden, entgangenen Gewinn oder Datenverlust ist im gesetzlich zulässigen Rahmen (Art. 100 OR) ausgeschlossen.</li><li>Insbesondere haftet der Anbieter nicht für Schäden, die durch den fehlerhaften Einbau oder die fehlerhafte Nutzung eines 3D-gedruckten Bauteils an anderen Geräten, Anlagen oder Gegenständen entstehen.</li></ul>
+<ul><li>Der Anbieter druckt die Teile. Für Einbau, Verwendung und Eignung ist allein der Kunde verantwortlich.</li><li>Der Anbieter haftet nur für Schäden, die auf vorsätzlicher oder grob fahrlässiger Pflichtverletzung beruhen. Jede weitere Haftung ist ausgeschlossen, soweit das Gesetz es zulässt. Das gilt insbesondere für leichte Fahrlässigkeit, für Hilfspersonen (Art. 101 OR), für indirekte Schäden und Mangelfolgeschäden, für entgangenen Gewinn, Betriebsausfall und Datenverlust.</li><li>Insbesondere haftet der Anbieter nicht für Schäden, die durch den Einbau oder die Nutzung eines 3D-gedruckten Bauteils an anderen Geräten, Anlagen oder Gegenständen entstehen.</li><li>Vorbehalten bleibt die zwingende gesetzliche Haftung, namentlich für Vorsatz und grobe Fahrlässigkeit (Art. 100 OR) und nach dem Produktehaftpflichtgesetz.</li></ul>
 <h3>10. Datenschutz</h3>
 <p>Die Erhebung und Bearbeitung personenbezogener Daten (z. B. Name, Adresse, E-Mail-Adresse für Bestellabwicklung und Rechnungsstellung) erfolgt gemäss den Bestimmungen des Schweizer Datenschutzgesetzes (DSG). Weitere Informationen sind in der separaten Datenschutzerklärung aufgeführt.</p>
 <h3>11. Schlussbestimmungen</h3>
@@ -995,7 +1036,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
         <div data-address hidden><label class="lbl" for="cAddress">Lieferadresse</label><input type="text" id="cAddress" maxlength="300" autocomplete="street-address" placeholder="Strasse, PLZ und Ort"></div>
         <div><label class="lbl" for="cPay">Bezahlen mit</label><select id="cPay" data-pay></select></div>
         <div><label class="lbl" for="cNotes">Bemerkungen <span>freiwillig</span></label><textarea id="cNotes" maxlength="4000" placeholder="Zum Beispiel andere Farben"></textarea></div>
-        <label class="check"><input type="checkbox" id="cConsent" required><span>Ich akzeptiere die <a href="#infos/agb" target="_blank">AGB</a> und bin einverstanden, dass meine Angaben für die Bestellung verwendet werden.</span></label>
+        <label class="check"><input type="checkbox" id="cConsent" required><span>Ich akzeptiere die <a href="#infos/agb" target="_blank">AGB</a>. Rückgabe und Rückerstattung sind ausgeschlossen, fehlerhafte Teile drucke ich dir neu. Meine Angaben dürfen für die Bestellung verwendet werden.</span></label>
         <div class="err" id="cartErr" role="alert" hidden></div>
       </div>
     </div>
@@ -1411,7 +1452,7 @@ const PRODUCTS = [
 /* ================= 3D-Bühne (WebGL, Masse in Millimetern, Z zeigt nach oben) ================= */
 let rot = .5, grow = 1;
 // Kundendatei state.part: { v, n, dims, volume, area }
-let vase = null, vaseP = -1;
+let vase = null, vaseP = -1, zeigP = null;           // zeigP = Grösse, solange der Regler noch schwingt
 const PLATE = 256;                                  // Bauraum des Druckers
 const hexRgb = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
 
@@ -1481,11 +1522,15 @@ function makeVase(p) {
   const at = (t, a, d) => { const r = R * (.7 + .38 * Math.sin(t * 3.5 + .2) - .12 * t) * (1 + .075 * Math.cos(12 * (a + t * 1.15))) - d; return [Math.cos(a) * r, Math.sin(a) * r, t * H]; };
   const wall = (d, sign) => {
     const o = v.length / 7;
-    for (let i = 0; i <= T; i++) for (let j = 0; j <= A; j++) {
-      const t = i / T, a = j / A * Math.PI * 2, q = at(t, a, d), e = .002;
-      const x = at(t, a + e, d), y = at(t + e, a, d), n = norm(cross(x.map((k, m) => k - q[m]), y.map((k, m) => k - q[m]))).map(k => k * sign);
-      const rib = .5 + .5 * Math.cos(12 * (a + t * 1.15));
-      v.push(...q, ...n, sign > 0 ? (.62 + .38 * Math.min(1, t * 5)) * (.72 + .28 * rib) : .12 + .75 * t ** 5);
+    for (let i = 0; i <= T; i++) {
+      const t = i / T, f = R * (.7 + .38 * Math.sin(t * 3.5 + .2) - .12 * t), ft = R * (1.33 * Math.cos(t * 3.5 + .2) - .12);
+      for (let j = 0; j <= A; j++) {
+        // Radius r und seine Ableitungen nach Winkel (ra) und Höhe (rt) ergeben die Flächennormale
+        const a = j / A * Math.PI * 2, u = 12 * (a + t * 1.15), c = Math.cos(a), b = Math.sin(a), cu = Math.cos(u), su = Math.sin(u);
+        const r = f * (1 + .075 * cu) - d, ra = -.9 * f * su, rt = ft * (1 + .075 * cu) - 1.035 * f * su;
+        const x = H * (ra * b + r * c), y = H * (r * b - ra * c), z = -r * rt, l = sign / Math.sqrt(x * x + y * y + z * z);
+        v.push(c * r, b * r, t * H, x * l, y * l, z * l, sign > 0 ? (.62 + .38 * Math.min(1, t * 5)) * (.86 + .14 * cu) : .12 + .75 * t ** 5);
+      }
     }
     for (let i = 0; i < T; i++) for (let j = 0; j < A; j++) { const k = o + i * (A + 1) + j, u = k + A + 1; ix.push(k, k + 1, u, k + 1, u + 1, u); }
   };
@@ -1572,28 +1617,124 @@ const stages = {};
 const showPart = () => modus === 'druck' ? state.part : null;
 function drawAll() {
   let o = showPart();
-  if (!o) { if (vaseP !== state.p) { vase = makeVase(state.p); vaseP = state.p; } o = vase; }
+  if (!o) { const p = zeigP === null ? state.p : zeigP; if (vaseP !== p) { vase = makeVase(p); vaseP = p; } o = vase; }
   ['heroCanvas', 'sideCanvas'].forEach(id => { const cv = $(id); if (!cv.clientWidth) return; (stages[id] = stages[id] || new Stage(cv)).draw(o); });
 }
 let queued = false;
 function redraw() { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; drawAll(); }); }
+/* ================= Federn: Regler, Auswahlfelder, Seitenteile ================= */
+const FEDER = 'cubic-bezier(.34, 1.56, .64, 1)';
+// Ein Teil der Seite federt von unten herein
+function feder(el) { if (el && el.animate && !calm) el.animate([{ transform: 'translateY(18px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: FEDER }); }
+
+/* Regler: x = gezeigter Anteil, v = Tempo. Beim Erscheinen (neu) fährt er weich von null an seinen Platz */
+const regler = {}, anteil = e => (e.value - e.min) / (e.max - e.min);
+const BLASE = { heroSize: () => (state.own ? '' : 'ca. ') + state.g + ' g', size: () => (state.own ? '' : 'ca. ') + state.g + ' g', design: () => String(designHours()).replace('.', ',') + ' h', temp: e => e.value + ' °C' };
+const kommt = new IntersectionObserver(l => l.forEach(b => { const r = b.target.regler; if (b.isIntersecting && r.neu) { r.neu = false; r.weich = true; federn(r); } }), { threshold: .6 });
+$$('input[type=range]').forEach(e => {
+  const w = document.createElement('span'); w.className = 'regler'; e.before(w); w.append(e);
+  w.insertAdjacentHTML('beforeend', '<span aria-hidden="true"><i class="spur"></i><i class="fuell"></i><span class="bahn"><i class="dehn"><i class="knopf"></i></i><b class="blase num"></b></span></span>');
+  const r = regler[e.id] = w.regler = { e, w, x: anteil(e), v: 0, weich: false, neu: false, an: false };
+  e.addEventListener('pointerdown', () => { w.classList.add('zieht'); r.weich = false; });
+  ['pointerup', 'pointercancel', 'blur'].forEach(n => e.addEventListener(n, () => w.classList.remove('zieht')));
+  kommt.observe(w);
+});
+function reglerNeu(ansicht) { if (!calm) Object.values(regler).forEach(r => { if (ansicht.contains(r.e)) { r.neu = true; r.x = r.v = 0; zeig(r); } }); }
+function zeig(r) {
+  const s = r.w.style, x = Math.min(1.02, Math.max(-.02, r.x));
+  s.setProperty('--x', x.toFixed(4)); s.setProperty('--s', Math.min(.2, Math.abs(r.v) * .07).toFixed(3)); s.setProperty('--r', Math.max(-16, Math.min(16, r.v * -7)).toFixed(1) + 'deg');
+  if (r.e.id === 'temp') $('heatList').style.setProperty('--t', x * 100 + '%');
+}
+function federn(r) {
+  r.w.querySelector('.blase').textContent = BLASE[r.e.id](r.e);
+  if (r.neu) return;
+  if (calm) { r.x = anteil(r.e); return zeig(r); }
+  if (r.an || Math.abs(anteil(r.e) - r.x) < .0008) return;
+  r.an = true; let t0 = performance.now();
+  requestAnimationFrame(function step(t) {
+    if (r.neu) { r.an = false; return; }
+    const z = anteil(r.e), k = r.weich ? 110 : 480, c = r.weich ? 12 : 27, h = Math.min(.032, Math.max(0, (t - t0) / 1000)) / 4; t0 = t;
+    for (let i = 0; i < 4; i++) { r.v += (k * (z - r.x) - c * r.v) * h; r.x += r.v * h; }
+    const ruhe = Math.abs(z - r.x) < .0008 && Math.abs(r.v) < .01;
+    if (ruhe) { r.x = z; r.v = 0; }
+    if (r.e.dataset.range !== undefined && r.w.offsetWidth && !r.weich) { zeigP = ruhe ? null : r.x * 100; redraw(); }   // die Vase schwingt mit
+    zeig(r);
+    if (ruhe) r.an = r.weich = false; else requestAnimationFrame(step);
+  });
+}
+
+/* Auswahlfelder: eigene Liste, damit sie federnd aufgeht. Werte, Sperren und «change» laufen weiter über das echte Feld */
+let liste = null;                                    // { s, b, el, i }
+$$('select').forEach(s => {
+  const w = document.createElement('span'), b = document.createElement('button'), l = document.querySelector('label[for="' + s.id + '"]'); w.className = 'wahlfeld'; s.before(w); w.append(s, b);
+  s.tabIndex = -1; s.setAttribute('aria-hidden', 'true'); l.id = 'l-' + s.id; l.addEventListener('click', e => { e.preventDefault(); b.focus(); });
+  b.type = 'button'; b.id = 'b-' + s.id; b.className = 'wahl-knopf'; b.innerHTML = '<span class="sr" id="w-' + s.id + '"></span><svg viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  Object.entries({ role: 'combobox', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-labelledby': l.id + ' w-' + s.id }).forEach(([k, v]) => b.setAttribute(k, v));
+  const wert = () => { const o = s.selectedOptions[0]; $('w-' + s.id).textContent = o ? o.textContent : ''; };
+  s.addEventListener('focus', () => b.focus()); b.addEventListener('focus', wert); s.addEventListener('change', wert);
+  b.addEventListener('click', () => { if (liste) listeZu(); else listeAuf(s, b); });
+  b.addEventListener('blur', () => { if (liste && liste.b === b) listeZu(); });
+  b.addEventListener('keydown', e => {
+    const n = s.options.length, frei = (i, d) => { for (; i >= 0 && i < n; i += d) if (!s.options[i].disabled) return i; return -1; };
+    const pfeil = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!liste) { if (pfeil) { e.preventDefault(); listeAuf(s, b); } return; }
+    if (e.key === 'Tab') return listeZu();
+    let i = null;
+    if (pfeil) i = frei(liste.i + pfeil, pfeil); else if (e.key === 'Home') i = frei(0, 1); else if (e.key === 'End') i = frei(n - 1, -1);
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); return listeWahl(liste.i); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return listeZu(); }
+    else if (e.key.length === 1) { const o = [...s.options], p = x => !x.disabled && x.textContent.toLowerCase().startsWith(e.key.toLowerCase()); i = o.findIndex((x, j) => j > liste.i && p(x)); if (i < 0) i = o.findIndex(p); }
+    if (i === null) return; e.preventDefault(); if (i >= 0) markiere(i, true);
+  });
+});
+function listeAuf(s, b) {
+  const el = document.createElement('div'), dlg = s.closest('dialog'), r = b.getBoundingClientRect(); el.className = 'liste'; el.id = 'liste'; el.setAttribute('role', 'listbox'); el.setAttribute('aria-labelledby', 'l-' + s.id);
+  el.innerHTML = [...s.options].map((o, i) => '<div role="option" id="lo-' + i + '" style="--i:' + i + '" data-i="' + i + '" aria-selected="' + o.selected + '"' + (o.disabled ? ' aria-disabled="true"' : '') + '><span>' + esc(o.textContent) + '</span></div>').join('');
+  (dlg || document.body).append(el);
+  const breit = Math.min(innerWidth - 16, Math.max(r.width, 200)), unten = innerHeight - r.bottom - 14, oben = r.top - (dlg ? 14 : 80), hoch = unten < Math.min(280, el.scrollHeight) && oben > unten;
+  el.classList.toggle('hoch', hoch);
+  Object.assign(el.style, { width: breit + 'px', left: Math.max(8, Math.min(r.left, innerWidth - breit - 8)) + 'px', maxHeight: Math.min(360, hoch ? oben : unten) + 'px', [hoch ? 'bottom' : 'top']: (hoch ? innerHeight - r.top : r.bottom) + 6 + 'px' });
+  b.setAttribute('aria-expanded', 'true'); b.setAttribute('aria-controls', 'liste'); b.focus({ preventScroll: true });
+  liste = { s, b, el, i: -1 }; markiere(Math.max(0, s.selectedIndex), true);
+  el.addEventListener('mousedown', e => e.preventDefault());                       // der Fokus bleibt auf dem Feld
+  el.addEventListener('pointermove', e => { const d = e.target.closest('[data-i]'); if (d && e.pointerType === 'mouse' && !d.hasAttribute('aria-disabled')) markiere(+d.dataset.i); });
+  el.addEventListener('click', e => { const d = e.target.closest('[data-i]'); if (d) listeWahl(+d.dataset.i); });
+}
+function markiere(i, rollen) {
+  const a = liste.el.children; if (a[liste.i]) a[liste.i].classList.remove('an'); liste.i = i; if (!a[i]) return;
+  a[i].classList.add('an'); liste.b.setAttribute('aria-activedescendant', 'lo-' + i);
+  if (rollen) { const d = a[i], el = liste.el; if (d.offsetTop < el.scrollTop) el.scrollTop = d.offsetTop - 6; else if (d.offsetTop + d.offsetHeight > el.scrollTop + el.clientHeight) el.scrollTop = d.offsetTop + d.offsetHeight - el.clientHeight + 6; }
+}
+function listeWahl(i) {
+  const { s } = liste, o = s.options[i]; if (!o || o.disabled) return;
+  const neu = s.selectedIndex !== i; listeZu(); if (neu) { s.selectedIndex = i; s.dispatchEvent(new Event('change', { bubbles: true })); }
+}
+function listeZu() {
+  const { b, el } = liste; liste = null; b.setAttribute('aria-expanded', 'false'); ['aria-activedescendant', 'aria-controls'].forEach(k => b.removeAttribute(k));
+  el.removeAttribute('id'); el.style.pointerEvents = 'none'; [...el.children].forEach(d => d.removeAttribute('id'));
+  if (calm) el.remove(); else el.animate({ transform: 'scale(.96)', opacity: 0 }, { duration: 130, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }).onfinish = () => el.remove();
+}
+document.addEventListener('pointerdown', e => { if (liste && !liste.el.contains(e.target) && !liste.b.contains(e.target)) listeZu(); });
+addEventListener('scroll', e => { if (liste && e.target !== liste.el) listeZu(); }, true);
+['resize', 'hashchange'].forEach(n => addEventListener(n, () => { if (liste) listeZu(); }));
+
 // Das Teil wird einmal Schicht für Schicht gedruckt
 let printing = 0;
 function printOnce() {
   const id = ++printing;
   if (calm || document.hidden) { grow = 1; return redraw(); }
-  const t0 = performance.now(), dur = 2400, r0 = rot;
+  const t0 = performance.now(), dur = 2400; let war = 0;
   (function step(t) {
     if (id !== printing) return;
-    const k = Math.min(1, Math.max(.004, (t - t0) / dur)); grow = k;
-    rot = r0 + .7 * (1 - (1 - k) ** 3); drawAll();
+    const k = Math.min(1, Math.max(.004, (t - t0) / dur)), dreh = .7 * (1 - (1 - k) ** 3); grow = k;
+    rot += dreh - war; war = dreh; drawAll();         // dazuzählen, damit Drehen von Hand auch währenddessen geht
     if (k < 1) requestAnimationFrame(step);
   })(t0);
 }
 function spin(d) {
   if (calm) { rot += d; return redraw(); }
-  const t0 = performance.now(), r0 = rot;
-  (function step(t) { const k = Math.min(1, Math.max(0, (t - t0) / 350)); rot = r0 + d * (1 - (1 - k) ** 3); redraw(); if (k < 1) requestAnimationFrame(step); })(t0);
+  const t0 = performance.now(); let war = 0;
+  (function step(t) { const k = Math.min(1, Math.max(0, (t - t0) / 350)), dreh = d * (1 - (1 - k) ** 3); rot += dreh - war; war = dreh; redraw(); if (k < 1) requestAnimationFrame(step); })(t0);
 }
 ['heroCanvas', 'sideCanvas'].forEach(id => {
   const cv = $(id); let x = null;
@@ -1785,7 +1926,7 @@ function wahlZeigen() {
 }
 function update() {
   const m = matOf(state.mat), k = modus === 'konstruktion', d = k ? designHours() : 0;
-  $$('[data-range]').forEach(r => { r.value = state.p; r.style.setProperty('--pct', state.p + '%'); r.setAttribute('aria-valuetext', state.g + ' Gramm, ' + timeText(state.min)); });
+  $$('[data-range]').forEach(r => { r.value = state.p; r.setAttribute('aria-valuetext', state.g + ' Gramm, ' + timeText(state.min)); federn(regler[r.id]); });
   $$('[data-size]').forEach(e => { e.textContent = (state.own ? '' : 'ca. ') + state.g + ' g, ' + timeText(state.min); });
   $$('[data-mat]').forEach(e => { e.value = e.id === 'mat' && state.rat ? 'rat' : state.mat; });
   const o = showPart();
@@ -1799,7 +1940,7 @@ function update() {
   }
   $('color').value = state.color;
   $$('[data-colname]').forEach(e => { e.textContent = state.color; });
-  $$('[data-dots]').forEach(e => { e.innerHTML = m.colors.filter(c => COLORS[c]).map(c => '<button type="button" class="dot" style="--c:' + COLORS[c] + '" data-c="' + c + '" aria-label="' + c + '" aria-pressed="' + (c === state.color) + '"></button>').join(''); });
+  $$('[data-dots]').forEach(e => { if (e.dataset.m === m.id) return e.querySelectorAll('.dot').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === state.color)); e.dataset.m = m.id; e.innerHTML = m.colors.filter(c => COLORS[c]).map(c => '<button type="button" class="dot" style="--c:' + COLORS[c] + '" data-c="' + c + '" aria-label="' + c + '" aria-pressed="' + (c === state.color) + '"></button>').join(''); });
   $$('[data-price]').forEach(e => { e.textContent = chf(priceFor([[state, 1]], 0).total); });
   const pr = richtpreis(), n = pr.liste.length, st = pr.liste.reduce((a, t) => a + menge(t), 0), ohne = pr.alle.length - n;
   $$('[data-total]').forEach(e => { e.textContent = n ? chf(pr.total) : '–'; });
@@ -1808,8 +1949,9 @@ function update() {
     (n && !k && pr.liste.some(t => t.part && !t.own) ? ' Gewicht und Zeit sind aus der Datei geschätzt, mit 15 % Füllung.' : '') + (n ? direkt() ? ' Der definitive Preis steht in deinem Konto, sobald ich das Teil eingeplant habe.' : ' Den definitiven Preis nenne ich dir nach der Prüfung.' : '');
   $('matHint').innerHTML = state.rat ? 'Ich wähle das Material nach deinen Angaben. Hilfreich sind Zweck, Stabilität und Umgebung.' : esc(m.tagline) + ', hitzebeständig bis ' + esc(m.heat) + '. <a href="#material/' + m.id + '">Mehr zu ' + m.name + '</a>' + (passtNicht(state.mat, state.det).length ? '<br><b>Passt nicht zu deinen Angaben.</b> Unten findest du einen Vorschlag.' : '');
   koepfe(); wahlZeigen();
-  $('design').style.setProperty('--pct', $('design').value + '%');
+  federn(regler.design);
   $('designInfo').textContent = 'ca. ' + String(designHours()).replace('.', ',') + ' h, CHF ' + designHours() * CONFIG.konstruktion;
+  $('design').setAttribute('aria-valuetext', $('designInfo').textContent);
   redraw();
 }
 $$('[data-mat]').forEach(s => { s.innerHTML = MATERIALS.map(m => '<option value="' + m.id + '">' + m.name + (s.id === 'mat' ? ' (' + PREISE[m.id].zusatz + ')' : '') + '</option>').join('') + (s.id === 'mat' ? '<option value="rat">Weiss ich nicht, empfiehl mir etwas</option>' : ''); s.addEventListener('change', () => { setMat(s.value); update(); }); });
@@ -1817,12 +1959,14 @@ $$('[data-range]').forEach(r => r.addEventListener('input', () => { setSize(+r.v
 $('color').addEventListener('change', () => { state.color = state.wunsch = $('color').value; update(); });
 $$('[data-dots]').forEach(e => e.addEventListener('click', ev => { const b = ev.target.closest('.dot'); if (!b) return; state.color = state.wunsch = b.dataset.c; update(); const n = e.querySelector('[data-c="' + state.color + '"]'); if (n) n.focus(); }));
 ['g', 'h', 'm'].forEach(id => $(id).addEventListener('input', () => {
-  const n = x => Math.max(0, parseFloat($(x).value) || 0);
+  const n = x => Math.min(+$(x).max, Math.max(0, parseFloat($(x).value) || 0));
   state.own = true; state.g = Math.round(n('g')); state.min = Math.round(n('h') * 60 + n('m'));
   // Regler und Teil folgen dem eingegebenen Gewicht
   if (!showPart()) state.p = Math.round(Math.min(100, Math.max(0, state.g <= 100 ? (state.g - 25) / 75 * 50 : 50 + (state.g - 100) / 150 * 50)));
   update();
 }));
+// Beim Verlassen: ohne Gewicht gilt wieder die Schätzung, zu grosse Werte zeigen die Grenze
+['g', 'h', 'm'].forEach(id => $(id).addEventListener('change', () => { if (state.g < 1) weigh(); else werte(); update(); }));
 $('qty').addEventListener('input', () => { state.qty = $('qty').value; update(); });
 $('design').addEventListener('input', update);
 
@@ -2035,7 +2179,7 @@ function sendeText() {
 }
 
 /* Ansichten im Konto */
-function kTeil(id) { ['kLaden', 'kLogin', 'kNeu', 'kPruefen', 'kStart'].forEach(k => { $(k).hidden = k !== id; }); }
+function kTeil(id) { const war = $(id).hidden; ['kLaden', 'kLogin', 'kNeu', 'kPruefen', 'kStart'].forEach(k => { $(k).hidden = k !== id; }); if (war) feder($(id)); }
 function kFokus(id) { const h = $(id).querySelector('h2'); if (h && !$('konto').hidden) { scrollTo(0, 0); h.focus({ preventScroll: true }); } }
 function kZeigen() {
   werZeigen();
@@ -2390,10 +2534,11 @@ const byHeat = [...MATERIALS].sort((a, b) => b.heatMin - a.heatMin);
 $('heatList').innerHTML = byHeat.map(m => '<div class="heat-row"><b>' + m.name + '</b><div class="track" style="--g:' + pct(m.heatMin) + '%;--a:' + (m.heatMax ? Math.min(100, pct(m.heatMax)) : 100) + '%"></div><span data-h="' + m.id + '"></span></div>').join('');
 $('tempPre').innerHTML = [['Spülmaschine', 65], ['Auto im Sommer', 80], ['Motornähe', 110]].map(([t, v]) => '<button type="button" class="chip" data-t="' + v + '">' + t + '</button>').join('');
 function setTemp(t) {
-  $('temp').value = t; $('temp').style.setProperty('--pct', pct(t) + '%'); $('tempVal').textContent = t;
+  $('temp').value = t; federn(regler.temp); $('tempVal').textContent = t;
   $('tempScene').textContent = t <= 25 ? 'Raumtemperatur' : t <= 40 ? 'Heisser Sommertag' : t <= 60 ? 'Heisses Leitungswasser' : t <= 70 ? 'Spülmaschine' : t <= 85 ? 'Armaturenbrett im Sommer' : t <= 100 ? 'Kochendes Wasser' : 'In der Nähe eines Motors';
+  $('temp').setAttribute('aria-valuetext', t + ' °C, ' + $('tempScene').textContent);
   $$('#tempPre .chip').forEach(b => b.setAttribute('aria-pressed', +b.dataset.t === t));
-  $('heatList').style.setProperty('--t', pct(t) + '%');
+
   MATERIALS.forEach(m => { const s = t <= m.heatMin ? ['ok', 'hält'] : !m.heatMax ? ['warn', 'je nach Typ'] : t <= m.heatMax ? ['warn', 'grenzwertig'] : ['bad', 'verformt sich']; const e = document.querySelector('[data-h="' + m.id + '"]'); e.className = s[0]; e.textContent = s[1]; });
 }
 $('temp').addEventListener('input', () => setTemp(+$('temp').value));
@@ -2423,7 +2568,7 @@ function growFrom(p, back) {
   const t = document.querySelector('#prods [data-p="' + p.id + '"]'), a = t && t.getBoundingClientRect(), b = $('prod').getBoundingClientRect();
   if (calm || !a || !a.width) return null;
   const small = { transform: 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) scale(' + a.width / b.width + ')', opacity: 0 }, full = { transform: 'none', opacity: 1 };
-  return $('prod').animate(back ? [full, small] : [small, full], { duration: back ? 180 : 300, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: back ? 'forwards' : 'none' });
+  return $('prod').animate(back ? [full, small] : [small, full], { duration: back ? 180 : 400, easing: back ? 'cubic-bezier(.22, 1, .36, 1)' : FEDER, fill: back ? 'forwards' : 'none' });
 }
 function showProd(p, stay) {
   const d = $('prod'), was = current; current = p || null;
@@ -2438,7 +2583,7 @@ function showProd(p, stay) {
   const s = pick[p.id]; s.q = 1;
   $('prodBody').innerHTML = '<div class="pd-pic"><img src="' + p.img + '" alt="' + p.name + '"></div><div class="pd-text"><h2 id="prodTitle" tabindex="-1" autofocus>' + p.name + '</h2><p class="muted">' + p.line + '</p><p>' + p.text + '</p><ul>' + p.feats.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
     (p.options ? '<div class="choice" role="radiogroup" aria-label="Ausführung">' + p.options.map((o, i) => '<label><input type="radio" name="opt" value="' + i + '"' + (i === s.o ? ' checked' : '') + '><span>' + o.name + '<span class="num">CHF ' + chf(o.price) + '</span></span></label>').join('') + '</div>' : '') +
-    '<dl class="pd-facts">' + (p.size ? '<dt>Masse</dt><dd>' + p.size + '</dd>' : '') + '<dt>Bereit</dt><dd>in ' + LIEFERZEIT + '</dd><dt>Abholen</dt><dd>in Ziefen, ohne Zusatzkosten</dd><dt>Versand</dt><dd>Kosten gemäss Bestätigung</dd><dt>Rückgabe</dt><dd><a href="#infos/agb">nach Absprache innert 14 Tagen</a></dd></dl>' +
+    '<dl class="pd-facts">' + (p.size ? '<dt>Masse</dt><dd>' + p.size + '</dd>' : '') + '<dt>Bereit</dt><dd>in ' + LIEFERZEIT + '</dd><dt>Abholen</dt><dd>in Ziefen, ohne Zusatzkosten</dd><dt>Versand</dt><dd>Kosten gemäss Bestätigung</dd><dt>Rückgabe</dt><dd><a href="#infos/agb">ausgeschlossen</a></dd></dl>' +
     '<div class="prod-buy"><span class="price">CHF <span data-pp></span></span><span class="qty"><button type="button" data-d="-1" aria-label="Weniger">−</button><output class="num">1</output><button type="button" data-d="1" aria-label="Mehr">+</button></span><button type="button" class="btn btn-main" data-add>In den Warenkorb</button><button type="button" class="btn btn-line" data-cart hidden>Warenkorb ansehen</button><span class="sr" role="status"></span></div></div>';
   prodPrice();
   if (!d.open) { d.showModal(); anim = growFrom(p); }
@@ -2458,8 +2603,8 @@ $('prodBody').addEventListener('click', e => {
   else {
     const ex = items.find(i => i.key === p.id + s.o);
     if (ex) ex.q = Math.min(99, ex.q + s.q); else items.push(itemOf(p, s.o, s.q));
-    s.q = 1; renderCart(); b.textContent = 'Hinzugefügt'; setTimeout(() => { b.textContent = 'In den Warenkorb'; }, 1400);
-    $('prodBody').querySelector('[data-cart]').hidden = false; $('prodBody').querySelector('[role=status]').textContent = p.name + ' im Warenkorb';
+    s.q = 1; renderCart(); korbPlopp(); b.textContent = 'Hinzugefügt'; setTimeout(() => { b.textContent = 'In den Warenkorb'; }, 1400);
+    const c = $('prodBody').querySelector('[data-cart]'); if (c.hidden) { c.hidden = false; feder(c); } $('prodBody').querySelector('[role=status]').textContent = p.name + ' im Warenkorb';
   }
   prodPrice();
 });
@@ -2479,6 +2624,15 @@ function renderCart() {
     : '<div class="cart-body">' + items.map(i => '<div class="item"><img src="' + i.img + '" alt=""><div><b style="font-weight:600">' + i.name + '</b><div class="small muted">' + i.v + '</div><span class="qty"><button type="button" data-k="' + i.key + '" data-d="-1" aria-label="Weniger ' + i.name + '">−</button><output class="num">' + i.q + '</output><button type="button" data-k="' + i.key + '" data-d="1" aria-label="Mehr ' + i.name + '">+</button></span></div><b class="num" style="font-weight:600">' + chf(i.q * i.price) + '</b></div>').join('') + '</div>' +
       '<div class="cart-foot"><div class="total"><span>Total</span><span class="price" style="font-size:1.6rem">CHF ' + chf(sum()) + '</span></div><button type="button" class="btn btn-main" data-next>Weiter zur Bestellung</button></div>';
 }
+// Der Wagen im Kopf ploppt kurz auf. Weil das Produktfenster den Kopf abdunkelt, springt eine Kopie davor
+function korbPlopp() {
+  if (calm) return;
+  const o = $('cartOpen'), r = o.getBoundingClientRect(), k = document.createElement('span'); k.className = 'korb-kopie'; k.setAttribute('aria-hidden', 'true'); k.innerHTML = o.innerHTML; k.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  Object.assign(k.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  (document.querySelector('dialog[open]') || document.body).append(k);
+  k.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.55) rotate(-8deg)', offset: .3 }, { transform: 'scale(1.2) rotate(5deg)', offset: .5 }, { transform: 'scale(1.32) rotate(-2deg)', offset: .68 }, { transform: 'scale(1.28)', offset: .82 }, { transform: 'scale(1)' }], { duration: 900, easing: 'ease-out' }).onfinish = () => k.remove();
+  const n = k.querySelector('.count'); if (n) n.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 400, delay: 160, easing: FEDER, fill: 'backwards' });
+}
 let sent = null;
 function cartView(v) {
   $('cartList').style.display = v === 'form' ? 'none' : 'contents';
@@ -2486,6 +2640,7 @@ function cartView(v) {
   $('cartTitle').textContent = v === 'form' ? 'Bestellung' : v === 'done' ? 'Danke für deine Bestellung' : 'Warenkorb';
   if (v === 'done') $('cartList').innerHTML = '<div class="cart-body"><div class="empty" role="status"><p>Deine Bestellung ist bei mir angekommen. Die Rechnung lege ich dir später in dein Konto.</p><ul class="sum">' + sent.items.map(i => '<li><span>' + i.q + ' × ' + i.name + (i.v ? '<span class="small muted">' + i.v + '</span>' : '') + '</span><span class="num">' + chf(i.q * i.price) + '</span></li>').join('') + '<li><b>Total' + (sent.post ? ', zuzüglich Versand' : '') + '</b><b class="num">CHF ' + chf(sent.total) + '</b></li></ul><p class="muted">Auftrag ' + esc(sent.nr) + ', bereit in ' + LIEFERZEIT + '. Den Stand siehst du jederzeit in deinem Konto.</p><button type="button" class="btn btn-main" data-konto>Meine Aufträge ansehen</button><button type="button" class="btn btn-line" data-close>Schliessen</button></div></div>';
 }
+const korbFeder = () => feder($('cartForm').hidden ? $('cartList').querySelector('.cart-body > *') : $('cartFormBody').querySelector('.cart-form'));
 // Die Zurück-Taste schliesst zuerst den Warenkorb
 let after = null;
 function openCart() { if ($('cart').open) return; renderCart(); cartView('list'); $('cart').showModal(); history.pushState({ cart: 1 }, ''); }
@@ -2495,13 +2650,13 @@ $('cartOpen').addEventListener('click', openCart);
 $('cartClose').addEventListener('click', () => closeCart());
 $('cart').addEventListener('cancel', e => { e.preventDefault(); closeCart(); });
 $('cart').addEventListener('click', e => { if (e.target === $('cart')) closeCart(); });
-$('cartBack').addEventListener('click', () => cartView('list'));
+$('cartBack').addEventListener('click', () => { cartView('list'); korbFeder(); });
 $('cartList').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if ('shop' in b.dataset) closeCart(() => { location.hash = '#shop'; });
   else if ('close' in b.dataset) closeCart();
   else if ('konto' in b.dataset) closeCart(() => { location.hash = '#konto'; });
-  else if ('next' in b.dataset) { if (!bereit()) return zumKonto('cart'); cartView('form'); $('cartTitle').focus(); }
+  else if ('next' in b.dataset) { if (!bereit()) return zumKonto('cart'); cartView('form'); korbFeder(); $('cartTitle').focus(); }
   else { const i = items.find(x => x.key === b.dataset.k); i.q = Math.min(99, i.q + +b.dataset.d); if (i.q < 1) items = items.filter(x => x !== i); renderCart(); }
 });
 $('cartForm').addEventListener('submit', async e => {
@@ -2519,7 +2674,7 @@ $('cartForm').addEventListener('submit', async e => {
       Artikel: items.map(i => i.q + ' x ' + i.name + (i.v ? ' (' + i.v + ')' : '') + ' = CHF ' + chf(i.q * i.price)).join('\n'), Total: 'CHF ' + chf(sum()) + (post ? ' zuzüglich Versand' : ''),
       Uebergabe: uebergabe, ...(post ? { Lieferadresse: $('cAddress').value.trim() } : {}), Bezahlung: $('cPay').value, Bemerkungen: $('cNotes').value.trim() || 'keine' });
     sent = { items, total: sum(), email: profil.email, post, nr };
-    items = []; renderCart(); f.reset(); f.applyDelivery(); cartView('done'); $('cartTitle').focus();
+    items = []; renderCart(); f.reset(); f.applyDelivery(); cartView('done'); korbFeder(); $('cartTitle').focus();
   } catch (x) { showErr(err, failText); err.scrollIntoView({ block: 'nearest' }); }
   btn.disabled = false; btn.textContent = 'Bestellung abschicken';
 });
@@ -2536,6 +2691,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && $('nav').classList.
 function route(first) {
   const [v, sub] = location.hash.slice(1).split('/'), view = VIEWS[v] ? v : 'start';
   const stay = first !== true && view === 'shop' && !$('shop').hidden, prod = view === 'shop' && PRODUCTS.find(p => p.id === sub);
+  if (!stay) { const O = ['start', 'auftrag', 'material', 'shop', 'infos', 'konto'], alt = O.findIndex(k => !$(k).hidden); $(view).style.setProperty('--von', (O.indexOf(view) < alt ? -40 : 40) + 'px'); reglerNeu($(view)); }
   if (!stay) Object.keys(VIEWS).forEach(k => { $(k).hidden = k !== view; $(k).classList.toggle('in', k === view && first !== true); });
   $$('#nav a').forEach(a => a.getAttribute('href') === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = view === 'start' ? '3D printed by Jundt | ' + VIEWS.start : (prod ? prod.name : VIEWS[view]) + ' | 3D printed by Jundt';
