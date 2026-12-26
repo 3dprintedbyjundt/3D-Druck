@@ -881,7 +881,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
 <ul><li>Bereitstellung, Wartung und Optimierung der Website</li><li>Bearbeitung von Offertanfragen, technischen Prüfungen von 3D-Modellen und Kommunikation</li><li>Erfüllung von Kauf- und Werkverträgen (Fertigung, Verpackung, Versand und Rechnungsstellung)</li><li>Einhaltung gesetzlicher Buchführungs- und Aufbewahrungspflichten</li></ul>
 <h3>4. Weitergabe an Dritte &amp; Auftragsbearbeiter</h3>
 <p>Eine Weitergabe von Daten an Dritte erfolgt nur, soweit dies zur Vertragserfüllung oder zum Betrieb der Website zwingend erforderlich ist:</p>
-<ul><li>Hosting: Diese Website liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf bearbeitet GitHub technische Zugriffsdaten wie die IP-Adresse. Dabei können Daten in die USA gelangen.</li><li>Kundenkonto und Datenbank: Konto, Aufträge und hochgeladene Dateien speichere ich bei Google Firebase (Authentication und Cloud Firestore). Dabei können Daten ausserhalb der Schweiz bearbeitet werden, auch in den USA.</li><li>Benachrichtigung: Zu jeder Anfrage, Bestellung und Antwort auf eine Offerte schickt mir der Dienst FormSubmit (formsubmit.co) eine E-Mail. Dabei bearbeitet der Dienst die Angaben aus dem Auftrag, auch ausserhalb der Schweiz. Hochgeladene Dateien gehen nicht an diesen Dienst.</li><li>E-Mail: Das Postfach liegt bei Gmail (Google).</li><li>Schriften: Die Schriften werden von Google Fonts geladen. Dabei erhält Google die IP-Adresse.</li><li>Logistikpartner: Zur Zustellung physischer Produkte übergebe ich Adressdaten an Schweizer Transportunternehmen (z. B. Die Schweizerische Post).</li><li>Zahlungsdienstleister: Bei einer Zahlung mit TWINT oder per Banküberweisung bearbeiten TWINT bzw. die beteiligten Banken die Zahlungsdaten. Diese Website übermittelt ihnen keine Daten.</li></ul>
+<ul><li>Hosting: Diese Website liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf bearbeitet GitHub technische Zugriffsdaten wie die IP-Adresse. Dabei können Daten in die USA gelangen.</li><li>Kundenkonto und Datenbank: Konto, Aufträge und hochgeladene Dateien speichere ich bei Google Firebase (Authentication und Cloud Firestore). Dabei können Daten ausserhalb der Schweiz bearbeitet werden, auch in den USA.</li><li>Benachrichtigung: Zu jeder Anfrage, Bestellung, Antwort auf eine Offerte und gemeldeten Zahlung schickt mir der Dienst FormSubmit (formsubmit.co) eine E-Mail. Dabei bearbeitet der Dienst die Angaben aus dem Auftrag, auch ausserhalb der Schweiz. Hochgeladene Dateien gehen nicht an diesen Dienst.</li><li>E-Mail: Das Postfach liegt bei Gmail (Google).</li><li>Schriften: Die Schriften werden von Google Fonts geladen. Dabei erhält Google die IP-Adresse.</li><li>Logistikpartner: Zur Zustellung physischer Produkte übergebe ich Adressdaten an Schweizer Transportunternehmen (z. B. Die Schweizerische Post).</li><li>Zahlungsdienstleister: Bei einer Zahlung mit TWINT oder per Banküberweisung bearbeiten TWINT bzw. die beteiligten Banken die Zahlungsdaten. Diese Website übermittelt ihnen keine Daten.</li></ul>
 <h3>5. Cookies und Speicher im Browser</h3>
 <p>Diese Website setzt keine eigenen Cookies und nutzt keine Webanalyse. Dein Browser speichert den Warenkorb, bis du den Tab schliesst, und deine Anmeldung im Kundenkonto, bis du dich abmeldest.</p>
 <h3>6. Externe Links &amp; Social Media</h3>
@@ -1632,7 +1632,7 @@ const STUFEN = ['Eingegangen', 'Im Druck', 'Gedruckt', 'Rechnung', 'Erledigt'], 
 function lage(a) {
   let [name, n, f, text] = STAND[a.status] || STAND.neu; const r = a.rechnung;
   if (n === 3 && r && r.bezahlt) [name, n, f] = ['Erledigt', 5, 'gut'];
-  else if (n === 3 && r) { [name, n, f] = ['Rechnung offen', 4, 'zahlen']; text += ' Es fehlt nur noch die Zahlung.'; }
+  else if (n === 3 && r) { [name, n, f] = ['Rechnung offen', 4, 'zahlen']; text += a.gemeldet ? ' Ich prüfe deine Zahlung.' : ' Es fehlt nur noch die Zahlung.'; if (a.gemeldet) name = 'Zahlung wird geprüft'; }
   return { name, n, f, text };
 }
 /* Balken mit Stufen. War der Auftrag vorher auf einer anderen Stufe, wächst er von dort weiter */
@@ -1790,7 +1790,9 @@ function aufHtml(a, offen) {
     laufHtml(a, l) + '</summary><div class="auf-in"><p>' + (a.antwort && a.status === 'offerte' ? 'Danke für deine Antwort. Ich melde mich.' : a.status === 'offerte' && alt ? 'Die Offerte ist abgelaufen. Schreib mir, dann erneuere ich sie.' : l.text) + '</p>' +
     (o && !r ? '<h3>Offerte ' + esc(o.nr) + '</h3>' + zeilen(o.zeilen, o.betrag) + (o.bis ? '<p class="small muted">Gültig bis ' + datum(o.bis) + '</p>' : '') +
       (fragt ? '<div class="ja-nein"><button type="button" class="btn btn-main" data-antwort="angenommen">Offerte annehmen</button><button type="button" class="btn btn-line" data-antwort="abgelehnt">Ablehnen</button></div><p class="small muted">Mit dem Annehmen bestellst du verbindlich zu diesem Preis. Es gelten die <a href="#infos/agb">AGB</a>.</p><div class="err" role="alert" hidden></div>' : '') : '') +
-    (r ? '<h3>Rechnung ' + esc(r.nr) + '</h3>' + zeilen(r.zeilen, r.betrag) + '<p class="small muted">' + (r.bezahlt ? 'Bezahlt, vielen Dank.' : 'Zahlbar bis ' + datum(r.faellig) + '. Die Rechnung bekommst du per E-Mail.') + '</p>' : '') +
+    (r ? '<h3>Rechnung ' + esc(r.nr) + '</h3>' + zeilen(r.zeilen, r.betrag) + '<p class="small muted">' + (r.bezahlt ? 'Bezahlt, vielen Dank.' : 'Zahlbar bis ' + datum(r.faellig) + (a.pdf ? '. Den Einzahlungsschein findest du in der PDF.' : '. Die Rechnung als PDF folgt.')) + '</p>' +
+      (r.bezahlt ? '' : a.gemeldet ? '<p>Du hast die Zahlung am ' + datum(a.gemeldet.am) + ' gemeldet. Ich prüfe sie und bestätige sie hier.</p>' : a.nichtGefunden ? '<p class="err">Deine Zahlung ist bei mir noch nicht vollständig angekommen. Prüfe sie und melde sie danach noch einmal.</p>' : '') +
+      (a.pdf || !r.bezahlt && !a.gemeldet ? '<div class="ja-nein">' + (a.pdf ? '<button type="button" class="btn btn-main" data-pdf>Rechnung herunterladen</button>' : '') + (r.bezahlt || a.gemeldet ? '' : '<button type="button" class="btn btn-line" data-bezahlt>Ich habe bezahlt</button>') + '</div><div class="err" role="alert" data-zerr hidden></div>' : '') : '') +
     (!o && !r && best ? zeilen(a.positionen.map(p => ({ t: p.q + ' × ' + p.name + (p.v ? '\n' + p.v : ''), b: p.q * p.preis })), a.total) : '') +
     (best ? '' : '<dl class="pd-facts">' + Object.entries(q).filter(([k, v]) => v && k !== 'art').map(([k, v]) => '<dt>' + esc(k) + '</dt><dd style="overflow-wrap:anywhere">' + esc(v) + '</dd>').join('') + '</dl>') +
     '<p class="small muted">' + esc(a.uebergabe) + (a.lieferadresse ? ': ' + esc(a.lieferadresse) : '') + '. Bezahlung: ' + esc(a.zahlung) + '.</p></div></details>';
@@ -1801,6 +1803,20 @@ function listeZeigen() {
   $('kListe').innerHTML = auftraege.length ? auftraege.map(a => aufHtml(a, auf.includes(a.id))).join('')
     : '<div class="karte"><p>Du hast noch nichts bestellt.</p><div class="ja-nein"><a class="btn btn-main" href="#auftrag">Auftrag anfragen</a><a class="btn btn-line" href="#shop">Zum Shop</a></div></div>';
 }
+$('kListe').addEventListener('click', e => {
+  const b = e.target.closest('[data-pdf]'); if (!b) return;
+  const p = auftraege.find(x => x.id === b.closest('.auf').dataset.id).pdf, a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([p.d.toUint8Array()], { type: 'application/pdf' })); a.download = p.name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+});
+$('kListe').addEventListener('click', e => {
+  const b = e.target.closest('[data-bezahlt]'); if (!b) return;
+  const box = b.closest('.auf'), a = auftraege.find(x => x.id === box.dataset.id);
+  mitKnopf(b, 'Wird gemeldet', async () => {
+    await fb.s.updateDoc(fb.s.doc(fb.db, 'shopAuftraege', a.id), { gemeldet: { am: fb.s.serverTimestamp() } });
+    melden({ _subject: 'Zahlung gemeldet: Rechnung ' + a.rechnung.nr + ' von ' + profil.name, _replyto: profil.email, Auftrag: a.nr, Rechnung: a.rechnung.nr, Betrag: 'CHF ' + chf(+a.rechnung.betrag), Name: profil.name });
+  }, box.querySelector('[data-zerr]'));
+});
 $('kListe').addEventListener('click', async e => {
   const b = e.target.closest('[data-antwort]'); if (!b) return;
   const box = b.closest('.auf'), err = box.querySelector('.err');
@@ -2050,7 +2066,7 @@ function cartView(v) {
   $('cartList').style.display = v === 'form' ? 'none' : 'contents';
   $('cartForm').hidden = v !== 'form';
   $('cartTitle').textContent = v === 'form' ? 'Bestellung' : v === 'done' ? 'Danke für deine Bestellung' : 'Warenkorb';
-  if (v === 'done') $('cartList').innerHTML = '<div class="cart-body"><div class="empty" role="status"><p>Deine Bestellung ist bei mir angekommen. Die Rechnung schicke ich dir per E-Mail an <b style="font-weight:600;overflow-wrap:anywhere">' + esc(sent.email) + '</b>.</p><ul class="sum">' + sent.items.map(i => '<li><span>' + i.q + ' × ' + i.name + (i.v ? '<span class="small muted">' + i.v + '</span>' : '') + '</span><span class="num">' + chf(i.q * i.price) + '</span></li>').join('') + '<li><b>Total' + (sent.post ? ', zuzüglich Versand' : '') + '</b><b class="num">CHF ' + chf(sent.total) + '</b></li></ul><p class="muted">Auftrag ' + esc(sent.nr) + ', bereit in ' + LIEFERZEIT + '. Den Stand siehst du jederzeit in deinem Konto.</p><button type="button" class="btn btn-main" data-konto>Meine Aufträge ansehen</button><button type="button" class="btn btn-line" data-close>Schliessen</button></div></div>';
+  if (v === 'done') $('cartList').innerHTML = '<div class="cart-body"><div class="empty" role="status"><p>Deine Bestellung ist bei mir angekommen. Die Rechnung lege ich dir später in dein Konto.</p><ul class="sum">' + sent.items.map(i => '<li><span>' + i.q + ' × ' + i.name + (i.v ? '<span class="small muted">' + i.v + '</span>' : '') + '</span><span class="num">' + chf(i.q * i.price) + '</span></li>').join('') + '<li><b>Total' + (sent.post ? ', zuzüglich Versand' : '') + '</b><b class="num">CHF ' + chf(sent.total) + '</b></li></ul><p class="muted">Auftrag ' + esc(sent.nr) + ', bereit in ' + LIEFERZEIT + '. Den Stand siehst du jederzeit in deinem Konto.</p><button type="button" class="btn btn-main" data-konto>Meine Aufträge ansehen</button><button type="button" class="btn btn-line" data-close>Schliessen</button></div></div>';
 }
 // Die Zurück-Taste schliesst zuerst den Warenkorb
 let after = null;
