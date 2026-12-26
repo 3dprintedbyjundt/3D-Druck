@@ -304,7 +304,8 @@ legend { font: 600 1.5rem var(--title); padding: 0; margin-bottom: 20px; }
 .hint { font-size: .9rem; color: var(--muted); margin-top: 8px; }
 .err { border-left: 3px solid var(--bad); background: #FDF1F1; padding: 12px 16px; }
 .side { position: sticky; top: 96px; }
-.side .scene { height: 250px; }
+.side .scene, #dateiSchau .scene { height: 250px; }
+#dateiSchau .scene { margin-top: 12px; border-radius: 12px; scroll-margin: 88px 0; }
 .side details summary { padding: 9px 0; font-weight: 500; color: var(--accent-hover); }
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
 .three label { font-size: .85rem; }
@@ -330,6 +331,11 @@ legend { font: 600 1.5rem var(--title); padding: 0; margin-bottom: 20px; }
 .teilliste p { overflow-wrap: anywhere; }
 .teilliste .btn-text { justify-self: start; min-height: 44px; }
 .teilliste .wege { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 24px; }
+#kTeilListe li { padding: 20px 0 8px; }
+#kTeilListe li > b { font-size: 1.1rem; }
+.var { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; align-items: center; padding: 8px 0 8px 16px; border-left: 2px solid var(--border); }
+.var p { grid-column: 1; }
+.teilliste .var .btn-text { grid-column: 2; grid-row: 1 / 3; }
 #kTeile { margin-top: 48px; }
 #teilPlus { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
 #teilPlus[hidden] { display: none; }
@@ -535,6 +541,8 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
   .auf summary, .auf-in { padding-inline: 16px; }
   .stufen { display: none; }
   .plz { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+  .var { grid-template-columns: minmax(0, 1fr); padding-block: 4px; }
+  .teilliste .var .btn-text { grid-column: 1; grid-row: auto; }
   .pd { width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 20px 20px 0 0; }
   .pd-in { grid-template-columns: minmax(0, 1fr); }
   .pd-pic { padding: 24px 64px 8px; border: 0; }
@@ -643,7 +651,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
       <div class="controls-price">
         <div>
           <div class="muted small">Ungefähr, 1 Stück</div>
-          <div class="price">CHF <span data-price>15.25</span></div>
+          <div class="price"><span data-price>ca. CHF 19</span></div>
         </div>
         <a class="btn btn-main" href="#auftrag" data-mode="druck">Anfragen</a>
       </div>
@@ -691,7 +699,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
   <section class="wrap faq-grid">
     <div><h2>Häufige Fragen</h2><p class="muted" style="margin-top:16px">Etwas anderes? Schreib mir an <a href="mailto:3dprintedbyjundt@gmail.com">3dprintedbyjundt@gmail.com</a></p></div>
     <div class="faq">
-      <details><summary>Was kostet ein 3D-Druck?</summary><p>Der Preis setzt sich aus Material, Druckzeit und einer Grundpauschale von CHF 6 pro Auftrag zusammen. Der Mindestbetrag ist CHF 12. Im Auftragsformular siehst du die Schätzung sofort.</p></details>
+      <details><summary>Was kostet ein 3D-Druck?</summary><p>Der Preis richtet sich nach Material, Grösse und Druckzeit. Der Mindestbetrag ist CHF 12. Im Auftragsformular siehst du sofort eine grobe Schätzung, den definitiven Preis nenne ich dir nach der Prüfung.</p></details>
       <details><summary>Ich habe kein 3D-Modell. Was nun?</summary><p>Wähle im Formular «Konstruktion anfragen» und beschreibe, was du brauchst. Ich zeichne das Teil für dich und verrechne nach Aufwand, etwa CHF 30 pro Stunde.</p></details>
       <details><summary>Welche Modelle kann ich schicken?</summary><p>Eine eigene STL- oder 3MF-Datei bis 10 MB oder einen Link, zum Beispiel von MakerWorld oder Printables. Skizzen und Masse kannst du danach per E-Mail schicken.</p></details>
       <details><summary>Wie schnell ist mein Teil fertig?</summary><p>Du gibst deinen Wunschtermin an. Frühestens geht es drei Tage nach der Anfrage.</p></details>
@@ -738,6 +746,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
                   <strong id="fileName"></strong>
                   <div class="muted small" id="fileInfo" role="status"></div>
                 </div>
+                <div id="dateiSchau"></div>
                 <button type="button" class="btn-text small" id="fileClear" hidden>Datei entfernen</button>
               </div>
               <div>
@@ -825,7 +834,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
           </details>
           <div aria-live="polite">
             <div class="muted small">Geschätzter Preis</div>
-            <div class="price" style="margin:4px 0 8px">CHF <span data-total>15.25</span></div>
+            <div class="price" style="margin:4px 0 8px"><span data-total>ca. CHF 19</span></div>
             <div class="small muted" id="priceSum"></div>
           </div>
         </div>
@@ -919,7 +928,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
 
   <div class="konto" id="kStart" hidden>
     <section style="margin:0"><div class="karte" id="kSammel" hidden></div><h2 style="margin-bottom:24px" tabindex="-1">Meine Aufträge</h2><div id="kListe"></div>
-      <div id="kTeile" hidden><h2 tabindex="-1">Meine Teile</h2><p class="muted" style="margin:12px 0 24px">Bestell ein Teil nochmals, oder schick mir eine geänderte Datei. Material und Angaben bleiben gleich.</p><ul class="teilliste" id="kTeilListe"></ul><button type="button" class="btn btn-line" id="kTeilAlle" style="margin-top:20px" hidden></button><input type="file" id="neueVersion" accept=".stl,.3mf" hidden></div></section>
+      <div id="kTeile" hidden><h2 tabindex="-1">Meine Teile</h2><p class="muted" style="margin:12px 0 24px">Hier findest du jedes Teil mit seinen Varianten. Bestell eine davon nochmals, oder schick mir eine geänderte Datei. Material und Angaben kommen dann von der neusten Variante.</p><ul class="teilliste" id="kTeilListe"></ul><button type="button" class="btn btn-line" id="kTeilAlle" style="margin-top:20px" hidden></button><input type="file" id="neueVersion" accept=".stl,.3mf" hidden></div></section>
     <aside class="karte"><h3>Meine Angaben</h3><address class="adr" id="kAngaben"></address>
       <button type="button" class="btn btn-line" id="kAendern">Angaben ändern</button>
       <button type="button" class="btn-text" style="justify-self:start" data-abmelden>Abmelden</button>
@@ -999,7 +1008,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
 </div>
 </main>
 
-<div class="price-bar"><span class="muted">Geschätzter Preis</span><span class="num">CHF <span data-total>15.25</span></span></div>
+<div class="price-bar"><span class="muted">Geschätzter Preis</span><span class="num" data-total>ca. CHF 19</span></div>
 
 <footer class="foot">
   <div class="wrap">
@@ -1426,7 +1435,8 @@ const EIGNUNG = {
 const MUSS = { 'Fein': ['schoen', 2], 'Besonders schön': ['schoen', 3], 'Eine Seite muss schön sein': ['schoen', 2], 'Stabil': ['fest', 2], 'Sehr stabil': ['fest', 3], 'Aussen': ['aussen', 1], 'Feuchtigkeit': ['feucht', 1], 'Wärme bis 70 °C': ['hitze', 70], 'Hitze über 70 °C': ['hitze', 90] };
 const GERN = { 'Sichtteil': ['schoen', 3], 'Ganz sichtbar': ['schoen', 3], 'Halterung': ['fest', 2], 'Verbautes Teil': ['fest', 2], 'Ersatzteil': ['fest', 2], 'Aussen': ['aussen', 2], 'Bewegt sich oder reibt': ['reibt', 1] };
 const GRUND = { schoen: 'Oberfläche zu technisch', fest: 'zu wenig stabil', aussen: 'nicht für draussen', feucht: 'nicht für Feuchtigkeit', hitze: 'wird zu früh weich' };
-const CONFIG = { strom: 0.24, ausschuss: 1.15, pauschale: 6, minimum: 12, konstruktion: 30, vorlauf: 3, maxMB: 10 };
+// reserve = Zuschlag auf den Druckpreis, damit die grobe Schätzung eher zu hoch als zu tief ist
+const CONFIG = { strom: 0.24, ausschuss: 1.15, reserve: 1.2, pauschale: 6, minimum: 12, konstruktion: 30, vorlauf: 3, maxMB: 10 };
 const ZAHLUNG = ['Rechnung mit QR-Zahlteil', 'TWINT', 'Bar bei Abholung'];
 const LIEFERZEIT = '3 bis 5 Werktagen';
 // size: Masse, zum Beispiel 'Durchmesser 9 cm, 5 mm dick'. Leer = die Zeile erscheint nicht
@@ -1763,9 +1773,21 @@ async function unzip(buf) {
   const dv = new DataView(buf), out = {}; let e = buf.byteLength - 22;
   while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
   if (e < 0) throw new Error('kein ZIP');
+  // Fusion 360 schreibt ZIP64: grosse Zahlen stehen als ffffffff im Verzeichnis und die echten Werte dahinter
+  const VOLL = 0xffffffff, u64 = o => Number(dv.getBigUint64(o, true));
   let p = dv.getUint32(e + 16, true);
+  if (p === VOLL) p = u64(u64(e - 12) + 48);
   for (let i = dv.getUint16(e + 10, true); i > 0; i--) {
-    const how = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true), full = dv.getUint32(p + 24, true), nl = dv.getUint16(p + 28, true), at = dv.getUint32(p + 42, true);
+    const how = dv.getUint16(p + 10, true), nl = dv.getUint16(p + 28, true);
+    let size = dv.getUint32(p + 20, true), full = dv.getUint32(p + 24, true), at = dv.getUint32(p + 42, true);
+    for (let x = p + 46 + nl, end = x + dv.getUint16(p + 30, true); x + 4 <= end; x += 4 + dv.getUint16(x + 2, true)) {
+      if (dv.getUint16(x, true) !== 1) continue;
+      let o = x + 4;
+      if (full === VOLL) { full = u64(o); o += 8; }
+      if (size === VOLL) { size = u64(o); o += 8; }
+      if (at === VOLL) at = u64(o);
+      break;
+    }
     const name = new TextDecoder().decode(new Uint8Array(buf, p + 46, nl));
     if (/\.model$/i.test(name)) {
       if (full > 3e8) throw new Error('zu gross');
@@ -1845,9 +1867,10 @@ const designHours = () => Math.round(between(+$('design').value, 1, 3, 8) * 2) /
 const menge = t => Math.min(100, Math.max(1, parseInt(t.qty, 10) || 1));
 function priceFor(liste, design) {
   const stueck = t => t.g / 1000 * PREISE[t.mat].kg * CONFIG.ausschuss + t.min / 60 * (CONFIG.strom + PREISE[t.mat].std);
-  const sum = liste.reduce((a, [t, q]) => a + stueck(t) * q, 0) + CONFIG.pauschale + design * CONFIG.konstruktion;
-  return { total: Math.round(Math.max(sum, CONFIG.minimum) * 20) / 20, min: sum < CONFIG.minimum };
+  const sum = (liste.reduce((a, [t, q]) => a + stueck(t) * q, 0) + CONFIG.pauschale) * CONFIG.reserve + design * CONFIG.konstruktion;
+  return { total: Math.ceil(Math.max(sum, CONFIG.minimum)), min: sum < CONFIG.minimum };
 }
+const circa = n => 'ca. CHF ' + n;
 // Richtpreis für den ganzen Auftrag. Teile ohne gewähltes Material zählen nicht mit
 function richtpreis() {
   const k = modus === 'konstruktion', alle = k ? [state] : teile, liste = alle.filter(t => !t.rat);
@@ -1924,6 +1947,14 @@ function wahlZeigen() {
   $('matRat').classList.toggle('beisst', !!beisst.length || !m);
   $('matRatBtn').hidden = !m || !state.fix; $('matRatBtn').textContent = beisst.length ? m.name + ' nehmen' : 'Material vorschlagen lassen';
 }
+// Schmale Ansicht: ein eigenes Modell steht direkt unter der gewählten Datei, die Vase beim Grössenregler
+const narrow = matchMedia('(max-width: 960px)'), szene = $('sideCanvas').parentNode, buehne = szene.parentNode;
+function placeSzene() {
+  const oben = narrow.matches && !!showPart(), ziel = oben ? $('dateiSchau') : buehne;
+  if (szene.parentNode === ziel) return;
+  ziel.prepend(szene);
+  if (oben && !calm) szene.animate({ transform: ['scale(.94)', 'none'], opacity: [0, 1] }, { duration: 350, easing: FEDER });
+}
 function update() {
   const m = matOf(state.mat), k = modus === 'konstruktion', d = k ? designHours() : 0;
   $$('[data-range]').forEach(r => { r.value = state.p; r.setAttribute('aria-valuetext', state.g + ' Gramm, ' + timeText(state.min)); federn(regler[r.id]); });
@@ -1941,18 +1972,18 @@ function update() {
   $('color').value = state.color;
   $$('[data-colname]').forEach(e => { e.textContent = state.color; });
   $$('[data-dots]').forEach(e => { if (e.dataset.m === m.id) return e.querySelectorAll('.dot').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === state.color)); e.dataset.m = m.id; e.innerHTML = m.colors.filter(c => COLORS[c]).map(c => '<button type="button" class="dot" style="--c:' + COLORS[c] + '" data-c="' + c + '" aria-label="' + c + '" aria-pressed="' + (c === state.color) + '"></button>').join(''); });
-  $$('[data-price]').forEach(e => { e.textContent = chf(priceFor([[state, 1]], 0).total); });
+  $$('[data-price]').forEach(e => { e.textContent = circa(priceFor([[state, 1]], 0).total); });
   const pr = richtpreis(), n = pr.liste.length, st = pr.liste.reduce((a, t) => a + menge(t), 0), ohne = pr.alle.length - n;
-  $$('[data-total]').forEach(e => { e.textContent = n ? chf(pr.total) : '–'; });
+  $$('[data-total]').forEach(e => { e.textContent = n ? circa(pr.total) : '–'; });
   $('priceSum').textContent = (n ? (pr.alle.length > 1 ? n + (n === 1 ? ' Teil, ' : ' Teile, ') + st + ' Stück' : st + ' Stück in ' + m.name) + (k ? ', inklusive ' + String(d).replace('.', ',') + ' h Konstruktion' : '') + (pr.min ? '. Das ist der Mindestbetrag.' : '.') : '') +
     (ohne ? (n ? ' Ohne ' + ohne + (ohne === 1 ? ' Teil' : ' Teile') + ', für ' + (ohne === 1 ? 'das' : 'die') + ' ich dir noch ein Material empfehle.' : 'Ich empfehle dir ein Material und rechne dann den Preis.') : '') +
-    (n && !k && pr.liste.some(t => t.part && !t.own) ? ' Gewicht und Zeit sind aus der Datei geschätzt, mit 15 % Füllung.' : '') + (n ? direkt() ? ' Der definitive Preis steht in deinem Konto, sobald ich das Teil eingeplant habe.' : ' Den definitiven Preis nenne ich dir nach der Prüfung.' : '');
+    (n ? ' Grobe Schätzung' + (!k && pr.liste.some(t => t.part && !t.own) ? ' aus Modellgrösse und Material' : '') + ', eher zu hoch als zu tief.' : '') + (n ? direkt() ? ' Der definitive Preis steht in deinem Konto, sobald ich das Teil eingeplant habe.' : ' Den definitiven Preis nenne ich dir nach der Prüfung.' : '');
   $('matHint').innerHTML = state.rat ? 'Ich wähle das Material nach deinen Angaben. Hilfreich sind Zweck, Stabilität und Umgebung.' : esc(m.tagline) + ', hitzebeständig bis ' + esc(m.heat) + '. <a href="#material/' + m.id + '">Mehr zu ' + m.name + '</a>' + (passtNicht(state.mat, state.det).length ? '<br><b>Passt nicht zu deinen Angaben.</b> Unten findest du einen Vorschlag.' : '');
   koepfe(); wahlZeigen();
   federn(regler.design);
   $('designInfo').textContent = 'ca. ' + String(designHours()).replace('.', ',') + ' h, CHF ' + designHours() * CONFIG.konstruktion;
   $('design').setAttribute('aria-valuetext', $('designInfo').textContent);
-  redraw();
+  placeSzene(); redraw();
 }
 $$('[data-mat]').forEach(s => { s.innerHTML = MATERIALS.map(m => '<option value="' + m.id + '">' + m.name + (s.id === 'mat' ? ' (' + PREISE[m.id].zusatz + ')' : '') + '</option>').join('') + (s.id === 'mat' ? '<option value="rat">Weiss ich nicht, empfiehl mir etwas</option>' : ''); s.addEventListener('change', () => { setMat(s.value); update(); }); });
 $$('[data-range]').forEach(r => r.addEventListener('input', () => { setSize(+r.value); update(); }));
@@ -2060,7 +2091,7 @@ async function setFile(f, t = state) {
   t.part = o; t.liest = false; weigh(t);
   dateiText(); update();
   if (t !== state) return;
-  if (o) printOnce(); else $('heroFileErr').textContent = f.name + ': Ohne Vorschau, die Datei wird trotzdem mitgeschickt.';
+  if (o) { printOnce(); if (narrow.matches) szene.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); } else $('heroFileErr').textContent = f.name + ': Ohne Vorschau, die Datei wird trotzdem mitgeschickt.';
 }
 // Mehrere Dateien: die erste gehört zum offenen Teil, jede weitere wird ein eigenes Teil
 async function setFiles(files) {
@@ -2302,28 +2333,34 @@ function aufHtml(a, offen) {
     (best ? '' : '<dl class="pd-facts">' + Object.entries(q).filter(([k, v]) => v && k !== 'art').map(([k, v]) => '<dt>' + esc(k) + '</dt><dd style="overflow-wrap:anywhere">' + esc(v) + '</dd>').join('') + '</dl>') +
     '<p class="small muted">' + esc(a.uebergabe) + (a.lieferadresse ? ': ' + esc(a.lieferadresse) : '') + '. Bezahlung: ' + esc(a.zahlung) + '.</p></div></details>';
 }
-/* Meine Teile: jedes Teil einmal, in der neusten Fassung. Gleich ist, was gleich heisst oder dieselbe Datei hat */
+/* Meine Teile: nach Namen, darunter jede Variante (Material, Farbe, Fassung der Datei) einmal. Zum selben Teil gehört, was gleich heisst oder dieselbe Datei hat */
 const ohneEndung = n => n.replace(/\.(stl|3mf)$/i, '');
 let alleTeile = false, versionVon = null;
+// Woran man eine Fassung erkennt: gleiche Grösse und Masse, ausser der Kunde hat sie ausdrücklich als neue Version geschickt
+function fassung(a, x, i) {
+  const d = x.datei; if (!d) return x.link || '';
+  const von = d.aus && auftraege.find(y => y.id === d.aus), o = von && von.artikel && von.artikel[d.k] || x;
+  return o.details && o.details.Version ? (d.aus || a.id) + '/' + (d.aus ? d.k : i) : d.groesse + '/' + (x.masse || '');
+}
 function meineTeile() {
-  const da = new Set(), l = [];
-  (auftraege || []).forEach(a => {
-    const neu = [];
-    (a.artikel || []).forEach((x, i) => {
-      const d = x.datei, ids = [x.name, ...(x.hiess ? [x.hiess] : [])].map(n => ohneEndung(n).trim().toLowerCase()).concat(d ? [(d.aus || a.id) + '/' + (d.aus ? d.k : i)] : []);
-      if (!ids.some(k => da.has(k))) l.push({ a, x, i });
-      neu.push(...ids);
-    });
-    neu.forEach(k => da.add(k));
-  });
-  return l;
+  const l = [];
+  (auftraege || []).forEach(a => (a.artikel || []).map((x, i) => [x, i]).reverse().forEach(([x, i]) => {
+    const d = x.datei, ids = [x.name, ...(x.hiess ? [x.hiess] : [])].map(n => ohneEndung(n).trim().toLowerCase()).concat(d ? [(d.aus || a.id) + '/' + (d.aus ? d.k : i)] : []);
+    let t = l.find(y => ids.some(k => y.ids.has(k)));
+    if (!t) l.push(t = { name: ohneEndung(x.name), ids: new Set(), dateien: [], varianten: [] });
+    ids.forEach(k => t.ids.add(k));
+    const f = fassung(a, x, i);
+    t.dateien = t.dateien.filter(y => y !== f).concat(f); // älteste zuletzt, damit die Nummer beim Nachbestellen gleich bleibt
+    if (!t.varianten.some(v => v.f === f && v.x.material === x.material && v.x.farbe === x.farbe)) t.varianten.push({ a, x, i, f });
+  }));
+  return l.sort((p, q) => p.name.localeCompare(q.name, 'de', { numeric: true }));
 }
 function teileListe() {
   const l = meineTeile();
   $('kTeile').hidden = $('ausTeilen').hidden = !l.length;
-  $('kTeilListe').innerHTML = (alleTeile ? l : l.slice(0, 6)).map(({ a, x, i }) => '<li data-id="' + esc(a.id) + '"><b>' + esc(ohneEndung(x.name)) + '</b><span class="small muted num">' + datum(a.erstellt) + '</span>' +
-    '<p class="small muted" style="grid-column:1/-1">' + esc([x.material + ', ' + x.farbe + ', zuletzt ' + x.anzahl + ' Stück', x.masse].filter(Boolean).join('. ')) + '</p>' +
-    '<div class="wege"><button type="button" class="btn-text small" data-nochmal="' + i + '">Nochmals bestellen</button><button type="button" class="btn-text small" data-version="' + i + '">Neue Version schicken</button></div></li>').join('');
+  $('kTeilListe').innerHTML = (alleTeile ? l : l.slice(0, 6)).map(({ name, dateien, varianten: v }) => '<li><b>' + esc(name) + '</b><span class="small muted num">' + (v.length > 1 ? v.length + ' Varianten' : '') + '</span>' +
+    v.map(({ a, x, i, f }) => { const was = x.material + ', ' + x.farbe + (dateien.length > 1 ? ', Version ' + (dateien.length - dateien.indexOf(f)) : ''); return '<div class="var" data-id="' + esc(a.id) + '"><p>' + esc(was) + '</p><p class="small muted num">' + esc([x.masse, 'Zuletzt ' + x.anzahl + ' Stück am ' + datum(a.erstellt)].filter(Boolean).join('. ')) + '</p><button type="button" class="btn-text small" data-nochmal="' + i + '" aria-label="Nochmals bestellen: ' + esc(name + ', ' + was) + '">Nochmals bestellen</button></div>'; }).join('') +
+    '<div class="wege" data-id="' + esc(v[0].a.id) + '"><button type="button" class="btn-text small" data-version="' + v[0].i + '" aria-label="Neue Version schicken: ' + esc(name) + '">Neue Version schicken</button></div></li>').join('');
   $('kTeilAlle').hidden = alleTeile || l.length <= 6; $('kTeilAlle').textContent = 'Alle ' + l.length + ' Teile zeigen';
 }
 $('kTeilAlle').addEventListener('click', () => { alleTeile = true; teileListe(); $('kTeilListe').children[6].querySelector('button').focus(); });
@@ -2461,9 +2498,9 @@ function setMinDate() {
   $('dateHint').textContent = 'ab ' + d.getDate() + '.' + (d.getMonth() + 1) + '.';
 }
 // Am Handy steht die Vorschau gleich nach der Dateiwahl, nicht erst nach dem Senden-Knopf
-const narrow = matchMedia('(max-width: 960px)'), side = document.querySelector('.side');
+const side = document.querySelector('.side');
 function placeSide() { (narrow.matches ? $('orderForm').querySelector('fieldset') : $('orderForm')).after(side); }
-narrow.addEventListener('change', placeSide); placeSide();
+narrow.addEventListener('change', () => { placeSide(); placeSzene(); redraw(); }); placeSide();
 $('orderForm').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, err = $('orderErr'), k = modus === 'konstruktion', leer = k ? null : teile.find(t => !teilOk(t));
@@ -2477,7 +2514,7 @@ $('orderForm').addEventListener('submit', async e => {
   const anfrage = {
     art: k ? 'Konstruktion' : 'Modell drucken',
     ...(k ? { Beschreibung: $('idea').value.trim(), Aufwand: 'ca. ' + designHours() + ' h', Material: matName(state), Farbe: state.color, Anzahl: String(menge(state)), 'Gewicht pro Stück': state.g + ' g', 'Druckzeit pro Stück': timeText(state.min), ...details(state) } : {}),
-    'Geschätzter Preis': preis ? 'CHF ' + chf(preis) : '', Wunschtermin: $('date').value ? datum($('date').value) : '', Bemerkungen: $('notes').value.trim()
+    'Geschätzter Preis': preis ? circa(preis) : '', Wunschtermin: $('date').value ? datum($('date').value) : '', Bemerkungen: $('notes').value.trim()
   };
   const artikel = k ? null : teile.map(t => ({ name: teilName(t).slice(0, 200), ...(t.hiess ? { hiess: t.hiess } : {}), link: t.link, masse: t.part ? sizeText(t.part) : t.von ? t.von.masse : '', material: matName(t), farbe: t.color, anzahl: menge(t), g: t.g, min: t.min, zweck: t.zweck, details: details(t),
     ...(t.von ? { datei: { name: t.von.name, groesse: t.von.groesse, teile: t.von.teile, aus: t.von.aus, k: t.von.k } } : {}) }));
