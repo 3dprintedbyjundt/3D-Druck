@@ -293,9 +293,33 @@ legend { font: 600 1.5rem var(--title); padding: 0; margin-bottom: 20px; }
 .auf summary::-webkit-details-marker { display: none; }
 .auf summary b { font-weight: 600; overflow-wrap: anywhere; }
 .auf .stand { font-weight: 600; color: var(--accent-hover); text-align: right; }
-.auf .stand.frag { color: var(--warn); }
-.auf .stand.aus { color: var(--muted); }
-.auf .bar { grid-column: 1 / -1; margin-top: 8px; }
+/* Stand des Auftrags: Balken in der Farbe des Standes, beim Drucken fährt die Düse darüber */
+.auf [data-f] { --f: var(--accent); --ft: var(--accent-hover); }
+.auf [data-f=neu] { --f: #E4572E; --ft: #B93815; }
+.auf [data-f=druck] { --f: #F08C00; --ft: var(--warn); }
+.auf [data-f=zahlen] { --ft: var(--warn); }
+.auf .stand[data-f] { color: var(--ft); }
+.auf .stand[data-f=aus] { color: var(--muted); }
+.haken { display: inline-block; width: 22px; height: 22px; margin-left: 8px; vertical-align: -5px; border-radius: 50%; background: var(--accent-hover); color: #fff; }
+.lauf { grid-column: 1 / -1; position: relative; height: 10px; margin-top: 12px; }
+.lauf > :first-child { position: absolute; inset: 0; overflow: hidden; border-radius: 5px; background: #E1E5EA; }
+.lauf > span i { position: absolute; inset: 0; background: var(--f); transform: scaleX(var(--w)); transform-origin: left; }
+.lauf[data-f=zahlen] > span i { background: linear-gradient(90deg, var(--accent) 75%, #F08C00 75%); }
+.lauf.neu > span i { animation: wachs .35s var(--ease); }
+.lauf.laeuft { margin-top: 24px; }
+.lauf.laeuft > :first-child i { transform: scaleX(.2); animation: none; }
+.lauf.laeuft > :first-child i + i { left: 20%; right: 60%; transform: none; animation: lage 2.2s cubic-bezier(.45, .05, .55, .95) infinite; }
+.lauf .kopf { position: absolute; inset: 0 60% 0 20%; animation: fahrt 2.2s cubic-bezier(.45, .05, .55, .95) infinite; }
+.lauf .kopf svg { position: absolute; right: -9px; bottom: 7px; width: 18px; height: 18px; color: var(--text); }
+
+.stufen { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 4px; font-size: .875rem; color: var(--muted); }
+.stufen .da { color: var(--text); }
+.stufen .hier { color: var(--ft); font-weight: 600; }
+.haken.neu { animation: plopp .35s cubic-bezier(.34, 1.56, .64, 1) .2s backwards; }
+@keyframes wachs { from { transform: scaleX(var(--von)); } }
+@keyframes lage { 0% { transform: scaleX(0); opacity: 1; } 78% { transform: scaleX(1); opacity: 1; } 92%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes fahrt { 0% { transform: translateX(-100%); opacity: 1; } 78% { transform: translateX(0); opacity: 1; } 92%, 100% { transform: translateX(0); opacity: 0; } }
+@keyframes plopp { from { transform: scale(0); } }
 .auf-in { display: grid; gap: 16px; padding: 0 24px 24px; }
 .auf-in h3 { font-size: 1.1rem; margin-top: 8px; }
 .auf-in .sum li span:first-child { overflow-wrap: anywhere; white-space: pre-line; }
@@ -432,6 +456,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
   .view-head { padding-block: 32px 40px; margin-bottom: 40px; }
   .controls .wrap { grid-template-columns: minmax(0, 1fr); }
   .auf summary, .auf-in { padding-inline: 16px; }
+  .stufen { display: none; }
   .plz { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
   .pd { width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 20px 20px 0 0; }
   .pd-in { grid-template-columns: minmax(0, 1fr); }
@@ -1591,16 +1616,33 @@ const FB_CONFIG = {
 };
 const FB_URL = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-';
 const STUECK = 900000;                               // Dateien werden in Stücken gespeichert, ein Dokument fasst 1 MB
+/* Name, Stufe im Balken (1 bis 5), Farbe, Text. Den Stand setzt die Rechnungsapp */
 const STAND = {
-  neu: ['Eingegangen', 1, 'Ich schaue es mir an und melde mich.'],
-  offerte: ['Offerte offen', 2, 'Schau dir die Offerte an und gib mir Bescheid.'],
-  bestaetigt: ['Bestätigt', 2, 'Der Auftrag ist eingeplant.'],
-  druck: ['In Druck', 3, 'Dein Teil wird gerade gedruckt.'],
-  bereit: ['Bereit zum Abholen', 4, 'Melde dich für einen Termin in Ziefen.'],
-  versendet: ['Versendet', 4, 'Das Paket ist unterwegs zu dir.'],
-  fertig: ['Abgeschlossen', 5, 'Danke für deinen Auftrag.'],
-  storniert: ['Storniert', 0, 'Dieser Auftrag wird nicht ausgeführt.']
+  neu: ['Eingegangen', 1, 'neu', 'Ich schaue es mir an und melde mich.'],
+  offerte: ['Offerte offen', 1, 'druck', 'Schau dir die Offerte an und gib mir Bescheid.'],
+  bestaetigt: ['Bestätigt', 1, 'druck', 'Der Auftrag ist eingeplant.'],
+  druck: ['Im Druck', 2, 'druck', 'Dein Auftrag ist in Arbeit.'],
+  gedruckt: ['Gedruckt', 3, 'gut', 'Alles ist fertig gedruckt.'],
+  bereit: ['Bereit zum Abholen', 3, 'gut', 'Melde dich für einen Termin in Ziefen.'],
+  versendet: ['Versendet', 3, 'gut', 'Das Paket ist unterwegs zu dir.'],
+  fertig: ['Erledigt', 5, 'gut', 'Danke für deinen Auftrag.'],
+  storniert: ['Storniert', 0, 'aus', 'Dieser Auftrag wird nicht ausgeführt.']
 };
+const STUFEN = ['Eingegangen', 'Im Druck', 'Gedruckt', 'Rechnung', 'Erledigt'], letzte = {};
+function lage(a) {
+  let [name, n, f, text] = STAND[a.status] || STAND.neu; const r = a.rechnung;
+  if (n === 3 && r && r.bezahlt) [name, n, f] = ['Erledigt', 5, 'gut'];
+  else if (n === 3 && r) { [name, n, f] = ['Rechnung offen', 4, 'zahlen']; text += ' Es fehlt nur noch die Zahlung.'; }
+  return { name, n, f, text };
+}
+/* Balken mit Stufen. War der Auftrag vorher auf einer anderen Stufe, wächst er von dort weiter */
+function laufHtml(a, l) {
+  if (!l.n) return '';
+  const von = letzte[a.id], neu = von !== undefined && von !== l.n; letzte[a.id] = l.n;
+  return '<span class="lauf' + (neu ? ' neu' : '') + (a.status === 'druck' ? ' laeuft' : '') + '" data-f="' + l.f + '" style="--w:' + l.n / 5 + ';--von:' + (von || 0) / 5 + '" aria-hidden="true"><span><i></i>' + (a.status === 'druck' ? '<i></i>' : '') + '</span>' +
+    (a.status === 'druck' ? '<span class="kopf"><svg viewBox="0 0 18 18" fill="currentColor"><path d="M4 1h10v8l-3.500 4v3h-3v-3L4 9z"/></svg></span>' : '') + '</span>' +
+    '<span class="stufen" data-f="' + l.f + '" aria-hidden="true">' + STUFEN.map((s, i) => '<span' + (i + 1 === l.n ? ' class="hier"' : i < l.n ? ' class="da"' : '') + '>' + s + '</span>').join('') + '</span>';
+}
 let fb = null, nutzer = null, profil = null, auftraege = null, listeAus = null, zurueck = null, legtAn = false;
 const bereit = () => !!(nutzer && nutzer.emailVerified && profil);
 const ortText = p => p.strasse + ', ' + p.plz + ' ' + p.ort;
@@ -1741,11 +1783,11 @@ $$('[data-abmelden]').forEach(b => b.addEventListener('click', async () => { neu
 const datum = t => { const d = typeof t === 'string' ? new Date(t + 'T12:00') : t && t.toDate ? t.toDate() : new Date(); return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear(); };
 const zeilen = (l, total) => '<ul class="sum">' + l.map(z => '<li><span>' + esc(z.t) + '</span><span class="num">' + chf(+z.b) + '</span></li>').join('') + '<li><b>Total</b><b class="num">CHF ' + chf(+total) + '</b></li></ul>';
 function aufHtml(a, offen) {
-  const [name, schritt, text] = STAND[a.status] || STAND.neu, best = a.art === 'bestellung', q = a.anfrage || {}, o = a.offerte, r = a.rechnung;
+  const l = lage(a), wechsel = letzte[a.id] !== undefined && letzte[a.id] !== l.n, best = a.art === 'bestellung', q = a.anfrage || {}, o = a.offerte, r = a.rechnung;
   const titel = best ? a.positionen.map(p => p.q + ' × ' + p.name).join(', ') : (q.art || 'Anfrage') + (a.datei ? ': ' + a.datei.name : '');
   const alt = o && o.bis && new Date(o.bis + 'T23:59:59') < new Date(), fragt = a.status === 'offerte' && o && !a.antwort && !alt;
-  return '<details class="auf" data-id="' + esc(a.id) + '"' + (offen || fragt ? ' open' : '') + '><summary><b>' + esc(titel) + '</b><span class="stand' + (fragt ? ' frag' : schritt ? '' : ' aus') + '">' + (a.antwort && a.status === 'offerte' ? 'Offerte ' + esc(a.antwort.wert) : name) + '</span><span class="small muted num">' + esc(a.nr) + ', ' + datum(a.erstellt) + '</span>' +
-    '<span class="bar" aria-hidden="true">' + [1, 2, 3, 4, 5].map(i => '<i' + (i <= schritt ? ' class="on"' : '') + '></i>').join('') + '</span></summary><div class="auf-in"><p>' + (a.antwort && a.status === 'offerte' ? 'Danke für deine Antwort. Ich melde mich.' : a.status === 'offerte' && alt ? 'Die Offerte ist abgelaufen. Schreib mir, dann erneuere ich sie.' : text) + '</p>' +
+  return '<details class="auf" data-id="' + esc(a.id) + '"' + (offen || fragt ? ' open' : '') + '><summary><b>' + esc(titel) + '</b><span class="stand" data-f="' + l.f + '">' + (a.antwort && a.status === 'offerte' ? 'Offerte ' + esc(a.antwort.wert) : l.name) + (l.n === 5 ? '<svg class="haken' + (wechsel ? ' neu' : '') + '" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 11.500l3 3 6-6.500"/></svg>' : '') + '</span><span class="small muted num">' + esc(a.nr) + ', ' + datum(a.erstellt) + '</span>' +
+    laufHtml(a, l) + '</summary><div class="auf-in"><p>' + (a.antwort && a.status === 'offerte' ? 'Danke für deine Antwort. Ich melde mich.' : a.status === 'offerte' && alt ? 'Die Offerte ist abgelaufen. Schreib mir, dann erneuere ich sie.' : l.text) + '</p>' +
     (o && !r ? '<h3>Offerte ' + esc(o.nr) + '</h3>' + zeilen(o.zeilen, o.betrag) + (o.bis ? '<p class="small muted">Gültig bis ' + datum(o.bis) + '</p>' : '') +
       (fragt ? '<div class="ja-nein"><button type="button" class="btn btn-main" data-antwort="angenommen">Offerte annehmen</button><button type="button" class="btn btn-line" data-antwort="abgelehnt">Ablehnen</button></div><p class="small muted">Mit dem Annehmen bestellst du verbindlich zu diesem Preis. Es gelten die <a href="#infos/agb">AGB</a>.</p><div class="err" role="alert" hidden></div>' : '') : '') +
     (r ? '<h3>Rechnung ' + esc(r.nr) + '</h3>' + zeilen(r.zeilen, r.betrag) + '<p class="small muted">' + (r.bezahlt ? 'Bezahlt, vielen Dank.' : 'Zahlbar bis ' + datum(r.faellig) + '. Die Rechnung bekommst du per E-Mail.') + '</p>' : '') +
