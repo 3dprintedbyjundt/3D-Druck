@@ -294,6 +294,13 @@ legend { font: 600 1.5rem var(--title); padding: 0; margin-bottom: 20px; }
 .teilliste b { font-weight: 600; overflow-wrap: anywhere; }
 .teilliste p { overflow-wrap: anywhere; }
 .teilliste .btn-text { justify-self: start; min-height: 44px; }
+.teilliste .wege { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 24px; }
+#kTeile { margin-top: 48px; }
+#teilPlus { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+#teilPlus[hidden] { display: none; }
+#teilPlus .hint { flex-basis: 100%; margin: 0; }
+#teilPlus .hint:empty { display: none; }
+#ausTeilen { min-height: 44px; }
 #kSammel { margin-bottom: 32px; }
 .done { max-width: 640px; display: grid; gap: 20px; justify-items: start; }
 .trap { position: absolute; left: -9999px; }
@@ -352,6 +359,10 @@ legend { font: 600 1.5rem var(--title); padding: 0; margin-bottom: 20px; }
 .chip { min-height: 44px; padding: 8px 16px; border: 1px solid #CDD3DA; border-radius: 10px; background: var(--surface); font-weight: 500; text-align: left; transition: border-color .2s, background-color .2s, transform .2s var(--ease); }
 .chip:hover { border-color: var(--text); }
 .chip:active { transform: scale(.97); }
+.chip:disabled { border: 1px dashed #CDD3DA; background: none; color: var(--muted); cursor: not-allowed; transform: none; }
+.rat { padding: 16px; border-radius: 12px; background: var(--accent-soft); }
+.rat.beisst { background: #FEF3E2; }
+.rat p + p, .rat .btn { margin-top: 10px; }
 .chip[aria-pressed="true"] { border-color: var(--accent-hover); background: var(--accent-soft); color: #065F46; }
 .mat { margin-top: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
 .tabs { position: relative; display: flex; overflow-x: auto; border-bottom: 1px solid var(--border); padding: 0 16px; scrollbar-width: none; }
@@ -376,7 +387,7 @@ legend { font: 600 1.5rem var(--title); padding: 0; margin-bottom: 20px; }
 .sw i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 1px solid rgba(17, 24, 39, .22); }
 .heat { display: grid; grid-template-columns: 4fr 8fr; gap: 48px; align-items: start; }
 .temp { font: 600 4rem/1 var(--title); font-variant-numeric: tabular-nums; letter-spacing: -.03em; margin: 24px 0 4px; }
-.heat-row { display: grid; grid-template-columns: 84px 1fr 132px; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); transition: opacity .2s; }
+.heat-row { display: grid; grid-template-columns: 96px 1fr 132px; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); transition: opacity .2s; }
 @media (hover: hover) { .heat-list:hover .heat-row:not(:hover) { opacity: .45; } }
 .heat-list { overflow-x: clip; padding-right: 2px; }
 .heat-row b { font-weight: 600; }
@@ -440,6 +451,9 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
 .sum b { font-weight: 600; }
 .empty { padding: 56px 0; display: grid; gap: 16px; justify-items: start; }
 
+@media (min-width: 961px) { .tabs { padding: 0 8px; } .tabs button { padding-inline: 9px; } }
+@media (hover: hover) { .tabs { scrollbar-width: thin; } }
+@media (max-width: 340px) { .brand { font-size: .95rem; gap: 8px; } .brand img { width: 40px; } }
 @media (max-width: 1260px) {
   .controls .wrap { grid-template-columns: 1fr 1fr; }
   .controls-price { padding-left: 0; border-left: 0; justify-content: space-between; }
@@ -621,7 +635,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
         <dl class="facts">
           <div><dt>Bauraum</dt><dd>256 × 256 × 256 mm, genug für Gehäuse, Halterungen und kleine Serien</dd></div>
           <div><dt>Vier Spulen</dt><dd>Mehrfarbige Teile in einem Durchgang, zum Beispiel der Stressring</dd></div>
-          <div><dt>Geschlossene Kammer</dt><dd>Stabile Temperatur für technische Materialien wie ASA, ABS-GF und PA6-CF</dd></div>
+          <div><dt>Geschlossene Kammer</dt><dd>Stabile Temperatur für technische Materialien wie ASA, ABS-GF und Nylon</dd></div>
           <div><dt>Übliche Toleranz</dt><dd>Etwa ±0,2 bis ±0,5 mm, je nach Form und Material</dd></div>
         </dl>
       </div>
@@ -640,7 +654,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
       <details><summary>Ich habe kein 3D-Modell. Was nun?</summary><p>Wähle im Formular «Konstruktion anfragen» und beschreibe, was du brauchst. Ich zeichne das Teil für dich und verrechne nach Aufwand, etwa CHF 30 pro Stunde.</p></details>
       <details><summary>Welche Modelle kann ich schicken?</summary><p>Eine eigene STL- oder 3MF-Datei bis 10 MB oder einen Link, zum Beispiel von MakerWorld oder Printables. Skizzen und Masse kannst du danach per E-Mail schicken.</p></details>
       <details><summary>Wie schnell ist mein Teil fertig?</summary><p>Du gibst deinen Wunschtermin an. Frühestens geht es drei Tage nach der Anfrage.</p></details>
-      <details><summary>Welche Farben gibt es?</summary><p>PLA drucke ich in neun Farben und weiteren nach Absprache. Die technischen Materialien gibt es in Schwarz.</p></details>
+      <details><summary>Welche Farben gibt es?</summary><p>PLA drucke ich in neun Farben und weiteren nach Absprache. PLA Silk+, PLA Tough+ und PLAx gibt es in Schwarz, andere Farben nach Absprache. Die übrigen Materialien gibt es in Schwarz.</p></details>
       <details><summary>Wie bezahle ich?</summary><p>Mit Rechnung und QR-Zahlteil, mit TWINT oder bar bei der Abholung. Auf dieser Webseite wird nichts abgebucht.</p></details>
       <details><summary>Ist meine Anfrage verbindlich?</summary><p>Eine Druck- oder Konstruktionsanfrage ist unverbindlich. Du bekommst zuerst ein Angebot und entscheidest dann.</p></details>
     </div>
@@ -689,6 +703,11 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
                 <label class="lbl" for="link">Oder Link zum Modell</label>
                 <input type="url" id="link" inputmode="url" placeholder="https://makerworld.com/de/models/…">
               </div>
+              <div>
+                <label class="lbl" for="name">Name des Teils <span>freiwillig</span></label>
+                <input type="text" id="name" maxlength="80" autocomplete="off" placeholder="Zum Beispiel: Pendelhalter" aria-describedby="nameHint">
+                <p class="hint" id="nameHint">Unter diesem Namen findest du das Teil in deinem Konto und kannst es nochmals bestellen.</p>
+              </div>
             </div>
             <button type="button" class="btn btn-line" id="wieVorher" style="justify-self:start" hidden></button>
             <div class="two">
@@ -701,9 +720,10 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
             </div>
             <div id="zweckBox"><label class="lbl" for="zweck">Wofür ist das Teil? <span>freiwillig</span></label><textarea id="zweck" maxlength="2000" rows="3" placeholder="Zum Beispiel: hält das Pendel, sitzt sichtbar vorne"></textarea></div>
             <details class="mehr" id="mehr">
-              <summary>Genauere Angaben, alle freiwillig</summary>
+              <summary>Genauere Angaben und Materialvorschlag, alles freiwillig</summary>
               <div>
                 <div id="wahl" style="display:grid;gap:20px"></div>
+                <div class="rat" id="matRat"><div id="matRatText" role="status"></div><button type="button" class="btn btn-line" id="matRatBtn" hidden></button></div>
                 <div><label class="lbl" for="masse">Wichtige Masse</label><input type="text" id="masse" maxlength="300" placeholder="Zum Beispiel: Bohrung 6 mm muss genau passen"></div>
               </div>
             </details>
@@ -711,6 +731,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
         </div>
         <div id="teilPlus">
           <button type="button" class="btn btn-line" id="teilNeu">Weiteres Teil hinzufügen</button>
+          <button type="button" class="btn-text" id="ausTeilen" hidden>Aus meinen Teilen wählen</button>
           <p class="hint" id="teilHint" role="status"></p>
         </div>
       </fieldset>
@@ -856,7 +877,8 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
   </div>
 
   <div class="konto" id="kStart" hidden>
-    <section style="margin:0"><div class="karte" id="kSammel" hidden></div><h2 style="margin-bottom:24px" tabindex="-1">Meine Aufträge</h2><div id="kListe"></div></section>
+    <section style="margin:0"><div class="karte" id="kSammel" hidden></div><h2 style="margin-bottom:24px" tabindex="-1">Meine Aufträge</h2><div id="kListe"></div>
+      <div id="kTeile" hidden><h2 tabindex="-1">Meine Teile</h2><p class="muted" style="margin:12px 0 24px">Bestell ein Teil nochmals, oder schick mir eine geänderte Datei. Material und Angaben bleiben gleich.</p><ul class="teilliste" id="kTeilListe"></ul><button type="button" class="btn btn-line" id="kTeilAlle" style="margin-top:20px" hidden></button><input type="file" id="neueVersion" accept=".stl,.3mf" hidden></div></section>
     <aside class="karte"><h3>Meine Angaben</h3><address class="adr" id="kAngaben"></address>
       <button type="button" class="btn btn-line" id="kAendern">Angaben ändern</button>
       <button type="button" class="btn-text" style="justify-self:start" data-abmelden>Abmelden</button>
@@ -1031,6 +1053,54 @@ const MATERIALS = [
     colors: PLA_COLORS
   },
   {
+    id: 'pla-silk', name: 'PLA Silk+', tagline: 'Glänzend wie Seide',
+    intro: ['PLA Silk+ ist PLA mit seidigem Glanz. Es ist für Teile gedacht, die man anschaut und in die Hand nimmt.', 'Im Innenbereich verhält es sich ähnlich wie normales PLA.'],
+    props: [
+      ['Glänzende Oberfläche', 'Das Licht spielt auf Rundungen, Vasen und Figuren wirken dadurch lebendig.'],
+      ['Einfach und sauber zu drucken', 'Wie PLA verzieht es sich kaum.'],
+      ['Nicht für hohe Last', 'Für belastete Teile sind PLA Tough+ oder PETG besser.'],
+      ['Hitzeempfindlich', 'Schon ab etwa 50 bis 60 °C wird es weich.']
+    ],
+    uses: [['Deko und Geschenke', 'Vasen, Figuren, Schalen und Weihnachtsschmuck.'], ['Schilder und Schriftzüge', 'Namensschilder und Logos, die auffallen sollen.']],
+    avoid: ['Belastete Halterungen', 'Wärme, Sonne und Autos im Sommer', 'Verwendung im Freien'],
+    fazit: 'PLA Silk+ passt, wenn ein Teil vor allem schön aussehen und glänzen soll.',
+    heat: 'ca. 50 bis 60 °C', heatMin: 50, heatMax: 60,
+    ratings: { festigkeit: 2, hitze: 1, wetter: 1, detail: 4, preis: 2 },
+    colors: ['Schwarz', 'Nach Absprache']
+  },
+  {
+    id: 'pla-tough', name: 'PLA Tough+', tagline: 'Schönes PLA, das mehr aushält',
+    intro: ['PLA Tough+ ist ein zäheres PLA. Es sieht sauber aus und verträgt Stösse besser als normales PLA.'],
+    props: [
+      ['Schlagfester als PLA', 'Es gibt eher nach, statt abrupt zu brechen.'],
+      ['Saubere Oberfläche', 'Details und Kanten gelingen ähnlich gut wie bei PLA.'],
+      ['Etwas weniger steif', 'Unter Dauerlast biegt es sich mehr als PLA-CF.'],
+      ['Hitzeempfindlich', 'Ab etwa 50 bis 60 °C wird es weich.']
+    ],
+    uses: [['Sichtbare Halterungen', 'Halter und Clips, die gut aussehen und etwas aushalten sollen.'], ['Gehäuse und Alltagsteile', 'Teile, die auch einmal herunterfallen.']],
+    avoid: ['Wärme, Sonne und Autos im Sommer', 'Verwendung im Freien', 'Sehr hohe Dauerlast'],
+    fazit: 'PLA Tough+ ist die Wahl für stabile Teile im Innenbereich, die auch schön sein sollen.',
+    heat: 'ca. 50 bis 60 °C', heatMin: 50, heatMax: 60,
+    ratings: { festigkeit: 4, hitze: 1, wetter: 1, detail: 4, preis: 2 },
+    colors: ['Schwarz', 'Nach Absprache']
+  },
+  {
+    id: 'plax', name: 'PLAx', tagline: 'Mattes PLA aus Produktionsresten',
+    intro: ['PLAx wird aus wiederverwerteten Resten der Industrie hergestellt. Zusätze machen es schlagfester als gewöhnliches PLA.'],
+    props: [
+      ['Matte Oberfläche', 'Schichtlinien fallen weniger auf, das Teil wirkt ruhig.'],
+      ['Schlagfester als PLA', 'Die Schichten haften gut aneinander.'],
+      ['Wenig Verzug', 'Es bleibt beim Abkühlen gut in Form.'],
+      ['Hitzeempfindlich', 'Ich rechne vorsichtig mit etwa 45 bis 55 °C.']
+    ],
+    uses: [['Sichtbare Alltagsteile', 'Halter, Boxen und Gehäuse mit matter Optik.'], ['Schreibtisch und Wohnen', 'Organizer, Ständer und Abdeckungen.']],
+    avoid: ['Wärme, Sonne und Autos im Sommer', 'Verwendung im Freien', 'Sehr hohe Dauerlast'],
+    fazit: 'PLAx passt, wenn du ein mattes, robustes Teil für drinnen möchtest.',
+    heat: 'ca. 45 bis 55 °C', heatMin: 45, heatMax: 55,
+    ratings: { festigkeit: 4, hitze: 1, wetter: 1, detail: 4, preis: 3 },
+    colors: ['Schwarz', 'Nach Absprache']
+  },
+  {
     id: 'petg', name: 'PETG', tagline: 'Robust, wasserfest und alltagstauglich',
     intro: [
       'PETG ist ein zäher Kunststoff, der einfache Verarbeitung mit hoher Robustheit verbindet. Er gilt als bester Kompromiss zwischen PLA und den technischen Materialien und ist die erste Wahl, wenn ein Teil im Alltag auch mal etwas aushalten muss.',
@@ -1117,6 +1187,21 @@ const MATERIALS = [
     colors: ['Schwarz']
   },
   {
+    id: 'plax-cf', name: 'PLAx CF', tagline: 'Mattes PLAx mit Carbonfasern',
+    intro: ['PLAx CF ist PLAx mit Kohlenstofffasern. Die Fasern machen das Teil steifer und geben ihm eine matte Carbon-Optik.'],
+    props: [
+      ['Steif und formstabil', 'Teile biegen sich weniger durch als bei PLAx.'],
+      ['Matte Carbon-Optik', 'Schichtlinien fallen kaum auf.'],
+      ['Hitzeempfindlich', 'Ich rechne vorsichtig mit etwa 45 bis 55 °C.']
+    ],
+    uses: [['Sichtbare, steife Teile', 'Gehäuse, Halter und Designteile für drinnen.'], ['Modellbau', 'Leichte Rahmen und Abdeckungen.']],
+    avoid: ['Wärme, Sonne und Autos im Sommer', 'Verwendung im Freien', 'Teile, die federn sollen'],
+    fazit: 'PLAx CF ist eine Alternative zu PLA-CF für steife, matte Teile im Innenbereich.',
+    heat: 'ca. 45 bis 55 °C', heatMin: 45, heatMax: 55,
+    ratings: { festigkeit: 4, hitze: 1, wetter: 1, detail: 4, preis: 4 },
+    colors: ['Schwarz']
+  },
+  {
     id: 'petg-cf', name: 'PETG-CF', tagline: 'Carbonfaser, hochfest',
     intro: [
       'PETG-CF verbindet die Zähigkeit von PETG mit der Steifigkeit von Kohlenstofffasern. Das Ergebnis ist ein sehr stabiles Material für Teile, die dauerhaft unter Last stehen.',
@@ -1142,6 +1227,22 @@ const MATERIALS = [
     fazit: 'PETG-CF ist die richtige Wahl, wenn ein Bauteil besonders steif und fest sein soll und trotzdem nicht zu spröde sein darf.',
     heat: 'ca. 70 bis 80 °C', heatMin: 70, heatMax: 80,
     ratings: { festigkeit: 5, hitze: 2, wetter: 3, detail: 3, preis: 3 },
+    colors: ['Schwarz']
+  },
+  {
+    id: 'petg-gf', name: 'PETG-GF', tagline: 'PETG mit Glasfasern, sehr steif',
+    intro: ['PETG-GF ist PETG mit Glasfasern. Die Fasern machen es deutlich steifer, es bleibt aber wasserfest wie PETG.'],
+    props: [
+      ['Sehr steif und fest', 'Teile verformen sich unter Last nur wenig.'],
+      ['Wasserfest', 'Es eignet sich für Bad, Keller und Werkstatt.'],
+      ['Technische Oberfläche', 'Die Glasfasern machen sie rauer als bei PETG-CF.'],
+      ['Mittlere Hitzebeständigkeit', 'Typischerweise bis etwa 70 bis 80 °C formstabil.']
+    ],
+    uses: [['Verdeckte Halterungen', 'Träger und Winkel, die viel tragen müssen.'], ['Werkstatt', 'Vorrichtungen, Lehren und Ersatzteile.']],
+    avoid: ['Sichtteile mit schöner Oberfläche', 'Dauertemperaturen über 80 °C', 'Teile, die federn sollen'],
+    fazit: 'PETG-GF passt für stark belastete Teile, bei denen die Oberfläche keine Rolle spielt.',
+    heat: 'ca. 70 bis 80 °C', heatMin: 70, heatMax: 80,
+    ratings: { festigkeit: 5, hitze: 2, wetter: 3, detail: 2, preis: 3 },
     colors: ['Schwarz']
   },
   {
@@ -1173,15 +1274,47 @@ const MATERIALS = [
     colors: ['Schwarz']
   },
   {
-    id: 'pa6-cf', name: 'PA6-CF', tagline: 'Industrie-Nylon, ultra-stabil',
+    id: 'pa12-cf', name: 'PA12-CF10', tagline: 'Nylon mit Carbon, masshaltig',
+    intro: ['PA12-CF10 ist Nylon (Polyamid 12) mit 10 % Kohlenstofffasern. Es nimmt weniger Feuchtigkeit auf als PA6 und bleibt dadurch besser in Form.'],
+    props: [
+      ['Hohe Hitzebeständigkeit', 'Je nach Belastung bis etwa 100 bis 130 °C formstabil.'],
+      ['Fest und steif', 'Es eignet sich für technische Teile unter Last.'],
+      ['Weniger feuchteempfindlich', 'Masse verändern sich weniger als bei PA6.'],
+      ['Technische Oberfläche', 'Matt und funktional, nicht für Sichtteile mit feinen Details.']
+    ],
+    uses: [['Technische Teile', 'Halter und Gehäuse in Maschinen und Fahrzeugen.'], ['Teile in feuchter Umgebung', 'Belastete Teile, bei denen PA6 zu stark aufquellen würde.']],
+    avoid: ['Dekoration und Sichtteile', 'Einfache Alltagsteile (dafür reicht PETG und ist günstiger)', 'Dauerhaft unter Wasser'],
+    fazit: 'PA12-CF10 ist die Wahl für belastete Teile, die Hitze aushalten und genau bleiben müssen.',
+    heat: 'ca. 100 bis 130 °C', heatMin: 100, heatMax: 130,
+    ratings: { festigkeit: 5, hitze: 5, wetter: 3, detail: 2, preis: 5 },
+    colors: ['Schwarz']
+  },
+  {
+    id: 'paht-cf', name: 'PAHT-CF', tagline: 'Nylon für hohe Temperaturen',
+    intro: ['PAHT-CF ist ein Nylon für hohe Temperaturen, verstärkt mit Kohlenstofffasern. Es bleibt auch dort fest, wo die meisten Kunststoffe weich werden.'],
+    props: [
+      ['Sehr hohe Hitzebeständigkeit', 'Je nach Belastung bis etwa 120 bis 190 °C formstabil.'],
+      ['Sehr fest und steif', 'Auch unter Last und Wärme.'],
+      ['Weniger feuchteempfindlich als PA6', 'Es behält seine Festigkeit in feuchter Luft besser.'],
+      ['Technische Oberfläche', 'Matt und funktional, nicht für Sichtteile mit feinen Details.']
+    ],
+    uses: [['Motornähe und Maschinen', 'Halter und Abdeckungen bei hohen Temperaturen.'], ['Belastete Funktionsteile', 'Klemmen, Träger und Werkzeughalter.']],
+    avoid: ['Dekoration und Sichtteile', 'Einfache Alltagsteile (dafür reicht PETG und ist günstiger)', 'Dauerhaft unter Wasser'],
+    fazit: 'PAHT-CF ist die Wahl, wenn hohe Hitze und hohe Last zusammenkommen.',
+    heat: 'ca. 120 bis 190 °C', heatMin: 120, heatMax: 190,
+    ratings: { festigkeit: 5, hitze: 5, wetter: 3, detail: 2, preis: 5 },
+    colors: ['Schwarz']
+  },
+  {
+    id: 'pa6-gf', name: 'PA6-GF', tagline: 'Industrie-Nylon mit Glasfasern',
     intro: [
-      'PA6-CF ist Nylon (Polyamid 6) mit Kohlenstofffasern und das leistungsfähigste Material in meinem Sortiment. Es kommt dort zum Einsatz, wo andere Kunststoffe an ihre Grenzen stossen.',
+      'PA6-GF ist Nylon (Polyamid 6) mit Glasfasern. Es kommt dort zum Einsatz, wo andere Kunststoffe an ihre Grenzen stossen.',
       'Es verbindet hohe Festigkeit mit Schlagzähigkeit und sehr guter Hitzebeständigkeit.'
     ],
     props: [
       ['Höchste Festigkeit und Zähigkeit', 'Teile halten starke Belastungen, Schläge und Dauerbeanspruchung aus.'],
-      ['Sehr hohe Hitzebeständigkeit', 'Je nach Typ deutlich über 100 °C formstabil.'],
-      ['Verschleissfest und gleitfähig', 'Ideal für bewegte Teile wie Zahnräder, Buchsen und Führungen.'],
+      ['Sehr hohe Hitzebeständigkeit', 'Je nach Belastung bis etwa 120 bis 180 °C formstabil.'],
+      ['Verschleissfest', 'Geeignet für bewegte Teile wie Zahnräder und Führungen.'],
       ['Nimmt Feuchtigkeit auf', 'Nylon bindet Wasser aus der Luft. Dadurch können sich Masse und Steifigkeit leicht verändern.'],
       ['Sehr anspruchsvoll im Druck', 'Das Material braucht präzise Einstellungen und Erfahrung.']
     ],
@@ -1195,9 +1328,9 @@ const MATERIALS = [
       'Detailreiche Figuren und Dekoration',
       'Einfache Alltagsteile (dafür reichen PLA oder PETG und sind günstiger)'
     ],
-    fazit: 'PA6-CF ist die Wahl für höchste Anforderungen an Festigkeit, Hitze und Verschleiss, wenn kein anderes Material mehr ausreicht.',
-    heat: 'über 100 °C (je nach Typ)', heatMin: 100, heatMax: null,
-    ratings: { festigkeit: 5, hitze: 5, wetter: 4, detail: 2, preis: 5 },
+    fazit: 'PA6-GF ist die Wahl für hohe Anforderungen an Festigkeit, Hitze und Verschleiss in trockener Umgebung.',
+    heat: 'ca. 120 bis 180 °C', heatMin: 120, heatMax: 180,
+    ratings: { festigkeit: 5, hitze: 5, wetter: 3, detail: 2, preis: 5 },
     colors: ['Schwarz']
   }
 ];
@@ -1206,10 +1339,13 @@ const GUIDE = [
   ['Dekoration, Figuren, Prototypen', 'pla'],
   ['Küche, Bad, Alltagshalterungen', 'petg'],
   ['Draussen im Garten oder am Haus', 'asa'],
+  ['Glänzende Deko und Geschenke', 'pla-silk'],
+  ['Schön und schlagfest', 'pla-tough'],
   ['Steif und edel aussehend', 'pla-cf'],
   ['Stark belastete Teile', 'petg-cf'],
-  ['Wärme, Motornähe, Auto', 'abs-gf'],
-  ['Zahnräder, Lager, höchste Belastung', 'pa6-cf']
+  ['Wärme und Auto', 'abs-gf'],
+  ['Motornähe, hohe Hitze', 'paht-cf'],
+  ['Zahnräder, höchste Belastung', 'pa6-gf']
 ];
 // kg = CHF pro kg Material, std = CHF pro Druckstunde
 const PREISE = {
@@ -1219,8 +1355,36 @@ const PREISE = {
   'pla-cf':  { kg: 35, std: 2.00, zusatz: 'steif, matte Oberfläche' },
   'petg-cf': { kg: 40, std: 2.25, zusatz: 'steif und sehr fest' },
   'abs-gf':  { kg: 48, std: 2.75, zusatz: 'hitzebeständig' },
-  'pa6-cf':  { kg: 75, std: 3.50, zusatz: 'höchste Belastung' }
+  'pa6-gf':  { kg: 75, std: 3.50, zusatz: 'höchste Belastung' },
+  'pla-silk':  { kg: 28, std: 1.50, zusatz: 'glänzend, für Deko' },
+  'pla-tough': { kg: 30, std: 1.75, zusatz: 'schön und schlagfest' },
+  'plax':      { kg: 38, std: 1.75, zusatz: 'matt und schlagfest' },
+  'plax-cf':   { kg: 48, std: 2.00, zusatz: 'matt und steif' },
+  'petg-gf':   { kg: 40, std: 2.25, zusatz: 'sehr steif, wasserfest' },
+  'pa12-cf':   { kg: 150, std: 3.50, zusatz: 'hitzebeständig, masshaltig' },
+  'paht-cf':   { kg: 120, std: 3.50, zusatz: 'sehr hitzebeständig' }
 };
+/* Eignung für den Vorschlag im Auftrag. schoen und fest 1 bis 3, aussen und feucht 0 nein, 1 geht, 2 gut, reibt 1 = für bewegte Teile. Hitze kommt aus heatMin */
+const EIGNUNG = {
+  'pla':       { schoen: 3, fest: 1, aussen: 0, feucht: 0, reibt: 0 },
+  'pla-silk':  { schoen: 3, fest: 1, aussen: 0, feucht: 0, reibt: 0 },
+  'pla-tough': { schoen: 3, fest: 2, aussen: 0, feucht: 0, reibt: 1 },
+  'plax':      { schoen: 3, fest: 2, aussen: 0, feucht: 0, reibt: 1 },
+  'pla-cf':    { schoen: 3, fest: 2, aussen: 0, feucht: 0, reibt: 0 },
+  'plax-cf':   { schoen: 3, fest: 2, aussen: 0, feucht: 0, reibt: 0 },
+  'petg':      { schoen: 2, fest: 2, aussen: 1, feucht: 2, reibt: 1 },
+  'petg-cf':   { schoen: 3, fest: 3, aussen: 1, feucht: 2, reibt: 0 },
+  'petg-gf':   { schoen: 1, fest: 3, aussen: 1, feucht: 2, reibt: 0 },
+  'asa':       { schoen: 2, fest: 2, aussen: 2, feucht: 2, reibt: 1 },
+  'abs-gf':    { schoen: 1, fest: 3, aussen: 0, feucht: 2, reibt: 0 },
+  'pa12-cf':   { schoen: 1, fest: 3, aussen: 1, feucht: 1, reibt: 1 },
+  'paht-cf':   { schoen: 1, fest: 3, aussen: 1, feucht: 1, reibt: 1 },
+  'pa6-gf':    { schoen: 1, fest: 3, aussen: 1, feucht: 0, reibt: 1 }
+};
+// MUSS schliesst Materialien aus, GERN bestimmt nur die Reihenfolge. Schlüssel = Text der Auswahl in DETAILS
+const MUSS = { 'Fein': ['schoen', 2], 'Besonders schön': ['schoen', 3], 'Eine Seite muss schön sein': ['schoen', 2], 'Stabil': ['fest', 2], 'Sehr stabil': ['fest', 3], 'Aussen': ['aussen', 1], 'Feuchtigkeit': ['feucht', 1], 'Wärme bis 70 °C': ['hitze', 70], 'Hitze über 70 °C': ['hitze', 90] };
+const GERN = { 'Sichtteil': ['schoen', 3], 'Ganz sichtbar': ['schoen', 3], 'Halterung': ['fest', 2], 'Verbautes Teil': ['fest', 2], 'Ersatzteil': ['fest', 2], 'Aussen': ['aussen', 2], 'Bewegt sich oder reibt': ['reibt', 1] };
+const GRUND = { schoen: 'Oberfläche zu technisch', fest: 'zu wenig stabil', aussen: 'nicht für draussen', feucht: 'nicht für Feuchtigkeit', hitze: 'wird zu früh weich' };
 const CONFIG = { strom: 0.24, ausschuss: 1.15, pauschale: 6, minimum: 12, konstruktion: 30, vorlauf: 3, maxMB: 10 };
 const ZAHLUNG = ['Rechnung mit QR-Zahlteil', 'TWINT', 'Bar bei Abholung'];
 const LIEFERZEIT = '3 bis 5 Werktagen';
@@ -1517,16 +1681,17 @@ const readModel = async f => { const b = await f.arrayBuffer(); return prepare(/
 
 /* ================= Preisrechner (Start und Auftrag teilen sich die Werte) ================= */
 /* Ein Auftrag hat 1 bis MAX_TEILE Teile. state ist das Teil, das gerade offen ist, alle Felder im Formular gehören zu ihm.
-   rat = Kunde lässt sich das Material empfehlen, von = Datei liegt schon bei einem früheren Auftrag, det = genauere Angaben */
+   fix = Kunde hat das Material selbst gewählt, sonst folgt es dem Vorschlag, wunsch = gewählte Farbe, auch wenn es sie im Material nicht gibt,
+   rat = Kunde lässt sich das Material empfehlen, von = Datei liegt schon bei einem früheren Auftrag, ersetzt = Nummer des Auftrags, dessen Datei eine neue Version bekommt, hiess = Name beim letzten Mal, det = genauere Angaben */
 const MAX_TEILE = 10;
-const neuesTeil = v => ({ p: 50, g: 100, min: 240, own: false, mat: 'pla', color: 'Weiss', rat: false, model: null, part: null, bad: '', liest: false, link: '', qty: 1, zweck: '', masse: '', det: {}, von: null, ...v });
+const neuesTeil = v => ({ p: 50, g: 100, min: 240, own: false, mat: 'pla', color: 'Weiss', rat: false, model: null, part: null, bad: '', liest: false, link: '', name: '', hiess: '', ersetzt: '', qty: 1, zweck: '', masse: '', det: {}, von: null, fix: false, wunsch: (v && v.color) || 'Weiss', ...v });
 const DETAILS = [
   ['Art des Teils', ['Halterung', 'Verbautes Teil', 'Sichtteil', 'Ersatzteil', 'Prototyp']],
   ['Sichtbarkeit', ['Ganz sichtbar', 'Teilweise sichtbar', 'Verdeckt']],
   ['Oberfläche', ['Normal', 'Fein', 'Besonders schön']],
   ['Stabilität', ['Normal', 'Stabil', 'Sehr stabil']],
   ['Genauigkeit', ['Normal', 'Passgenau']],
-  ['Umgebung', ['Innen', 'Aussen', 'Wärme', 'Feuchtigkeit'], true],          // true = mehrere möglich
+  ['Umgebung', ['Innen', 'Aussen', 'Wärme bis 70 °C', 'Hitze über 70 °C', 'Feuchtigkeit'], true],          // true = mehrere möglich
   ['Beweglich', ['Fest verbaut', 'Bewegt sich oder reibt']],
   ['Weiteres', ['Gewinde oder Einsätze', 'Eine Seite muss schön sein', 'Zuerst ein Muster', 'Dringend'], true]
 ];
@@ -1555,7 +1720,7 @@ function setSize(p, t = state) {
   werte();
 }
 // Gewicht aus der Datei: Wände und Deckflächen voll, innen 15 % Füllung
-const DICHTE = { 'pla': 1.24, 'petg': 1.27, 'asa': 1.07, 'pla-cf': 1.22, 'petg-cf': 1.25, 'abs-gf': 1.08, 'pa6-cf': 1.09 };
+const DICHTE = { 'pla': 1.24, 'petg': 1.27, 'asa': 1.07, 'pla-cf': 1.22, 'petg-cf': 1.25, 'abs-gf': 1.08, 'pa6-gf': 1.14, 'pla-silk': 1.27, 'pla-tough': 1.21, 'plax': 1.19, 'plax-cf': 1.19, 'petg-gf': 1.3, 'pa12-cf': 1.06, 'paht-cf': 1.06 };
 const sizeText = o => o.dims.map(x => x < 10 ? x.toFixed(1).replace('.', ',') : Math.round(x)).join(' × ') + ' mm';
 function weigh(t = state) {
   const o = modus === 'druck' && t.part; if (!o) return setSize(t.p, t);
@@ -1568,14 +1733,55 @@ function weigh(t = state) {
 const matName = t => t.rat ? 'Empfehlung gewünscht' : matOf(t.mat).name;
 function farben() {
   const list = state.rat ? PLA_COLORS : matOf(state.mat).colors;
-  if (!list.includes(state.color)) state.color = list[0];
+  state.color = list.includes(state.wunsch) ? state.wunsch : list[0];
   $('color').innerHTML = list.map(c => '<option>' + c + '</option>').join('');
 }
-function setMat(id) {
-  state.rat = id === 'rat';
+function setMat(id, vorschlag) {
+  state.rat = id === 'rat'; state.fix = !state.rat && !vorschlag;
   if (!state.rat) state.mat = id;
   if (showPart() && !state.own) weigh();
   farben();
+}
+/* Material und Angaben passen immer zusammen: Was nicht geht, ist gesperrt und wird begründet */
+const angeklickt = det => Object.values(det).flat();
+const erfuellt = (id, [e, w]) => (e === 'hitze' ? matOf(id).heatMin : EIGNUNG[id][e]) >= w;
+const passtNicht = (id, det) => angeklickt(det).filter(v => MUSS[v] && !erfuellt(id, MUSS[v]));
+function passende(det) {
+  const minus = id => angeklickt(det).filter(v => GERN[v] && !erfuellt(id, GERN[v])).length, kosten = id => PREISE[id].kg * .1 + PREISE[id].std * 4;
+  return MATERIALS.map(m => m.id).filter(id => !passtNicht(id, det).length).sort((a, b) => minus(a) - minus(b) || kosten(a) - kosten(b));
+}
+function vorschlagen() { const id = passende(state.det)[0]; if (!state.rat && !state.fix && id && id !== state.mat) setMat(id, true); }
+function wahlZeigen() {
+  const det = state.det, name = matOf(state.mat).name, L = passende(det), beisst = state.rat ? [] : passtNicht(state.mat, det), klick = angeklickt(det), zahl = klick.filter(v => MUSS[v] || GERN[v]).length;
+  [...$('mat').options].forEach(o => {
+    if (o.value === 'rat') return;
+    const f = passtNicht(o.value, det), txt = matOf(o.value).name + ' (' + (f.length ? GRUND[MUSS[f[0]][0]] : PREISE[o.value].zusatz) + ')';
+    o.disabled = !!f.length; if (o.textContent !== txt) o.textContent = txt;
+  });
+  DETAILS.forEach(([k, l, viele], i) => {
+    const gruende = {};
+    $$('#wahl .chip').filter(b => b.dataset.k === k).forEach(b => {
+      const v = b.textContent, an = (det[k] || []).includes(v), neu = { ...det, [k]: viele ? [...(det[k] || []), v] : [v] };
+      const zu = !an && !!MUSS[v] && (state.fix ? !erfuellt(state.mat, MUSS[v]) : !passende(neu).length);
+      b.disabled = zu; b.setAttribute('aria-pressed', an);
+      if (!zu) return;
+      const gegen = angeklickt({ ...neu, [k]: viele ? det[k] || [] : [] }).filter(w => MUSS[w] && !MATERIALS.some(m => erfuellt(m.id, MUSS[v]) && erfuellt(m.id, MUSS[w])));
+      const g = state.fix ? 'mit ' + name : gegen.length ? 'zusammen mit «' + gegen.join('» und «') + '»' : 'zusammen mit deinen anderen Angaben';
+      (gruende[g] = gruende[g] || []).push('«' + v + '»');
+    });
+    const p = $('wg' + i), txt = Object.entries(gruende).map(([g, vs]) => vs.join(', ').replace(/, (?=[^,]*$)/, ' und ') + (vs.length > 1 ? ' gehen' : ' geht') + ' nicht ' + g + '.').join(' ');
+    p.hidden = !txt; if (p.textContent !== txt) p.textContent = txt;
+  });
+  const m = matOf(L[0]), auch = L.slice(1, 4).map(id => matOf(id).name).join(', ');
+  const nur = m && m.colors.length === 1 ? ' Gibt es in ' + m.colors[0] + '.' : '';
+  const html = beisst.length ? '<p><b>' + name + ' passt nicht zu «' + beisst.join('» und «') + '».</b> ' + (m ? 'Dafür schlage ich dir ' + m.name + ' vor.' : 'Nimm eine der Angaben heraus.') + '</p>'
+    : !m ? '<p><b>Kein Material passt zu allen Angaben.</b> Nimm eine heraus, oder schreib mir unter «Wofür ist das Teil?», was am wichtigsten ist.</p>'
+    : state.fix ? '<p><b>Du hast ' + name + ' gewählt.</b> Angaben, die dazu nicht passen, sind gesperrt.</p>'
+    : !zahl ? '<p>Klick an, was dir wichtig ist. Ich schlage dir dann ein passendes Material vor.</p>'
+    : '<p><b>Mein Vorschlag: ' + m.name + '</b>, ' + esc(PREISE[m.id].zusatz) + '.' + nur + (state.rat ? ' Ich prüfe das und bestätige es dir.' : ' Er ist oben schon ausgewählt.') + '</p>' + (auch ? '<p class="small">Geht auch: ' + auch + '. Du kannst oben ein anderes wählen.</p>' : '');
+  if ($('matRatText').innerHTML !== html) $('matRatText').innerHTML = html;
+  $('matRat').classList.toggle('beisst', !!beisst.length || !m);
+  $('matRatBtn').hidden = !m || !state.fix; $('matRatBtn').textContent = beisst.length ? m.name + ' nehmen' : 'Material vorschlagen lassen';
 }
 function update() {
   const m = matOf(state.mat), k = modus === 'konstruktion', d = k ? designHours() : 0;
@@ -1600,16 +1806,16 @@ function update() {
   $('priceSum').textContent = (n ? (pr.alle.length > 1 ? n + (n === 1 ? ' Teil, ' : ' Teile, ') + st + ' Stück' : st + ' Stück in ' + m.name) + (k ? ', inklusive ' + String(d).replace('.', ',') + ' h Konstruktion' : '') + (pr.min ? '. Das ist der Mindestbetrag.' : '.') : '') +
     (ohne ? (n ? ' Ohne ' + ohne + (ohne === 1 ? ' Teil' : ' Teile') + ', für ' + (ohne === 1 ? 'das' : 'die') + ' ich dir noch ein Material empfehle.' : 'Ich empfehle dir ein Material und rechne dann den Preis.') : '') +
     (n && !k && pr.liste.some(t => t.part && !t.own) ? ' Gewicht und Zeit sind aus der Datei geschätzt, mit 15 % Füllung.' : '') + (n ? direkt() ? ' Der definitive Preis steht in deinem Konto, sobald ich das Teil eingeplant habe.' : ' Den definitiven Preis nenne ich dir nach der Prüfung.' : '');
-  $('matHint').innerHTML = state.rat ? 'Ich wähle das Material nach deinen Angaben. Hilfreich sind Zweck, Stabilität und Umgebung.' : esc(m.tagline) + ', hitzebeständig bis ' + esc(m.heat) + '. <a href="#material/' + m.id + '">Mehr zu ' + m.name + '</a>';
-  koepfe();
+  $('matHint').innerHTML = state.rat ? 'Ich wähle das Material nach deinen Angaben. Hilfreich sind Zweck, Stabilität und Umgebung.' : esc(m.tagline) + ', hitzebeständig bis ' + esc(m.heat) + '. <a href="#material/' + m.id + '">Mehr zu ' + m.name + '</a>' + (passtNicht(state.mat, state.det).length ? '<br><b>Passt nicht zu deinen Angaben.</b> Unten findest du einen Vorschlag.' : '');
+  koepfe(); wahlZeigen();
   $('design').style.setProperty('--pct', $('design').value + '%');
   $('designInfo').textContent = 'ca. ' + String(designHours()).replace('.', ',') + ' h, CHF ' + designHours() * CONFIG.konstruktion;
   redraw();
 }
 $$('[data-mat]').forEach(s => { s.innerHTML = MATERIALS.map(m => '<option value="' + m.id + '">' + m.name + (s.id === 'mat' ? ' (' + PREISE[m.id].zusatz + ')' : '') + '</option>').join('') + (s.id === 'mat' ? '<option value="rat">Weiss ich nicht, empfiehl mir etwas</option>' : ''); s.addEventListener('change', () => { setMat(s.value); update(); }); });
 $$('[data-range]').forEach(r => r.addEventListener('input', () => { setSize(+r.value); update(); }));
-$('color').addEventListener('change', () => { state.color = $('color').value; update(); });
-$$('[data-dots]').forEach(e => e.addEventListener('click', ev => { const b = ev.target.closest('.dot'); if (!b) return; state.color = b.dataset.c; update(); const n = e.querySelector('[data-c="' + state.color + '"]'); if (n) n.focus(); }));
+$('color').addEventListener('change', () => { state.color = state.wunsch = $('color').value; update(); });
+$$('[data-dots]').forEach(e => e.addEventListener('click', ev => { const b = ev.target.closest('.dot'); if (!b) return; state.color = state.wunsch = b.dataset.c; update(); const n = e.querySelector('[data-c="' + state.color + '"]'); if (n) n.focus(); }));
 ['g', 'h', 'm'].forEach(id => $(id).addEventListener('input', () => {
   const n = x => Math.max(0, parseFloat($(x).value) || 0);
   state.own = true; state.g = Math.round(n('g')); state.min = Math.round(n('h') * 60 + n('m'));
@@ -1636,7 +1842,8 @@ $$('[name=art]').forEach(r => r.addEventListener('change', () => setMode(r.value
 document.addEventListener('click', e => { const a = e.target.closest('[data-mode]'); if (a) setMode(a.dataset.mode); });
 
 /* Teileliste: Das Formular steht immer im offenen Teil, die anderen zeigen nur eine Zeile */
-const teilName = t => t.model ? t.model.name : t.von ? t.von.name : t.link ? t.link.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60) : '';
+const teilName = t => t.name || dateiName(t);
+const dateiName = t => t.model ? t.model.name : t.von ? t.von.name : t.link ? t.link.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60) : '';
 const teilOk = t => { if (t.model || t.von) return true; try { return !!new URL(t.link); } catch (x) { return false; } };
 const mehrere = () => modus === 'druck' && teile.length > 1;
 function koepfe() {
@@ -1657,14 +1864,13 @@ function teileZeigen() {
 function dateiText() {
   const t = state, d = t.model || t.von, mb = n => n < 1e5 ? Math.ceil(n / 1024) + ' KB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
   $('fileName').textContent = d ? d.name : 'STL- oder 3MF-Dateien auswählen';
-  $('fileInfo').textContent = t.bad || (t.liest ? 'Datei wird gelesen' : t.von ? 'Aus deinem Auftrag ' + t.von.nr + ', du musst nichts neu laden' : t.model ? mb(t.model.size) + (t.part ? ', ' + sizeText(t.part) : '. Ohne Vorschau, die Datei wird trotzdem mitgeschickt.') : 'Mehrere auf einmal möglich, je höchstens 10 MB');
+  $('fileInfo').textContent = t.bad || (t.liest ? 'Datei wird gelesen' : t.von ? 'Aus deinem Auftrag ' + t.von.nr + ', du musst nichts neu laden. Hast du sie geändert, wähle hier die neue Version.' : t.model ? (t.ersetzt ? 'Neue Version, ersetzt die Datei aus Auftrag ' + t.ersetzt + '. ' : '') + mb(t.model.size) + (t.part ? ', ' + sizeText(t.part) : '. Ohne Vorschau, die Datei wird trotzdem mitgeschickt.') : 'Mehrere auf einmal möglich, je höchstens 10 MB');
   $('fileInfo').classList.toggle('bad', !!t.bad);
   $('fileClear').hidden = !d;
 }
 // Felder mit den Werten des offenen Teils füllen
 function teilLaden() {
-  ['link', 'qty', 'zweck', 'masse'].forEach(k => { $(k).value = state[k]; clearErr($(k)); });
-  $$('#wahl .chip').forEach(b => b.setAttribute('aria-pressed', (state.det[b.dataset.k] || []).includes(b.textContent)));
+  ['link', 'name', 'qty', 'zweck', 'masse'].forEach(k => { $(k).value = state[k]; clearErr($(k)); });
   $('mehr').open = !!(state.masse || Object.keys(state.det).length);
   farben(); werte(); dateiText();
 }
@@ -1672,15 +1878,16 @@ function waehle(t, fokus) {
   state = t; teilLaden(); teileZeigen(); update();
   if (fokus) { const b = $('teile').querySelector('[aria-expanded=true]') || $('teilNeu'); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); }
 }
-$('wahl').innerHTML = DETAILS.map(([k, l], i) => '<div role="group" aria-labelledby="w' + i + '"><div class="lbl" id="w' + i + '">' + k + '</div><div class="chips">' + l.map(v => '<button type="button" class="chip" data-k="' + k + '" aria-pressed="false">' + v + '</button>').join('') + '</div></div>').join('');
+$('wahl').innerHTML = DETAILS.map(([k, l], i) => '<div role="group" aria-labelledby="w' + i + '"><div class="lbl" id="w' + i + '">' + k + '</div><div class="chips">' + l.map(v => '<button type="button" class="chip" data-k="' + k + '" aria-pressed="false">' + v + '</button>').join('') + '</div><p class="hint" id="wg' + i + '" hidden></p></div>').join('');
+$('matRatBtn').addEventListener('click', () => { state.fix = false; vorschlagen(); update(); });
 $('wahl').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   const k = b.dataset.k, v = b.textContent, alt = state.det[k] || [], viele = DETAILS.find(d => d[0] === k)[2];
   const neu = alt.includes(v) ? alt.filter(x => x !== v) : viele ? [...alt, v] : [v];
   if (neu.length) state.det[k] = neu; else delete state.det[k];
-  b.closest('.chips').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', neu.includes(x.textContent)));
+  vorschlagen(); update();
 });
-['link', 'zweck', 'masse'].forEach(k => $(k).addEventListener('input', () => { state[k] = $(k).value.trim(); koepfe(); }));
+['link', 'name', 'zweck', 'masse'].forEach(k => $(k).addEventListener('input', () => { state[k] = $(k).value.trim(); koepfe(); }));
 $('teile').addEventListener('click', e => {
   const auf = e.target.closest('[data-auf]'), weg = e.target.closest('[data-weg]');
   if (auf && teile[auf.dataset.auf] !== state) waehle(teile[auf.dataset.auf], true);
@@ -1689,7 +1896,7 @@ $('teile').addEventListener('click', e => {
 $('teilNeu').addEventListener('click', () => { teile.push(neuesTeil()); $('teilHint').textContent = teile.length >= MAX_TEILE ? 'Mehr als ' + MAX_TEILE + ' Teile schickst du mir in einem zweiten Auftrag.' : ''; waehle(teile[teile.length - 1], true); });
 $('wieVorher').addEventListener('click', () => {
   const v = teile[teile.indexOf(state) - 1];
-  Object.assign(state, { mat: v.mat, rat: v.rat, color: v.color, det: Object.fromEntries(Object.entries(v.det).map(([k, l]) => [k, [...l]])) });
+  Object.assign(state, { mat: v.mat, rat: v.rat, fix: v.fix, color: v.color, wunsch: v.wunsch, det: Object.fromEntries(Object.entries(v.det).map(([k, l]) => [k, [...l]])) });
   if (state.part && !state.own) weigh();
   teilLaden(); update();
 });
@@ -1697,6 +1904,7 @@ $('wieVorher').addEventListener('click', () => {
 const dateiFehler = f => !/\.(stl|3mf)$/i.test(f.name) ? 'Bitte eine STL- oder 3MF-Datei wählen.' : f.size > CONFIG.maxMB * 1048576 ? 'Die Datei ist grösser als 10 MB. Schick mir stattdessen einen Link, zum Beispiel zu deiner Cloud.' : '';
 async function setFile(f, t = state) {
   const had = t.part;
+  if (t.von) t.ersetzt = t.von.nr;
   t.bad = f ? dateiFehler(f) : ''; t.model = f && !t.bad ? f : null; t.part = t.von = null; t.liest = !!t.model;
   $('file').value = $('heroFile').value = ''; $('heroFileErr').textContent = t.bad;
   if (t.model) { clearErr($('link')); if (modus !== 'druck') setMode('druck'); } else if (had) setSize(t.p, t);
@@ -1950,25 +2158,61 @@ function aufHtml(a, offen) {
     (best ? '' : '<dl class="pd-facts">' + Object.entries(q).filter(([k, v]) => v && k !== 'art').map(([k, v]) => '<dt>' + esc(k) + '</dt><dd style="overflow-wrap:anywhere">' + esc(v) + '</dd>').join('') + '</dl>') +
     '<p class="small muted">' + esc(a.uebergabe) + (a.lieferadresse ? ': ' + esc(a.lieferadresse) : '') + '. Bezahlung: ' + esc(a.zahlung) + '.</p></div></details>';
 }
+/* Meine Teile: jedes Teil einmal, in der neusten Fassung. Gleich ist, was gleich heisst oder dieselbe Datei hat */
+const ohneEndung = n => n.replace(/\.(stl|3mf)$/i, '');
+let alleTeile = false, versionVon = null;
+function meineTeile() {
+  const da = new Set(), l = [];
+  (auftraege || []).forEach(a => {
+    const neu = [];
+    (a.artikel || []).forEach((x, i) => {
+      const d = x.datei, ids = [x.name, ...(x.hiess ? [x.hiess] : [])].map(n => ohneEndung(n).trim().toLowerCase()).concat(d ? [(d.aus || a.id) + '/' + (d.aus ? d.k : i)] : []);
+      if (!ids.some(k => da.has(k))) l.push({ a, x, i });
+      neu.push(...ids);
+    });
+    neu.forEach(k => da.add(k));
+  });
+  return l;
+}
+function teileListe() {
+  const l = meineTeile();
+  $('kTeile').hidden = $('ausTeilen').hidden = !l.length;
+  $('kTeilListe').innerHTML = (alleTeile ? l : l.slice(0, 6)).map(({ a, x, i }) => '<li data-id="' + esc(a.id) + '"><b>' + esc(ohneEndung(x.name)) + '</b><span class="small muted num">' + datum(a.erstellt) + '</span>' +
+    '<p class="small muted" style="grid-column:1/-1">' + esc([x.material + ', ' + x.farbe + ', zuletzt ' + x.anzahl + ' Stück', x.masse].filter(Boolean).join('. ')) + '</p>' +
+    '<div class="wege"><button type="button" class="btn-text small" data-nochmal="' + i + '">Nochmals bestellen</button><button type="button" class="btn-text small" data-version="' + i + '">Neue Version schicken</button></div></li>').join('');
+  $('kTeilAlle').hidden = alleTeile || l.length <= 6; $('kTeilAlle').textContent = 'Alle ' + l.length + ' Teile zeigen';
+}
+$('kTeilAlle').addEventListener('click', () => { alleTeile = true; teileListe(); $('kTeilListe').children[6].querySelector('button').focus(); });
+$('ausTeilen').addEventListener('click', () => { location.hash = '#konto'; setTimeout(() => { const h = $('kTeile').querySelector('h2'); h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'center' }); }, 80); });
 function listeZeigen() {
+  teileListe();
   if (!auftraege) { $('kListe').innerHTML = '<p class="muted" role="status">Aufträge werden geladen</p>'; return; }
   const auf = $$('#kListe details[open]').map(d => d.dataset.id);
   $('kListe').innerHTML = auftraege.length ? auftraege.map(a => aufHtml(a, auf.includes(a.id))).join('')
     : '<div class="karte"><p>Du hast noch nichts bestellt.</p><div class="ja-nein"><a class="btn btn-main" href="#auftrag">Auftrag anfragen</a><a class="btn btn-line" href="#shop">Zum Shop</a></div></div>';
 }
 // Früheres Teil mit allen Angaben noch einmal ins Formular legen, die Datei bleibt beim alten Auftrag
-$('kListe').addEventListener('click', e => {
-  const b = e.target.closest('[data-nochmal]'); if (!b) return;
-  const a = auftraege.find(x => x.id === b.closest('.auf').dataset.id), i = +b.dataset.nochmal, x = a.artikel[i], d = x.datei, m = MATERIALS.find(y => y.name === x.material), det = { ...x.details };
-  const masse = det['Wichtige Masse'] || ''; delete det['Wichtige Masse'];
-  const t = neuesTeil({ mat: m ? m.id : 'pla', rat: !m, color: x.farbe, qty: x.anzahl, g: x.g, min: x.min, own: true, link: x.link || '', zweck: x.zweck || '', masse, det: Object.fromEntries(Object.entries(det).map(([k, v]) => [k, v.split(', ')])),
+['kListe', 'kTeilListe'].forEach(id => $(id).addEventListener('click', e => {
+  const b = e.target.closest('[data-nochmal], [data-version]'); if (!b) return;
+  const a = auftraege.find(x => x.id === b.closest('[data-id]').dataset.id);
+  if (b.dataset.nochmal) return nochmal(a, +b.dataset.nochmal, b);
+  versionVon = { a, i: +b.dataset.version, b }; $('neueVersion').click();
+}));
+$('neueVersion').addEventListener('change', () => { const f = $('neueVersion').files[0], v = versionVon; $('neueVersion').value = ''; if (f && v) nochmal(v.a, v.i, v.b, f); });
+// file = geänderte Datei, sonst wird die frühere noch einmal gedruckt
+function nochmal(a, i, b, file) {
+  const x = a.artikel[i], d = x.datei, m = MATERIALS.find(y => y.name === x.material), det = { ...x.details };
+  if (det.Umgebung) det.Umgebung = det.Umgebung.split(', ').map(v => v === 'Wärme' ? 'Wärme bis 70 °C' : v).join(', ');
+  const masse = det['Wichtige Masse'] || ''; delete det['Wichtige Masse']; delete det.Version;
+  const t = neuesTeil({ mat: m ? m.id : 'pla', rat: !m, fix: !!m, color: x.farbe, qty: x.anzahl, g: x.g, min: x.min, own: true, link: file ? '' : x.link || '', name: x.link && !d && x.name === dateiName({ link: x.link }) ? '' : ohneEndung(x.name).slice(0, 80), hiess: x.name, ersetzt: file ? a.nr : '', zweck: x.zweck || '', masse, det: Object.fromEntries(Object.entries(det).map(([k, v]) => [k, v.split(', ')])),
     von: d ? { name: d.name, groesse: d.groesse, teile: d.teile, aus: d.aus || a.id, k: d.aus ? d.k : i, nr: a.nr, masse: x.masse || '' } : null });
   const leer = teile.length === 1 && !teilName(teile[0]);
   if (!leer && teile.length >= MAX_TEILE) { b.textContent = 'Höchstens ' + MAX_TEILE + ' Teile pro Auftrag'; return; }
   if (leer) teile = [t]; else teile.push(t);
   state = t; $('orderDone').hidden = true; $('orderBox').hidden = false; setMode('druck'); waehle(t);
   location.hash = '#auftrag';
-});
+  if (file) setFile(file, t);
+}
 $('kListe').addEventListener('click', e => {
   const b = e.target.closest('[data-pdf]'); if (!b) return;
   const p = auftraege.find(x => x.id === b.closest('.auf').dataset.id).pdf, a = document.createElement('a');
@@ -2081,17 +2325,17 @@ $('orderForm').addEventListener('submit', async e => {
   const f = e.target, err = $('orderErr'), k = modus === 'konstruktion', leer = k ? null : teile.find(t => !teilOk(t));
   err.hidden = true;
   if (leer && leer !== state && teilOk(state)) waehle(leer);
-  if (!checkForm(f, !k && !teilName(state) ? [$('link'), 'Es fehlt noch dein Modell: Wähle eine Datei oder füge einen Link ein.'] : null)) return;
+  if (!checkForm(f, !k && !dateiName(state) ? [$('link'), 'Es fehlt noch dein Modell: Wähle eine Datei oder füge einen Link ein.'] : null)) return;
   if (f.elements._honey.value) return;
   if (!bereit()) return zumKonto('auftrag');
   const preis = richtpreis().total, post = $('address').required, sofort = direkt(), viele = teile.length > 1;
-  const details = t => ({ ...Object.fromEntries(Object.entries(t.det).map(([x, l]) => [x, l.join(', ')])), ...(t.masse ? { 'Wichtige Masse': t.masse } : {}) });
+  const details = t => ({ ...Object.fromEntries(Object.entries(t.det).map(([x, l]) => [x, l.join(', ')])), ...(t.masse ? { 'Wichtige Masse': t.masse } : {}), ...(t.ersetzt && !t.von ? { Version: 'Neue Datei, ersetzt die aus Auftrag ' + t.ersetzt } : {}) });
   const anfrage = {
     art: k ? 'Konstruktion' : 'Modell drucken',
     ...(k ? { Beschreibung: $('idea').value.trim(), Aufwand: 'ca. ' + designHours() + ' h', Material: matName(state), Farbe: state.color, Anzahl: String(menge(state)), 'Gewicht pro Stück': state.g + ' g', 'Druckzeit pro Stück': timeText(state.min), ...details(state) } : {}),
     'Geschätzter Preis': preis ? 'CHF ' + chf(preis) : '', Wunschtermin: $('date').value ? datum($('date').value) : '', Bemerkungen: $('notes').value.trim()
   };
-  const artikel = k ? null : teile.map(t => ({ name: teilName(t).slice(0, 200), link: t.link, masse: t.part ? sizeText(t.part) : t.von ? t.von.masse : '', material: matName(t), farbe: t.color, anzahl: menge(t), g: t.g, min: t.min, zweck: t.zweck, details: details(t),
+  const artikel = k ? null : teile.map(t => ({ name: teilName(t).slice(0, 200), ...(t.hiess ? { hiess: t.hiess } : {}), link: t.link, masse: t.part ? sizeText(t.part) : t.von ? t.von.masse : '', material: matName(t), farbe: t.color, anzahl: menge(t), g: t.g, min: t.min, zweck: t.zweck, details: details(t),
     ...(t.von ? { datei: { name: t.von.name, groesse: t.von.groesse, teile: t.von.teile, aus: t.von.aus, k: t.von.k } } : {}) }));
   const btn = $('orderSend'); btn.disabled = true; btn.textContent = 'Wird geschickt';
   try {
@@ -2143,7 +2387,7 @@ $('tabs').addEventListener('keydown', e => {
 // Hitzetest
 const pct = t => (t - 20) / 120 * 100;
 const byHeat = [...MATERIALS].sort((a, b) => b.heatMin - a.heatMin);
-$('heatList').innerHTML = byHeat.map(m => '<div class="heat-row"><b>' + m.name + '</b><div class="track" style="--g:' + pct(m.heatMin) + '%;--a:' + (m.heatMax ? pct(m.heatMax) : 100) + '%"></div><span data-h="' + m.id + '"></span></div>').join('');
+$('heatList').innerHTML = byHeat.map(m => '<div class="heat-row"><b>' + m.name + '</b><div class="track" style="--g:' + pct(m.heatMin) + '%;--a:' + (m.heatMax ? Math.min(100, pct(m.heatMax)) : 100) + '%"></div><span data-h="' + m.id + '"></span></div>').join('');
 $('tempPre').innerHTML = [['Spülmaschine', 65], ['Auto im Sommer', 80], ['Motornähe', 110]].map(([t, v]) => '<button type="button" class="chip" data-t="' + v + '">' + t + '</button>').join('');
 function setTemp(t) {
   $('temp').value = t; $('temp').style.setProperty('--pct', pct(t) + '%'); $('tempVal').textContent = t;
