@@ -102,6 +102,10 @@ dialog .icon-btn { border-color: #CDD3DA; }
 dialog .icon-btn:hover { border-color: var(--text); }
 .icon-btn:active { transform: scale(.95); }
 .icon-btn svg { width: 20px; height: 20px; }
+/* Konto: grau = abgemeldet, weiss wie der Warenkorb = angemeldet */
+.konto-btn { color: #8FA69E; transition: color .2s, border-color .2s, transform .35s var(--feder); }
+.konto-btn.an { color: #fff; }
+.konto-btn[aria-current] { border-color: var(--mint); }
 .count { position: absolute; top: -7px; right: -7px; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 11px; background: var(--mint); color: var(--deep); font-size: .78rem; font-weight: 600; line-height: 21px; text-align: center; }
 .burger { display: none; }
 .burger span { grid-area: 1 / 1; width: 20px; height: 2px; background: currentColor; transition: transform .35s var(--feder); }
@@ -371,6 +375,8 @@ legend { font: 600 1.5rem var(--title); padding: 0; margin-bottom: 20px; }
 .konto { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; }
 .karte { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: grid; gap: 16px; }
 .karte .btn { justify-self: start; }
+.konto-infos { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 24px; margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border); }
+.konto-infos a { padding: 10px 0; }
 .kform { max-width: 560px; display: grid; gap: 20px; justify-items: stretch; }
 .kform .btn, .kform .btn-text { justify-self: start; }
 .plz { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; }
@@ -624,11 +630,12 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
 @media (max-width: 760px) {
   body { font-size: 16px; }
   .burger { display: grid; }
-  .head .wrap { gap: 12px; height: 64px; }
+  .head .wrap { gap: 8px; height: 64px; }
+  .brand { gap: 8px; white-space: normal; line-height: 1.2; text-wrap: balance; }
   .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--deep); border-top: 1px solid rgba(255, 255, 255, .16); border-bottom: 1px solid rgba(255, 255, 255, .16); padding: 8px var(--gutter) 16px; }
   .nav.open { display: flex; }
   .nav.open a { animation: menue .35s var(--feder) backwards; }
-  .nav.open a:nth-child(2) { animation-delay: 25ms; } .nav.open a:nth-child(3) { animation-delay: 50ms; } .nav.open a:nth-child(4) { animation-delay: 75ms; } .nav.open a:nth-child(5) { animation-delay: 100ms; }
+  .nav.open a:nth-child(2) { animation-delay: 25ms; } .nav.open a:nth-child(3) { animation-delay: 50ms; }
   @keyframes menue { from { transform: translateY(-14px); opacity: 0; } }
   .nav a { padding: 12px 0; font-size: 1.1rem; }
   .nav-line { display: none; }
@@ -708,10 +715,9 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
       <a href="#auftrag">Auftrag</a>
       <a href="#material">Material</a>
       <a href="#shop">Shop</a>
-      <a href="#infos">Infos</a>
-      <a href="#konto">Konto</a>
       <span class="nav-line" id="navLine"></span>
     </nav>
+    <a class="icon-btn konto-btn" id="kontoBtn" href="#konto" aria-label="Konto, nicht angemeldet" title="Anmelden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
     <button type="button" class="icon-btn" id="cartOpen" aria-label="Warenkorb öffnen">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>
       <span class="count num" id="cartCount" hidden>0</span>
@@ -955,7 +961,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
       <div class="rolle-wahl"><div class="laden-liste" id="ladenListe" role="group" aria-label="Produkt zeigen"></div></div>
       <canvas id="ladenCanvas" aria-hidden="true"></canvas>
       <div class="rolle-info" id="ladenInfo"><div aria-live="polite"><h2 id="ladenName"></h2><p id="ladenText"></p></div>
-        <div class="laden-tun"><a class="btn btn-light" id="ladenAuf"></a><button type="button" class="btn btn-ghost" id="ladenNochmal">Nochmals</button></div></div>
+        <div class="laden-tun"><a class="btn btn-light" id="ladenAuf"></a></div></div>
     </div></div>
   </section>
   <section class="wrap prods" id="prods" aria-label="Alle Produkte"></section>
@@ -1019,6 +1025,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
       <button type="button" class="btn-text" style="justify-self:start" data-abmelden>Abmelden</button>
       <p class="small muted">Konto löschen? Schreib mir an <a href="mailto:3dprintedbyjundt@gmail.com">3dprintedbyjundt@gmail.com</a>.</p></aside>
   </div>
+  <nav class="konto-infos" aria-label="Rechtliche Infos"><span class="muted">Rechtliche Infos</span><a href="#infos/impressum">Impressum</a><a href="#infos/agb">AGB</a><a href="#infos/datenschutz">Datenschutz</a></nav>
 </div>
 
 <!-- ===== Infos ===== -->
@@ -1104,6 +1111,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
     <nav aria-label="Weitere Links">
       <a href="https://www.instagram.com/3d_printed_by_jundt/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.linkedin.com/in/nicola-jundt-bb01051a7/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#infos/impressum">Impressum</a>
       <a href="#infos/agb">AGB</a>
       <a href="#infos/datenschutz">Datenschutz</a>
     </nav>
@@ -2548,6 +2556,7 @@ function kTeil(id) { const war = $(id).hidden; ['kLaden', 'kLogin', 'kNeu', 'kPr
 function kFokus(id) { const h = $(id).querySelector('h2'); if (h && !$('konto').hidden) { scrollTo(0, 0); h.focus({ preventScroll: true }); } }
 function kZeigen() {
   werZeigen();
+  const kb = $('kontoBtn'); kb.classList.toggle('an', !!nutzer); kb.title = nutzer ? 'Mein Konto' : 'Anmelden'; kb.setAttribute('aria-label', nutzer ? 'Konto, angemeldet' : 'Konto, nicht angemeldet');
   if (legtAn) return;
   if (!nutzer) kTeil($('kNeu').hidden ? 'kLogin' : 'kNeu');
   else if (!profil) angabenForm();
@@ -2988,7 +2997,6 @@ function ladenListe(k) {
   if (k) laden.zeig(k);
 }
 $('ladenListe').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ladenListe(b.dataset.id); });
-$('ladenNochmal').addEventListener('click', laden.spiel);
 function kacheln() {
 ladenListe();
 $('teaser').innerHTML = PRODUCTS.slice(0, 4).map(p => tile(p, '<span>' + esc(p.tile || p.name) + '</span><span class="num muted">' + fromPrice(p) + '</span>')).join('');
@@ -3193,9 +3201,9 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && $('nav').classList.
 function route(first) {
   const [v, sub] = location.hash.slice(1).split('/'), view = VIEWS[v] ? v : 'start';
   const stay = first !== true && view === 'shop' && !$('shop').hidden, prod = view === 'shop' && PRODUCTS.find(p => p.id === sub);
-  if (!stay) { const O = ['start', 'auftrag', 'material', 'shop', 'infos', 'konto'], alt = O.findIndex(k => !$(k).hidden); $(view).style.setProperty('--von', (O.indexOf(view) < alt ? -40 : 40) + 'px'); reglerNeu($(view)); }
+  if (!stay) { const O = ['start', 'auftrag', 'material', 'shop', 'konto', 'infos'], alt = O.findIndex(k => !$(k).hidden); $(view).style.setProperty('--von', (O.indexOf(view) < alt ? -40 : 40) + 'px'); reglerNeu($(view)); }
   if (!stay) Object.keys(VIEWS).forEach(k => { $(k).hidden = k !== view; $(k).classList.toggle('in', k === view && first !== true); });
-  $$('#nav a').forEach(a => a.getAttribute('href') === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $$('#nav a, #kontoBtn').forEach(a => a.getAttribute('href') === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = view === 'start' ? '3D printed by Jundt | ' + VIEWS.start : (prod ? prod.name : VIEWS[view]) + ' | 3D printed by Jundt';
   document.body.classList.toggle('on-order', view === 'auftrag');
   menu(false);
