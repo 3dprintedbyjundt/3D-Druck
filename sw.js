@@ -2,7 +2,7 @@
    Alle Seiten auf jundt100.github.io teilen sich den Speicher, darum nur Caches mit eigenem Präfix anfassen.
    Immer zuerst aus dem Netz, damit Besucher die neuste Fassung sehen. Fremde Adressen (Firebase, Google, FormSubmit) nie abfangen.
    Bei Änderungen die Versionsnummer erhöhen. */
-const P = '3dprintedbyjundt-', C = P + 'v22', SCOPE = self.registration.scope;
+const P = '3dprintedbyjundt-', C = P + 'v24', SCOPE = self.registration.scope;
 const SHELL = ['./', 'manifest.webmanifest', 'logo.png', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith(P) && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));

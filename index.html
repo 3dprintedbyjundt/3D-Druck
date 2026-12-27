@@ -317,7 +317,7 @@ legend { font: 600 1.5rem var(--title); padding: 0; margin-bottom: 20px; }
 #mehrIn { padding-top: 12px; }
 /* Teileliste */
 #teile { display: grid; gap: 12px; }
-/* Anfrage: eine kurze Seite. Farbe und Name (#teilMehr) stehen unter «Mehr angeben», bei mehreren Teilen direkt beim Teil */
+/* Anfrage: eine kurze Seite. Die Farbe (#teilMehr) steht unter «Mehr angeben», bei mehreren Teilen direkt beim Teil */
 #orderForm, .teil-form { display: grid; gap: 24px; }
 #orderForm { margin-bottom: 48px; }
 #orderForm > *, .teil-form > * { min-width: 0; }
@@ -427,7 +427,8 @@ legend { font: 600 1.5rem var(--title); padding: 0; margin-bottom: 20px; }
 .rolle .scene { min-height: min(720px, calc(100svh - 72px)); }
 .rolle .wrap { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; padding-block: 48px; align-content: center; pointer-events: none; }
 .rolle .wrap > div { position: relative; z-index: 1; min-width: 0; }
-.rolle .chip, .rolle .wahlfeld, .rolle .dots { pointer-events: auto; }
+.rolle .scene canvas, .rolle .chip, .rolle .wahlfeld, .rolle .dots { pointer-events: auto; }
+.rolle .scene canvas { user-select: none; -webkit-user-select: none; }
 .rolle-kopf { display: grid; gap: 16px; align-self: end; }
 .rolle-kopf p { font-size: 1.12rem; color: #D6E8E0; }
 .rolle-wahl { grid-column: 1; align-self: start; }
@@ -454,6 +455,22 @@ legend { font: 600 1.5rem var(--title); padding: 0; margin-bottom: 20px; }
 .druck .rolle-info { min-height: 124px; }
 .druck .rolle-info h2 { font-size: 1.5rem; max-width: 100%; overflow-wrap: anywhere; }
 .idee .druck .rolle-info p { visibility: hidden; }
+/* Shop: gleiche Bühne, jedes Produkt zeigt, was es kann */
+.laden { margin-bottom: 56px; }
+#shop > .prods { margin-top: 0; }
+.laden .scene { min-height: min(660px, calc(100svh - 172px)); }   /* die Kacheln schauen unten hervor */
+.laden .wrap { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 32px 64px; }
+.laden .rolle-info { min-height: 180px; }
+.laden .rolle-info h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+.laden .rolle-info p { margin-top: 8px; max-width: 46ch; text-wrap: balance; }
+.laden-tun { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
+.laden-tun .btn { pointer-events: auto; white-space: nowrap; }
+.laden-liste { position: relative; display: grid; pointer-events: auto; }
+.laden-pille { position: absolute; inset: 0 0 auto; height: 56px; border-radius: 10px; background: var(--mint); transition: transform .35s var(--feder); }
+.laden-liste button { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 56px; padding: 0 20px; border: 0; border-radius: 10px; background: none; color: #fff; font-size: 1.06rem; font-weight: 500; text-align: left; cursor: pointer; transition: color .2s; }
+.laden-liste .num { color: #A9CDBE; font-weight: 400; white-space: nowrap; transition: color .2s; }
+.laden-liste button:hover { color: var(--mint); }
+.laden-liste button[aria-pressed="true"], .laden-liste button[aria-pressed="true"] .num { color: var(--deep); }
 .mat-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px 80px; align-items: start; }
 .mat-body .fazit { margin-top: 16px; font-size: 1.18rem; }
 .passt { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px; }
@@ -580,6 +597,13 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
   .druck .wrap { grid-template-rows: none; gap: 0; }
   .druck .rolle-wahl { display: none; }
   .druck .rolle-info { min-height: 0; margin-bottom: 0; }
+  .laden .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 32px; }
+  .laden .rolle-wahl { grid-column: 1; margin-top: 20px; }
+  .laden .rolle-info { min-height: 0; margin-bottom: 0; }
+  .laden-liste { display: flex; flex-wrap: wrap; gap: 8px; }
+  .laden-pille, .laden-liste .num { display: none; }
+  .laden-liste button { height: 44px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .28); font-size: 1rem; }
+  .laden-liste button[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); }
   .mat-lang { grid-template-columns: minmax(0, 1fr); }
   .printer .wrap { gap: 40px; }
   .side { position: static; margin-bottom: 48px; }
@@ -630,6 +654,8 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
   .druck { margin-bottom: 32px; }
   .druck .wrap { padding-bottom: 20px; }
   .druck .scene canvas { height: 240px; }
+  .laden { margin-bottom: 32px; }
+  .laden .scene canvas { height: 330px; }
   .rolle .chip { padding: 8px 12px; }
   .printer .wrap { grid-template-columns: 1fr; gap: 24px; padding-block: 40px; }
   .printer img { width: 180px; }
@@ -832,6 +858,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
             <button type="button" class="btn-text small" id="fileClear" hidden>Datei entfernen</button>
             <div id="linkBox" style="margin-top:12px"><label class="sr" for="link">Link zum Modell</label><input type="url" id="link" inputmode="url" placeholder="oder Link einfügen, https://…"></div>
           </div>
+          <div><label class="lbl" for="name">Name des Modells <span>freiwillig</span></label><input type="text" id="name" maxlength="80" autocomplete="off" placeholder="Zum Beispiel: Pendelhalter" aria-describedby="nameHint"><p class="hint" id="nameHint"></p></div>
           <div id="zweckBox"><label class="lbl" for="zweck">Wofür brauchst du es? <span>freiwillig</span></label><textarea id="zweck" maxlength="2000" rows="2" placeholder="Zum Beispiel: Halterung für meine Gartenlampe"></textarea></div>
           <div id="wahl"></div>
           <div>
@@ -853,7 +880,6 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
         <div id="mehrIn">
           <div id="teilMehr">
             <div><label class="lbl" for="color">Farbe</label><select id="color"></select></div>
-            <div id="nameBox"><label class="lbl" for="name">Name des Teils</label><input type="text" id="name" maxlength="80" autocomplete="off" placeholder="Zum Beispiel: Pendelhalter" aria-describedby="nameHint"><p class="hint" id="nameHint">So findest du es in deinem Konto wieder.</p></div>
           </div>
           <div><label class="lbl" for="date">Wunschtermin <span id="dateHint"></span></label><input type="date" id="date"></div>
         </div>
@@ -922,9 +948,17 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
 </div>
 
 <!-- ===== Shop ===== -->
-<div class="view wrap" id="shop" hidden>
-  <div class="view-head"><h1 tabindex="-1">Shop</h1><p>Kleine Helfer, die ich selbst drucke. Abholen in Ziefen oder per Post.</p></div>
-  <section class="prods" id="prods"></section>
+<div class="view" id="shop" hidden>
+  <section class="hero rolle laden" aria-label="Produkte in 3D">
+    <div class="scene"><div class="wrap">
+      <div class="rolle-kopf"><h1 tabindex="-1">Shop</h1><p>Kleine Helfer, die ich selbst drucke. Abholen in Ziefen oder per Post.</p></div>
+      <div class="rolle-wahl"><div class="laden-liste" id="ladenListe" role="group" aria-label="Produkt zeigen"></div></div>
+      <canvas id="ladenCanvas" aria-hidden="true"></canvas>
+      <div class="rolle-info" id="ladenInfo"><div aria-live="polite"><h2 id="ladenName"></h2><p id="ladenText"></p></div>
+        <div class="laden-tun"><a class="btn btn-light" id="ladenAuf"></a><button type="button" class="btn btn-ghost" id="ladenNochmal">Nochmals</button></div></div>
+    </div></div>
+  </section>
+  <section class="wrap prods" id="prods" aria-label="Alle Produkte"></section>
 </div>
 
 <!-- ===== Konto ===== -->
@@ -1502,6 +1536,7 @@ let PRODUCTS = GRUND.map(mischen);
 /* ================= 3D-Bühne (WebGL, Masse in Millimetern, Z zeigt nach oben) ================= */
 let rot = .5, grow = 1;
 // Kundendatei state.part: { v, n, dims, volume, area }
+const stages = {};
 let vase = null, vaseP = -1, zeigP = null;           // zeigP = Grösse, solange der Regler noch schwingt
 const PLATE = 256;                                  // Bauraum des Druckers
 const hexRgb = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
@@ -1800,13 +1835,181 @@ class Stage {
     this.bild({ W, Hh, VP, LP, eye, L, S, F, layer: Math.max(own ? .2 : 1.5, H / 95), shift, wirft: teile, liste: [...ohne, ...teile] });
   }
 }
-const stages = {};
+/* ================= Shop-Bühne: jedes Produkt zeigt, was es kann =================
+   Vereinfachte Formen nach den Fotos, keine Druckdaten. Schlüssel in SZENEN = Produkt-id, ohne Szene steht ein Produkt nur in den Kacheln.
+   teile(n, t, d): t = Ablauf von 0 bis 1, d = Blickwinkel. breit, hoch und mitte bestimmen den Bildausschnitt, el die Kamerahöhe */
+const laden = (() => {
+const T = (x, y, z) => turn(0, x, y, z), RZ = turn;
+const RX = a => { const c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]; };
+const RY = a => { const c = Math.cos(a), s = Math.sin(a); return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]; };
+const M = (...l) => l.reduce(mul), AUF = RX(Math.PI / 2), QUER = [0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1];
+// Ein Netz verschoben oder gedreht in ein anderes legen
+function rein(m, t, A = T(0, 0, 0)) {
+  const o = m.v.length / 7, v = t.v;
+  for (let i = 0; i < v.length; i += 7) {
+    const p = [v[i], v[i + 1], v[i + 2]], n = [v[i + 3], v[i + 4], v[i + 5]];
+    m.v.push(...[0, 1, 2].map(k => A[k] * p[0] + A[4 + k] * p[1] + A[8 + k] * p[2] + A[12 + k]), ...[0, 1, 2].map(k => A[k] * n[0] + A[4 + k] * n[1] + A[8 + k] * n[2]), v[i + 6]);
+  }
+  const ix = t.ix || Array.from({ length: v.length / 7 }, (_, i) => i); for (const i of ix) m.ix.push(o + i);
+  return m;
+}
+const bau = (...l) => { const m = netz(); l.forEach(([t, A]) => rein(m, t, A)); return fertig(m); };
+// Drehkörper um Z, P = Umriss [Radius, Höhe] gegen den Uhrzeigersinn. Flache Knicke werden weich schattiert
+function rund(P, n = 96) {
+  const m = netz(), N = P.slice(1).map((b, i) => { const a = P[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]; });
+  const weich = (i, j) => N[j] && N[i][0] * N[j][0] + N[i][1] * N[j][1] > .7 ? norm([N[i][0] + N[j][0], N[i][1] + N[j][1], 0]) : N[i];
+  N.forEach((_, i) => {
+    const o = m.v.length / 7, p = P[i], q = P[i + 1], u = weich(i, i - 1), w = weich(i, i + 1);
+    for (let j = 0; j <= n; j++) { const c = Math.cos(j / n * TAU), s = Math.sin(j / n * TAU); m.v.push(c * p[0], s * p[0], p[1], c * u[0], s * u[0], u[1], 1, c * q[0], s * q[0], q[1], c * w[0], s * w[0], w[1], 1); if (j < n) { const k = o + j * 2; m.ix.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+  });
+  return fertig(m);
+}
+// Rohr oder Band entlang einer Kurve in der XZ-Ebene. rb = halbe Breite in Y, ra = halbe Dicke
+function rohr(Q, ra, rb = ra, N = 90, K = 16) {
+  Q = [Q[0], ...Q, Q[Q.length - 1]];
+  const m = netz(), an = u => { const i = Math.min(Q.length - 4, Math.floor(u)), t = u - i; return [0, 1, 2].map(k => { const [a, b, c, d] = [0, 1, 2, 3].map(j => Q[i + j][k]); return .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3); }); }, E = Q.length - 3;
+  for (let i = 0; i <= N; i++) {
+    const u = Math.min(i / N * E, E - .001), p = an(u), a = an(Math.max(0, u - .02)), b = an(Math.min(E - .0005, u + .02)), f = norm(b.map((x, k) => x - a[k])), s = [0, 1, 0], t = cross(s, f);
+    for (let j = 0; j <= K; j++) { const w = j / K * TAU, c = Math.cos(w), d = Math.sin(w), n = norm(s.map((x, k) => x * c / rb + t[k] * d / ra)); m.v.push(...p.map((x, k) => x + s[k] * c * rb + t[k] * d * ra), ...n, 1); if (i < N && j < K) { const k = i * (K + 1) + j; m.ix.push(k, k + 1, k + K + 1, k + 1, k + K + 2, k + K + 1); } }
+  }
+  return fertig(m);
+}
+const ecke = (x, y, r, n = 8) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].flatMap(([a, b], q) => Array.from({ length: n + 1 }, (_, i) => { const w = (q + i / n) * Math.PI / 2; return [a * (x - r) + Math.cos(w) * r, b * (y - r) + Math.sin(w) * r]; }));
+const glatt = (P, n = 2) => n ? glatt(P.flatMap((a, i) => { const b = P[(i + 1) % P.length]; return [[a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]]; }), n - 1) : P;
+/* Platte aus einem Umriss, von z0 bis z1, oben mit Fase f. H = Loch, von der Mitte C aus muss jeder Randpunkt sichtbar sein */
+function platte(P, z0, z1, f = 2, H = null, C = [0, 0]) {
+  const m = netz();
+  if (H) {
+    const w = [...P, ...H].map(p => Math.atan2(p[1] - C[1], p[0] - C[0])).sort((a, b) => a - b).filter((a, i, l) => !i || a - l[i - 1] > 1e-4);
+    const strahl = (L, a) => { const c = Math.cos(a), s = Math.sin(a); let best = 0; L.forEach((p, i) => { const q = L[(i + 1) % L.length], px = p[0] - C[0], py = p[1] - C[1], ex = q[0] - p[0], ey = q[1] - p[1], d = c * ey - s * ex; if (Math.abs(d) < 1e-9) return; const t = (px * ey - py * ex) / d, u = (px * s - py * c) / d; if (u >= -1e-6 && u <= 1 + 1e-6 && t > best) best = t; }); return [C[0] + c * best, C[1] + s * best]; };
+    [P, H] = [w.map(a => strahl(P, a)), w.map(a => strahl(H, a))];
+  }
+  const L = P.length, nor = (R, i) => { const a = R[(i + L - 1) % L], b = R[(i + 1) % L]; return norm([b[1] - a[1], a[0] - b[0], 0]); };
+  const band = (A, za, B, zb, n) => { const o = m.v.length / 7; for (let j = 0; j <= L; j++) { const i = j % L, k = n(i); m.v.push(A[i][0], A[i][1], za, ...k, 1, B[i][0], B[i][1], zb, ...k, 1); if (j < L) { const q = o + j * 2; m.ix.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } } };
+  const I = P.map((p, i) => { const n = nor(P, i); return [p[0] - n[0] * f, p[1] - n[1] * f]; }), mitte = P.map(() => P.reduce((s, p) => [s[0] + p[0] / L, s[1] + p[1] / L], [0, 0]));
+  band(P, z0, P, z1 - f, i => nor(P, i)); band(P, z1 - f, I, z1, i => { const n = nor(P, i); return [n[0] * .7, n[1] * .7, .7]; });
+  if (H) { band(I, z1, H, z1, () => [0, 0, 1]); band(H, z1, H, z0, i => nor(H, i).map(x => -x)); band(P, z0, H, z0, () => [0, 0, -1]); }
+  else { band(I, z1, mitte, z1, () => [0, 0, 1]); band(P, z0, mitte, z0, () => [0, 0, -1]); }
+  return fertig(m);
+}
+const scheibe = (r, h) => rund([[0, 0], [r, 0], [r, h - 1], [r - 1, h], [0, h]], 32);
+
+// Bewegung
+const teil = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const aus = x => 1 - (1 - x) ** 4, beide = x => x * x * (3 - 2 * x);
+const fall = (x, h, hop) => x < .72 ? h * (1 - (x / .72) ** 2) : hop * 4 * ((x - .72) / .28) * (1 - (x - .72) / .28);   // fällt und hüpft einmal kurz nach
+
+// Die fünf Szenen
+const SCHWARZ = [.035, .042, .04], WEISS = [.74, .76, .73], METALL = [.42, .46, .45], MINT = [.75, 1.7, 1.25];
+const wabe = () => {
+  const m = netz(), g = 7.2, h = 5.1, R = 95, k = (x, y) => { const l = Math.hypot(x, y); return l > R ? [x * R / l, y * R / l] : [x, y]; };
+  for (let q = -16; q <= 16; q++) for (let r = -16; r <= 16; r++) {
+    const x = g * Math.sqrt(3) * (q + r / 2), y = g * 1.5 * r; if (Math.hypot(x, y) > R + 1) continue;
+    const e = s => Array.from({ length: 7 }, (_, i) => { const w = (i + .5) * Math.PI / 3; return k(x + Math.cos(w) * s, y + Math.sin(w) * s); }), A = e(g), I = e(h);
+    for (let i = 0; i < 6; i++) {
+      let o = m.v.length / 7; [A[i], A[i + 1], I[i + 1], I[i]].forEach(p => m.v.push(p[0], p[1], 9, 0, 0, 1, 1)); m.ix.push(o, o + 1, o + 2, o, o + 2, o + 3);
+      o += 4; const w = (i + 1) * Math.PI / 3; [[I[i], 9, 1], [I[i + 1], 9, 1], [I[i + 1], 2, .5], [I[i], 2, .5]].forEach(([p, z, a]) => m.v.push(p[0], p[1], z, -Math.cos(w), -Math.sin(w), 0, a)); m.ix.push(o, o + 1, o + 2, o, o + 2, o + 3);
+    }
+  }
+  return fertig(m);
+};
+const SZENEN = {
+  untersetzer: { text: 'Tasse drauf, Tisch bleibt sauber.', dauer: 1700, blick: -.35, el: .5, breit: 270, hoch: 250, mitte: 46,
+    netze: () => ({ rand: rund([[94, 0], [103, 0], [104, 1], [104, 11], [103, 12], [96, 12], [95, 11], [94, 0]], 128), wabe: wabe(), boden2: rund([[0, .3], [95, .3]].reverse(), 96),
+      tasse: rund([[0, 0], [34, 0], [38, 3], [45, 34], [49, 70], [50, 98], [49, 100], [47, 100], [46, 98], [45, 70], [41, 34], [34, 8], [0, 7]], 96), kaffee: rund([[45.6, 82], [0, 82]], 64), henkel: rohr([[46, 0, 78], [66, 0, 82], [80, 0, 66], [74, 0, 40], [44, 0, 28]], 5, 7) }),
+    teile: (n, t, d, w) => {
+      const z = fall(teil(t, 0, .45), 150, 5), h = fall(teil(t, .3, 1), 260, 9), A = M(RZ(d), T(0, 0, z)), B = M(RZ(d), T(0, 0, 9.5 + h), RZ(-.5));
+      return [{ m: n.rand, M: A, kind: 0, col: SCHWARZ }, { m: n.wabe, M: A, col: WEISS }, { m: n.tasse, M: B, col: hexRgb('#E8743B'), glanz: 3 }, { m: n.henkel, M: B, col: hexRgb('#E8743B'), glanz: 3 }, { m: n.kaffee, M: B, col: [.05, .022, .01], glanz: 5 }];
+    } },
+  ring: { text: 'Der Aussenring dreht frei. Zieh daran und gib ihm Schwung.', dauer: 1500, blick: -.72, el: .24, breit: 250, hoch: 235, mitte: 88, dreher: true,
+    netze: () => {
+      const m = netz(); rein(m, rund([[76, -23], [85, -23], [88, -20], [88, 20], [85, 23], [76, 23]], 144));
+      for (let i = 0; i < 26; i++) rein(m, box(3, 2.2, -19, 19, 3, 2.2), M(RZ(i * TAU / 26), T(88.6, 0, 0), RX(.16)));
+      return { innen: rund([[52, -32], [79, -32], [84, -27], [84, -24], [74, -24], [74, 24], [84, 24], [84, 27], [79, 32], [52, 32], [52, -32]], 144), aussen: fertig(m) };
+    },
+    teile: (n, t, d, w) => {
+      const r = aus(teil(t, 0, .8)), weg = (1 - r) * 420, A = M(RZ(d), T(weg, 0, 91.5), RY(weg / 91), AUF);
+      return [{ m: n.innen, M: A, kind: 0, col: WEISS }, { m: n.aussen, M: M(A, RZ(w)), kind: 0, col: hexRgb('#1F7F47') }];
+    } },
+  jeton: { text: 'Passt in den Schlitz am Einkaufswagen. Kein Kleingeld suchen.', dauer: 2200, blick: -.62, el: .42, breit: 300, hoch: 250, mitte: 62,
+    netze: () => {
+      const kreis = (x, y, r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => { const w = (a + (b - a) * i / n) * Math.PI / 180; return [x + Math.cos(w) * r, y + Math.sin(w) * r]; });
+      return { jeton: platte(glatt([...kreis(0, 0, 32, -36, 216, 26), [-17, -45], ...kreis(0, -62, 20, 192, 348, 16), [17, -45]], 1), 0, 8, 1.2, kreis(0, -62, 9, 0, 352, 44), [0, -62]),
+        schloss: platte(ecke(58, 44, 14), 0, 128, 5), kappe: platte(ecke(59, 45, 14), 104, 110, 1), schlitz: box(37, .8, 0, 13), griff: rohr([[-215, 0, 0], [-70, 0, 0], [70, 0, 0], [215, 0, 0]], 13, 13, 40, 28), ende: scheibe(15, 14),
+        stift: bau([box(16, 5, -5, 5), T(16, 0, 0)], [platte(ecke(9, 13, 4), -16, 16, 2), T(-6, 0, 0)]), kette: rohr([[-14, 0, 0], [-34, 0, -6], [-46, 0, -34], [-30, 0, -62], [2, 0, -56], [28, 0, -40]], 2.6) };
+    },
+    teile: (n, t, d, w) => {
+      const a = aus(teil(t, 0, .5)), b = beide(teil(t, .46, .76)), p = aus(teil(t, .76, .92)), G = RZ(d), z = 62 + (1 - a) * 120 + (1 - beide(teil(t, .3, .55))) * 26;
+      const J = M(G, T(0, -150 + b * 114 - (1 - a) * 60, z), RY((1 - a) * TAU * 1.5)), S = M(G, T(-62 - p * 30, 0, 40));
+      return [{ m: n.schloss, M: G, col: METALL, glanz: .8 }, { m: n.kappe, M: G, col: hexRgb('#E8743B') }, { m: n.schlitz, M: M(G, T(0, -43.6, 59.5)), col: [.008, .01, .01] },
+        { m: n.griff, M: M(G, T(0, 58, 84)), col: [.12, .3, .24], glanz: 2 }, { m: n.ende, M: M(G, T(215, 58, 84), RY(Math.PI / 2)), col: SCHWARZ }, { m: n.ende, M: M(G, T(-215, 58, 84), RY(-Math.PI / 2)), col: SCHWARZ },
+        { m: n.stift, M: S, col: SCHWARZ }, { m: n.kette, M: S, col: METALL, glanz: 3 }, { m: n.jeton, M: J, kind: 0, col: [.06, .07, .068] }];
+    } },
+  rut: { text: 'Router einsetzen, fertig. Antennen, Anschlüsse und LEDs bleiben frei.', dauer: 2100, blick: -.5, el: .36, breit: 320, hoch: 290, mitte: 84,
+    netze: () => {
+      const h = [[box(112, 44, 0, 5)], [box(112, 2.5, 0, 14), T(0, -42, 0)], [box(112, 2.5, 42, 53), T(0, -42, 0)], [box(112, 2.5, 0, 110), T(0, 42, 0)]];
+      for (let i = 0; i < 15; i++) h.push([box(i % 14 ? 4 : 8, 2.5, 13, 43), T(-104 + i * 208 / 14, -42, 0)]);
+      [-112, 107].forEach(x => h.push([platte([[-44.5, 0], [44.5, 0], [44.5, 110], [38, 110], [-40, 53], [-44.5, 53]], 0, 5, .6), M(T(x, 0, 0), QUER)]));
+      return { halter: bau(...h), schraube: rund([[0, 0], [9, 0], [9, 1], [4, 4], [0, 4]], 32), router: platte(ecke(96, 31, 7), 6, 96, 2.5), front: box(84, .6, 66, 90), dose: box(15, 9, 0, .8), led: box(3.4, .6, 0, 5), antenne: rund([[0, 0], [7, 0], [7, 14], [5, 18], [4.2, 118], [3, 121], [0, 121]], 28) };
+    },
+    teile: (n, t, d, w) => {
+      const x = (1 - aus(teil(t, 0, .4))) * 300, h = (1 - aus(teil(t, .3, .72))) * 230, G = M(RZ(d), T(x, 0, 0)), R = M(G, T(0, 0, h));
+      return [{ m: n.halter, M: G, col: SCHWARZ }, ...[-38, 38].map(a => ({ m: n.schraube, M: M(G, T(a, 39.4, 84), AUF), col: METALL, glanz: 3 })),
+        { m: n.router, M: R, col: [.3, .335, .34], glanz: 1.6 }, { m: n.front, M: M(R, T(0, -31.2, 0)), col: [.02, .026, .026] },
+        ...[-30, 14].map(a => ({ m: n.dose, M: M(R, T(a, 0, 95.8)), col: [.012, .015, .015] })),
+        ...[-70, 70].map(a => ({ m: n.antenne, M: M(R, T(a, 6, 94), RY(Math.sign(a) * .1)), col: SCHWARZ })),
+        ...Array.from({ length: 6 }, (_, i) => ({ m: n.led, M: M(R, T(-66 + i * 15, -32, 76)), col: t > .74 + i * .04 ? (i ? MINT : [2, .95, .25]) : [.05, .06, .06] }))];
+    } },
+  metrel: { text: 'Vier Schrauben, dann hält der Tragriemen am Messgerät. Gerät und Riemen sind nicht dabei.', dauer: 2600, blick: .42, el: .2, breit: 350, hoch: 345, mitte: 142,
+    netze: () => {
+      const s = q => Math.sin(q), loch = Array.from({ length: 48 }, (_, i) => { const w = i / 48 * TAU; return [Math.sign(Math.cos(w)) * 56 + Math.cos(w) * 32, -3 + Math.sin(w) * 32]; });
+      const umriss = glatt([[116, -48], [116, 34], [94, 58], [-94, 58], [-116, 34], [-116, -48], [-110, -60], [-98, -60], [-78, -44], [78, -44], [98, -60], [110, -60]], 2);
+      return { blau: platte(ecke(143, 86, 26), -74, -8, 9), grau: platte(ecke(126, 72, 10), -12, 0, 2), eck: platte(ecke(26, 24, 12), -70, -3, 5), schild: platte(ecke(62, 24, 4), 0, .8, .3), zeilen: bau(...[-14, -7, 0, 7, 14].map((y, i) => [box([46, 52, 40, 50, 34][i], .9, 0, .4), T(-4, y, .8)])),
+        rahmen: platte(umriss, 0, 13, 2.5, loch, [0, -3]), schraube: rund([[0, 0], [3, 0], [3, 10], [6.5, 10], [6.5, 14], [5, 15.5], [2.5, 15.5], [2.5, 14], [0, 14]], 28),
+        riemen: rohr([[-58, 0, 112], [-70, 0, 138], [-92, 0, 172], [-122, 0, 206], [-112, 0, 256], [-62, 0, 288], [0, 0, 298], [62, 0, 288], [112, 0, 256], [122, 0, 206], [92, 0, 172], [70, 0, 138], [58, 0, 112]], 1.6, 9, 160, 12), polster: rohr([[-78, 0, 281], [-40, 0, 294], [0, 0, 298.5], [40, 0, 294], [78, 0, 281]], 3.6, 17, 60, 16) };
+    },
+    teile: (n, t, d, w) => {
+      const h = 92, G = RZ(d), W = M(G, T(0, 0, h), AUF), a = beide(teil(t, 0, .34)), R = M(W, T(0, 0, (1 - a) * 170), RX((1 - a) * .5)), z = 95 + 220 * beide(teil(t, .6, 1));
+      return [{ m: n.blau, M: W, col: hexRgb('#1C8FD6'), glanz: 1.5 }, { m: n.grau, M: W, col: [.3, .32, .32], glanz: .5 }, ...[-119, 119].map(x => ({ m: n.eck, M: M(W, T(x, -63, 0)), col: SCHWARZ })), { m: n.schild, M: M(W, T(0, -3, 0)), col: [.5, .52, .5], glanz: .3 }, { m: n.zeilen, M: M(W, T(0, -3, 0)), col: [.16, .18, .18], glanz: .2 },
+        { m: n.rahmen, M: R, kind: 2, col: [.04, .047, .046], faser: .8 },
+        ...[[-104, -48], [104, -48], [-48, 44], [48, 44]].map(([x, y], i) => { const u = beide(teil(t, .3 + i * .05, .5 + i * .05)); return { m: n.schraube, M: M(W, T(x, y, 1 + (1 - u) * 150), RZ(u * 12)), col: METALL, glanz: 4 }; }).filter((_, i) => t > .3 + i * .05),
+        ...(t > .6 ? [{ m: n.riemen, M: M(G, T(0, -19, 0)), clip: z, col: [.05, .055, .055], glanz: .3 }, { m: n.polster, M: M(G, T(0, -19, 0)), clip: z, col: [.03, .034, .034], glanz: .2 }] : [])];
+    } }
+};
+let id = '', t = 1, dreh = 0, tempo = 0, start = 0, an = 0, halt = null;
+const schwung = { w: 0, v: 0 }, cv = $('ladenCanvas'), info = $('ladenInfo');
+function male() {
+  if (!id || !cv.clientWidth) return;
+  const stage = stages.ladenCanvas = stages.ladenCanvas || new Stage(cv), b = stage.mass(); if (!b) return;
+  const s = SZENEN[id], n = stage.netze(id, s.netze), B = stage.netze('flaeche', () => ({ b: box(700, 700, -1, -.05) })), { w, h, W, Hh } = b, wide = innerWidth > 960, r = cv.getBoundingClientRect(), i = info.getBoundingClientRect();
+  // Am Computer steht das Produkt über seinem Namen, in der freien Fläche darüber
+  const shift = wide ? (i.left + i.width / 2 - r.left) / w * 2 - 1 : 0, frei = wide ? (i.top - r.top - 24) / h : .96, tan = Math.tan(.21), asp = w / h, platz = wide ? Math.min(1 - shift, .96) : .94;
+  const dist = Math.max(s.hoch / 2 / (tan * frei), s.breit / 2 / (tan * asp * platz)), unten = wide ? (1 - frei) * dist * tan * .92 : 0, tgt = [0, 0, s.mitte - unten], eye = [0, -Math.cos(s.el) * dist, Math.sin(s.el) * dist + tgt[2]];
+  const VP = mul(persp(tan, asp, dist * .05, dist * 4 + 900), look(eye, tgt)), L = norm([.55, -.65, 1]), S = 300, c = [0, 0, 90], LP = mul(ortho(S, .1, S * 6), look(L.map((x, k) => c[k] + x * S * 3), c));
+  const teile = s.teile(n, t, s.blick + dreh, schwung.w).map(x => ({ kind: 2, ...x }));
+  stage.bild({ W, Hh, VP, LP, eye, L, S, F: 380, layer: 2, shift, wirft: teile, liste: [{ m: B.b, M: T(0, 0, 0), kind: 3, col: [0, 0, 0] }, ...teile] });
+}
+function lauf(jetzt) {
+  const s = SZENEN[id], alt = t; t = Math.min(1, Math.max(0, (jetzt - start) / s.dauer));
+  if (s.dreher && alt < .8 && t >= .8 && !schwung.v) schwung.v = .2;               // nach dem Einrollen einmal anstossen
+  schwung.w += schwung.v; schwung.v *= .982; if (calm || Math.abs(schwung.v) < .0015) schwung.v = 0;
+  if (!halt) { dreh += tempo; tempo *= .92; if (calm || Math.abs(tempo) < .0005) tempo = 0; }
+  male(); an = cv.clientWidth && (t < 1 || schwung.v || tempo) ? requestAnimationFrame(lauf) : 0;
+}
+const los = () => { if (!an) an = requestAnimationFrame(lauf); };
+function spiel() { dreh = tempo = schwung.w = schwung.v = 0; t = calm ? 1 : 0; start = calm ? -1e9 : performance.now(); los(); }
+cv.addEventListener('pointerdown', e => { halt = { x: e.clientX }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => { if (!halt) return; const d = e.clientX - halt.x; halt.x = e.clientX; if (SZENEN[id].dreher) schwung.v = Math.max(-.5, Math.min(.5, d * .012)); else { dreh += d * .008; tempo = Math.max(-.06, Math.min(.06, d * .008)); } los(); });
+['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { halt = null; los(); }));
+return { SZENEN, male, spiel, zeig(k) { id = k; spiel(); }, get id() { return id; } };
+})();
 const showPart = () => modus === 'druck' ? state.part : null;
 function drawAll() {
   let o = showPart();
   if (!o) { const p = zeigP === null ? state.p : zeigP; if (vaseP !== p) { vase = makeVase(p); vaseP = p; } o = vase; }
   ['heroCanvas', 'sideCanvas'].forEach(id => { const cv = $(id); if (!cv.clientWidth) return; (stages[id] = stages[id] || new Stage(cv)).draw(o); });
   const cv = $('matCanvas'); if (cv.clientWidth && rolle.farbe) (stages.matCanvas = stages.matCanvas || new Stage(cv)).drawRolle();
+  laden.male();
   const dc = $('druckCanvas'); if (dc.clientWidth) (stages.druckCanvas = stages.druckCanvas || new Stage(dc)).drawDrucker(o);
 }
 let queued = false;
@@ -2138,7 +2341,8 @@ function setMode(mode) {
   $$('[name=art]').forEach(r => { r.checked = r.value === mode; });
   document.body.classList.toggle('idee', k);
   $('ideaBox').hidden = !k; $('idea').required = k;
-  $('modellBox').hidden = $('zweckBox').hidden = $('teilPlus').hidden = $('nameBox').hidden = k;
+  $('modellBox').hidden = $('zweckBox').hidden = $('teilPlus').hidden = k;
+  $('nameHint').textContent = 'Steht auf der Rechnung und in deinem Konto.' + (k ? '' : ' Ohne Namen steht dort die Datei oder der Link.');
   if (state.part && !state.own) weigh();
   setMinDate(); teileZeigen(); sendeText(); update();
 }
@@ -2448,7 +2652,7 @@ function teilHtml(a, x, i) {
 function aufHtml(a, offen) {
   const l = lage(a), wechsel = letzte[a.id] !== undefined && letzte[a.id] !== l.n, best = a.art === 'bestellung', q = a.anfrage || {}, o = a.offerte, r = a.rechnung;
   const post = (a.positionen || []).find(istVersand);
-  const titel = best ? a.positionen.filter(p => !istVersand(p)).map(p => p.q + ' × ' + p.name).join(', ') : a.artikel ? (a.artikel.length > 1 ? a.artikel.length + ' Teile: ' : '') + a.artikel.map(x => x.name).join(', ') : (q.art || 'Anfrage') + (a.datei ? ': ' + a.datei.name : '');
+  const titel = best ? a.positionen.filter(p => !istVersand(p)).map(p => p.q + ' × ' + p.name).join(', ') : a.artikel ? (a.artikel.length > 1 ? a.artikel.length + ' Teile: ' : '') + a.artikel.map(x => x.name).join(', ') : (q.art || 'Anfrage') + (q['Name des Modells'] ? ': ' + q['Name des Modells'] : a.datei ? ': ' + a.datei.name : '');
   const alt = o && o.bis && new Date(o.bis + 'T23:59:59') < new Date(), fragt = a.status === 'offerte' && o && !a.antwort && !alt;
   return '<details class="auf" data-id="' + esc(a.id) + '"' + (offen || fragt ? ' open' : '') + '><summary><b>' + esc(titel) + '</b><span class="stand" data-f="' + l.f + '">' + (a.antwort && a.status === 'offerte' ? 'Offerte ' + esc(a.antwort.wert) : l.name) + (l.n === 5 ? '<svg class="haken' + (wechsel ? ' neu' : '') + '" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 11.500l3 3 6-6.500"/></svg>' : '') + '</span><span class="small muted num">' + esc(a.nr) + ', ' + datum(a.erstellt) + '</span>' +
     laufHtml(a, l) + '</summary><div class="auf-in"><p>' + (a.antwort && a.status === 'offerte' ? 'Danke für deine Antwort. Ich melde mich.' : a.status === 'offerte' && alt ? 'Die Offerte ist abgelaufen. Schreib mir, dann erneuere ich sie.' : l.text) + '</p>' +
@@ -2665,7 +2869,7 @@ const lager = tun => new Promise((ok, nein) => {
 });
 const anfragenMerken = () => lager(l => l.put(anfragen, 'anfragen')).catch(() => {});
 const anfragenLaden = () => lager(l => l.get('anfragen')).then(l => { if (l && l.length) { anfragen = [...l, ...anfragen]; renderCart(); } }).catch(() => {});
-const anfTitel = a => a.art === 'konstruktion' ? 'Konstruktion' : (a.teile.length > 1 ? a.teile.length + ' Teile: ' : '') + a.teile.map(teilName).join(', ');
+const anfTitel = a => a.art === 'konstruktion' ? 'Konstruktion' + (a.teile[0].name ? ': ' + a.teile[0].name : '') : (a.teile.length > 1 ? a.teile.length + ' Teile: ' : '') + a.teile.map(teilName).join(', ');
 const anfText = a => a.art === 'konstruktion' ? a.idee.slice(0, 90) + (a.idee.length > 90 ? ' …' : '') : a.teile.reduce((n, t) => n + menge(t), 0) + ' Stück' + (a.teile.length > 1 ? '' : ', ' + matName(a.teile[0]) + ', ' + farbe(a.teile[0]));
 const anfPreis = a => a.art === 'konstruktion' ? 0 : priceFor(a.teile.map(t => [t, menge(t)])).total;
 // Sammelrechnung: geht ohne Offerte in den Druck
@@ -2675,7 +2879,7 @@ function anfDaten(a) {
   const k = a.art === 'konstruktion', t0 = a.teile[0], preis = druckPreis(a);
   const anfrage = {
     art: k ? 'Konstruktion' : 'Modell drucken',
-    ...(k ? { Beschreibung: a.idee, Material: matName(t0), Farbe: farbe(t0), Anzahl: String(menge(t0)), ...detText(t0) } : {}),
+    ...(k ? { 'Name des Modells': t0.name, Beschreibung: a.idee, Material: matName(t0), Farbe: farbe(t0), Anzahl: String(menge(t0)), ...detText(t0) } : {}),
     Wunschtermin: a.termin ? datum(a.termin) : '', 'Geschätzter Preis': anfPreis(a) ? circa(preis) + (gut ? ' mit Gutschein' : '') : ''
   };
   const artikel = k ? null : a.teile.map(t => ({ name: teilName(t).slice(0, 200), ...(t.hiess ? { hiess: t.hiess } : {}), link: t.link, masse: t.part ? sizeText(t.part) : t.von ? t.von.masse : '', material: matName(t), farbe: farbe(t), anzahl: menge(t), g: t.g, min: t.min, zweck: t.zweck, details: { ...detText(t), ...(t.ersetzt && !t.von ? { Version: 'Neue Datei, ersetzt die aus Auftrag ' + t.ersetzt } : {}) },
@@ -2771,7 +2975,20 @@ const pick = {}; PRODUCTS.forEach(p => { pick[p.id] = { q: 1, o: 0 }; });
 const priceOf = p => p.options ? p.options[pick[p.id].o].price : p.price;
 const fromPrice = p => (p.options && p.options.some(o => o.price > p.options[0].price) ? 'ab ' : '') + 'CHF ' + chf(p.options ? p.options[0].price : p.price);
 const tile = (p, inner) => '<a class="tease" data-p="' + p.id + '" href="#shop/' + p.id + '"><img src="' + p.img + '" alt="" loading="lazy"><div>' + inner + '</div></a>';
+// Name und Preis auf der Bühne kommen aus PRODUCTS, k = Produkt zeigen und abspielen
+function ladenListe(k) {
+  const l = PRODUCTS.filter(p => laden.SZENEN[p.id]), neu = k || laden.id || l[0].id, p = l.find(x => x.id === neu);
+  if (!$('ladenListe').children.length || !k) $('ladenListe').innerHTML = '<div class="laden-pille"></div>' + l.map(x => '<button type="button" data-id="' + x.id + '"><span>' + esc(x.tile || x.name) + '</span><span class="num">' + fromPrice(x) + '</span></button>').join('');
+  $$('#ladenListe button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === neu));
+  document.querySelector('.laden-pille').style.transform = 'translateY(' + l.indexOf(p) * 56 + 'px)';
+  $('ladenName').textContent = p.name; $('ladenText').textContent = laden.SZENEN[neu].text;
+  $('ladenAuf').textContent = 'Ansehen, ' + fromPrice(p); $('ladenAuf').href = '#shop/' + neu;
+  if (k) laden.zeig(k);
+}
+$('ladenListe').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ladenListe(b.dataset.id); });
+$('ladenNochmal').addEventListener('click', laden.spiel);
 function kacheln() {
+ladenListe();
 $('teaser').innerHTML = PRODUCTS.slice(0, 4).map(p => tile(p, '<span>' + esc(p.tile || p.name) + '</span><span class="num muted">' + fromPrice(p) + '</span>')).join('');
 $('prods').innerHTML = PRODUCTS.map(p => tile(p, '<b>' + esc(p.tile || p.name) + '</b><small>' + esc(p.short) + '</small><span class="num">' + fromPrice(p) + '</span>')).join('') +
   '<a class="tease own" href="#auftrag"><b>Nicht das Richtige dabei?</b><small>Ich drucke auch dein eigenes Modell oder zeichne ein Teil nach deiner Idee.</small><span class="go">Auftrag starten</span></a>';
@@ -2793,7 +3010,9 @@ async function produkteHolen() {
 // Produkt im Detail: eigene Adresse (#shop/ring), Karte wächst aus der Kachel und schrumpft zurück
 let current = null, inShop = false, anim = null;
 function growFrom(p, back) {
-  const t = document.querySelector('#prods [data-p="' + p.id + '"]'), a = t && t.getBoundingClientRect(), b = $('prod').getBoundingClientRect();
+  // Kachel ausserhalb des Fensters: Die Karte wächst aus dem Knopf auf der Bühne
+  let t = document.querySelector('#prods [data-p="' + p.id + '"]'), a = t && t.getBoundingClientRect(); const b = $('prod').getBoundingClientRect();
+  if (a && (a.top > innerHeight - 40 || a.bottom < 40)) a = $('ladenAuf').getBoundingClientRect();
   if (calm || !a || !a.width) return null;
   const small = { transform: 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) scale(' + a.width / b.width + ')', opacity: 0 }, full = { transform: 'none', opacity: 1 };
   return $('prod').animate(back ? [full, small] : [small, full], { duration: back ? 180 : 400, easing: back ? 'cubic-bezier(.22, 1, .36, 1)' : FEDER, fill: back ? 'forwards' : 'none' });
@@ -2983,6 +3202,7 @@ function route(first) {
   if (view === 'infos' && sub && $(sub)) $(sub).scrollIntoView();
   if (view === 'material' && !stay) matRolle(true);
   if (view === 'auftrag' && !stay) printOnce();
+  if (view === 'shop' && !stay) ladenListe(prod && laden.SZENEN[prod.id] ? prod.id : laden.id || PRODUCTS[0].id);
   redraw(); placeLines(); showProd(prod, stay);
 }
 addEventListener('hashchange', route);
