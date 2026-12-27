@@ -297,6 +297,7 @@ legend { font: 600 1.5rem var(--title); padding: 0; margin-bottom: 20px; }
 .choice b { display: block; font-weight: 600; line-height: 1.4; }
 .choice small { color: var(--muted); font-size: .9rem; }
 .drop { position: relative; border: 1px dashed var(--field); border-radius: 12px; padding: 20px; background: var(--surface); transition: border-color .2s, background-color .2s; }
+.drop strong { overflow-wrap: anywhere; }
 .drop.over { border-color: var(--accent-hover); background: var(--accent-soft); }
 .drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .drop:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -416,17 +417,55 @@ legend { font: 600 1.5rem var(--title); padding: 0; margin-bottom: 20px; }
 .chip:active { transform: scale(.97); }
 .chip:disabled { border: 1px dashed #CDD3DA; background: none; color: var(--muted); cursor: not-allowed; transform: none; }
 .chip[aria-pressed="true"] { border-color: var(--accent-hover); background: var(--accent-soft); color: #065F46; }
-.mat { margin-top: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
-.tabs { position: relative; display: flex; overflow-x: auto; border-bottom: 1px solid var(--border); padding: 0 16px; scrollbar-width: none; }
-.tabs button { border: 0; background: none; padding: 16px; font-weight: 600; white-space: nowrap; color: var(--muted); }
-.tabs button:hover, .tabs button[aria-selected="true"] { color: var(--accent-hover); }
-.tabs button:focus-visible { outline-offset: -4px; }
-.mat-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; padding: 40px; }
-.mat-body h3 { margin: 32px 0 12px; }
-.mat-body ul { margin: 0; padding-left: 20px; }
-.mat-body li { margin-bottom: 8px; }
-.mat-body li::marker { color: var(--accent); }
-.mat-intro { display: grid; gap: 12px; margin-top: 16px; color: #374151; }
+/* Bühne mit Filamentrolle: am Computer steht die Rolle rechts über die ganze Höhe, am Handy zwischen Titel und Auswahl */
+.rolle { min-height: 0; margin-bottom: 72px; }
+.rolle .scene { min-height: min(720px, calc(100svh - 72px)); }
+.rolle .wrap { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; padding-block: 48px; align-content: center; pointer-events: none; }
+.rolle .wrap > div { position: relative; z-index: 1; min-width: 0; }
+.rolle .chip, .rolle .wahlfeld, .rolle .dots { pointer-events: auto; }
+.rolle-kopf { display: grid; gap: 16px; align-self: end; }
+.rolle-kopf p { font-size: 1.12rem; color: #D6E8E0; }
+.rolle-wahl { grid-column: 1; align-self: start; }
+.rolle-wahl .finder { margin: 0; }
+.rolle .chip { color: #fff; background: rgba(6, 57, 44, .6); border-color: rgba(255, 255, 255, .28); }
+.rolle .chip:hover { border-color: #fff; }
+.rolle .chip[aria-pressed="true"] { color: var(--deep); background: var(--mint); border-color: var(--mint); }
+.rolle .lbl { margin: 24px 0 8px; }
+.rolle .wahlfeld { max-width: 320px; color: var(--text); }
+.rolle .wahl-knopf:focus-visible { box-shadow: 0 0 0 3px var(--mint); }
+.rolle-info { grid-column: 2; grid-row: 1 / 3; align-self: end; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; min-height: 152px; align-content: start; }
+.rolle-info h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); }
+.rolle-info p { color: #C5DDD3; }
+.rolle-info .dots { justify-content: center; max-width: 100%; margin-top: 8px; }
+.rolle .dot::before { border-color: rgba(255, 255, 255, .5); }
+.rolle .dot[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--deep), 0 0 0 4px var(--mint); }
+/* Auftrag: gleiche Bühne, darin der Drucker mit dem Teil */
+.druck { margin-bottom: 56px; }
+.druck .scene { min-height: min(620px, calc(100svh - 120px)); }
+.druck .wrap { align-self: stretch; grid-template-rows: 1fr 1fr; align-content: stretch; gap: 24px 48px; padding-block: 32px 28px; }
+.druck.over .scene { box-shadow: inset 0 0 0 3px var(--mint); }
+.druck .btn { pointer-events: auto; }
+.druck .rolle-wahl { margin-top: 8px; }
+.druck .rolle-info { min-height: 124px; }
+.druck .rolle-info h2 { font-size: 1.5rem; max-width: 100%; overflow-wrap: anywhere; }
+.idee .druck .rolle-info p { visibility: hidden; }
+.mat-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px 80px; align-items: start; }
+.mat-body .fazit { margin-top: 16px; font-size: 1.18rem; }
+.passt { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px; }
+.passt h3 { margin-bottom: 12px; }
+.passt ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.passt li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; line-height: 1.45; }
+.passt svg { width: 20px; height: 20px; margin-top: 2px; color: var(--accent-hover); }
+.passt .nein svg { color: var(--muted); }
+.mat-mehr { grid-column: 1 / -1; border-block: 1px solid var(--border); }
+.mat-lang { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 80px; padding: 8px 0 32px; }
+.mat-lang h3 { margin-bottom: 12px; }
+.mat-lang ul { margin: 0; padding-left: 20px; }
+.mat-lang li { margin-bottom: 8px; }
+.mat-lang li::marker { color: var(--accent); }
+.mat-intro { grid-column: 1 / -1; display: grid; gap: 12px; color: #374151; }
+.vergleich { border-block: 1px solid var(--border); }
+.vergleich summary h2 { font-size: 1.5rem; color: var(--text); }
 .glance { display: grid; gap: 16px; align-content: start; }
 .rate { display: grid; gap: 6px; }
 .rate > div:first-child { display: flex; justify-content: space-between; font-size: .95rem; }
@@ -514,8 +553,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
 .sum b { font-weight: 600; }
 .empty { padding: 56px 0; display: grid; gap: 16px; justify-items: start; }
 
-@media (min-width: 961px) { .tabs { padding: 0 8px; } .tabs button { padding-inline: 9px; } }
-@media (hover: hover) { .tabs { scrollbar-width: thin; } }
+
 @media (max-width: 340px) { .brand { font-size: .95rem; gap: 8px; } .brand img { width: 40px; } }
 @media (max-width: 1260px) {
   .controls .wrap { grid-template-columns: 1fr 1fr; }
@@ -528,6 +566,16 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
   .hero .scene canvas { position: static; height: 380px; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
   .hero .turn { bottom: auto; top: 16px; }
   .hero-text { padding-block: 8px 40px; }
+  .rolle .scene { min-height: 0; }
+  .rolle .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 32px 40px; }
+  .rolle .scene canvas { width: calc(100% + 2 * var(--gutter)); max-width: none; margin-inline: calc(var(--gutter) * -1); pointer-events: auto; -webkit-mask-image: none; mask-image: none; }
+  .rolle-info { grid-column: 1; grid-row: auto; min-height: 144px; margin-bottom: 24px; }
+  .rolle .wahlfeld { max-width: none; }
+  .druck .scene { min-height: 0; }
+  .druck .wrap { grid-template-rows: none; gap: 0; }
+  .druck .rolle-wahl { display: none; }
+  .druck .rolle-info { min-height: 0; margin-bottom: 0; }
+  .mat-lang { grid-template-columns: minmax(0, 1fr); }
   .printer .wrap { gap: 40px; }
   .side { position: static; margin-bottom: 48px; }
   .side .scene { display: none; }
@@ -572,7 +620,12 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
   .prod-buy { position: sticky; bottom: 0; margin-inline: calc(var(--gutter) * -1); padding: 12px var(--gutter) 16px; }
   .hero .scene canvas { height: 300px; }
   .hero-text { gap: 16px; padding-bottom: 32px; }
-  .mat-body { padding: 24px 16px; }
+  .rolle { margin-bottom: 48px; }
+  .rolle .scene canvas { height: 276px; }
+  .druck { margin-bottom: 32px; }
+  .druck .wrap { padding-bottom: 20px; }
+  .druck .scene canvas { height: 240px; }
+  .rolle .chip { padding: 8px 12px; }
   .printer .wrap { grid-template-columns: 1fr; gap: 24px; padding-block: 40px; }
   .printer img { width: 180px; }
   .facts div { grid-template-columns: 1fr; }
@@ -589,7 +642,7 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
   .knapp label { padding: 12px; gap: 8px; }
 }
 @media (max-width: 520px) {
-  .two, .steps { grid-template-columns: minmax(0, 1fr); }
+  .two, .steps, .passt { grid-template-columns: minmax(0, 1fr); }
   .steps { gap: 32px; margin-top: 24px; }
   .steps li { padding: 0; }
   .teaser, .prods { gap: 12px; }
@@ -736,9 +789,16 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
 </div>
 
 <!-- ===== Auftrag ===== -->
-<div class="view wrap" id="auftrag" hidden>
-  <div class="view-head"><h1 tabindex="-1">Auftrag anfragen</h1><p id="orderLead"></p></div>
-  <div class="order" id="orderBox">
+<div class="view" id="auftrag" hidden>
+  <section class="hero rolle druck" id="druckDrop" aria-label="Dein Teil im Drucker">
+    <div class="scene"><div class="wrap">
+      <div class="rolle-kopf"><h1 tabindex="-1">Auftrag anfragen</h1><p id="orderLead"></p></div>
+      <canvas id="druckCanvas" aria-hidden="true"></canvas>
+      <div class="rolle-info"><h2 id="druckName"></h2><p class="num" id="druckInfo"></p><div class="dots" data-dots role="group" aria-label="Farbe des Teils"></div></div>
+      <div class="rolle-wahl"><label class="btn btn-light"><input type="file" id="druckFile" accept=".stl,.3mf" multiple>Eigene Datei ansehen</label></div>
+    </div></div>
+  </section>
+  <div class="wrap order" id="orderBox">
     <form id="orderForm" novalidate>
       <input type="text" name="_honey" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
       <fieldset>
@@ -826,16 +886,21 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
 </div>
 
 <!-- ===== Material ===== -->
-<div class="view wrap" id="material" hidden>
-  <div class="view-head"><h1 tabindex="-1">Welches Material passt?</h1><p>Sag mir, wofür du das Teil brauchst, und ich schlage dir ein Material vor.</p></div>
-  <section>
-    <div class="finder" id="finder" role="group" aria-label="Einsatzzweck"></div>
-    <div class="mat" id="matCard">
-      <div class="tabs" id="tabs" role="tablist" aria-label="Materialien"></div>
-      <div class="mat-body" id="matBody" role="tabpanel"></div>
-    </div>
+<div class="view" id="material" hidden>
+  <section class="hero rolle" id="matCard" aria-label="Material wählen">
+    <div class="scene"><div class="wrap">
+      <div class="rolle-kopf"><h1 tabindex="-1">Welches Material passt?</h1><p>Sag mir, wofür du das Teil brauchst, und ich schlage dir ein Material vor.</p></div>
+      <canvas id="matCanvas" aria-hidden="true"></canvas>
+      <div class="rolle-info"><div aria-live="polite"><h2 id="matName"></h2><p id="matTag"></p></div><div class="dots" id="matFarben" role="group" aria-label="Farbe der Rolle"></div><p class="small" id="matFarbText"></p></div>
+      <div class="rolle-wahl">
+        <div class="finder" id="finder" role="group" aria-label="Einsatzzweck"></div>
+        <label class="lbl" for="matWahl">Oder direkt ein Material wählen</label>
+        <select id="matWahl"></select>
+      </div>
+    </div></div>
   </section>
-  <section class="heat">
+  <section class="wrap mat-body" id="matBody"></section>
+  <section class="wrap heat">
     <div>
       <h2>Was hält die Hitze aus?</h2>
       <div class="temp"><span id="tempVal">65</span> °C</div>
@@ -845,11 +910,10 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
     </div>
     <div class="heat-list" id="heatList"></div>
   </section>
-  <section>
-    <h2>Alle Materialien im Vergleich</h2>
-    <p class="muted" style="margin-top:12px">Tippe auf eine Spalte, um danach zu sortieren. Alle Werte sind Richtwerte und hängen von Hersteller, Form und Druckeinstellungen ab.</p>
+  <section class="wrap"><details class="mehr vergleich"><summary><h2>Alle Materialien vergleichen</h2></summary>
+    <p class="muted">Tippe auf eine Spalte, um danach zu sortieren. Alle Werte sind Richtwerte und hängen von Hersteller, Form und Druckeinstellungen ab.</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Vergleichstabelle"><table><thead><tr id="cmpHead"></tr></thead><tbody id="cmpBody"></tbody></table></div>
-  </section>
+  </details></section>
 </div>
 
 <!-- ===== Shop ===== -->
@@ -1391,16 +1455,16 @@ const MATERIALS = [
 ];
 
 const GUIDE = [
-  ['Dekoration, Figuren, Prototypen', 'pla'],
-  ['Küche, Bad, Alltagshalterungen', 'petg'],
-  ['Draussen im Garten oder am Haus', 'asa'],
-  ['Glänzende Deko und Geschenke', 'pla-silk'],
+  ['Deko und Figuren', 'pla'],
+  ['Küche und Bad', 'petg'],
+  ['Draussen', 'asa'],
+  ['Glänzende Geschenke', 'pla-silk'],
   ['Schön und schlagfest', 'pla-tough'],
-  ['Steif und edel aussehend', 'pla-cf'],
-  ['Stark belastete Teile', 'petg-cf'],
+  ['Steif und edel', 'pla-cf'],
+  ['Stark belastet', 'petg-cf'],
   ['Wärme und Auto', 'abs-gf'],
-  ['Motornähe, hohe Hitze', 'paht-cf'],
-  ['Zahnräder, höchste Belastung', 'pa6-gf']
+  ['Motornähe', 'paht-cf'],
+  ['Zahnräder', 'pa6-gf']
 ];
 // kg = CHF pro kg Material, std = CHF pro Druckstunde
 const PREISE = {
@@ -1453,7 +1517,7 @@ void main() { if (vO.z > uClip) discard; }`;
 const FRAG = `#version 300 es
 precision highp float; precision highp sampler2DShadow;
 in vec3 vP, vO, vN; in vec4 vS; in float vA; out vec4 o;
-uniform vec3 uEye, uL, uCol; uniform float uClip, uLayer, uF; uniform int uKind; uniform sampler2DShadow uMap;
+uniform vec3 uEye, uL, uCol; uniform float uClip, uLayer, uF, uGlanz, uFaser; uniform int uKind; uniform sampler2DShadow uMap;
 float shadow() {
   vec3 q = vS.xyz / vS.w * .5 + .5;
   if (q.x < 0. || q.x > 1. || q.y < 0. || q.y > 1. || q.z > 1.) return 1.;
@@ -1471,6 +1535,8 @@ void main() {
     float key = max(dot(N, uL), 0.);
     c = base * (.42 + 1.15 * key * mix(.12, 1., sh));
     al = 1. - smoothstep(uF * 1.05, uF * 2.1, d);
+  } else if (uKind == 3) {                          // Boden unter der Filamentrolle: nur der Schatten
+    c = vec3(0.); al = .5 * (1. - sh) * (1. - smoothstep(uF * .5, uF * 1.1, length(vP.xy)));
   } else {
     if (vO.z > uClip) discard;
     if (dot(N, V) < 0.) N = -N;
@@ -1482,7 +1548,9 @@ void main() {
     float fres = pow(1. - max(dot(N, V), 0.), 4.);
     c = uCol * (amb + vec3(1.5, 1.45, 1.36) * dl + vec3(.16, .24, .21) * max(dot(N, F), 0.) * vA);
     c *= 1. - .16 * vis * (.5 + .5 * cos(6.2832 * k));
-    c += vec3(1.) * pow(max(dot(N, H), 0.), 38.) * .16 * sh + vec3(.3, .5, .42) * fres * .3 * vA;
+    float korn = fract(sin(dot(floor(vO * 1.1), vec3(12.99, 78.23, 37.72))) * 43758.5);   // Fasern blitzen als feine Punkte
+    c += vec3(.16) * step(.86, korn) * uFaser * (.3 + dl);
+    c += vec3(1.) * pow(max(dot(N, H), 0.), 38.) * .16 * uGlanz * sh + vec3(.3, .5, .42) * fres * .3 * vA;
   }
   c = c / (1. + max(c - .72, 0.) * .75);
   o = vec4(pow(c, vec3(1. / 2.2)) * al, al);
@@ -1535,6 +1603,81 @@ function box(x, y, z0, z1, X = x, Y = y) {          // unten x/y, oben X/Y (halb
 }
 const PLATE_MESH = box(PLATE / 2, PLATE / 2, -5, -.06), TIP = box(1, 1, .3, 8, 5, 5), HEAD = box(11, 9, 8, 30);
 
+/* Filamentrolle: Achse entlang X durch den Nullpunkt. spule und faden drehen sich, staender und ende stehen still.
+   dreh lässt ein Profil um die Achse laufen, ein Abschnitt ist [x0, r0, nx0, nr0, x1, r1, nx1, nr1, Umgebungslicht] */
+const ROLLE_Z = 109, TAU = Math.PI * 2, netz = () => ({ v: [], ix: [] }), fertig = m => ({ v: new Float32Array(m.v), ix: new Uint32Array(m.ix) });
+// Filament als runder Strang entlang der Punkte Q
+function strang(Q, N = 220, M = 10) {
+  const m = netz(), punkt = u => { const i = Math.min(Q.length - 4, Math.floor(u)), t = u - i; return [0, 1, 2].map(k => { const [a, b, c, d] = [Q[i][k], Q[i + 1][k], Q[i + 2][k], Q[i + 3][k]]; return .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3); }); };
+  for (let i = 0; i <= N; i++) {
+    const u = i / N * (Q.length - 3), p = punkt(Math.min(u, Q.length - 3.001)), q = punkt(Math.min(u + .01, Q.length - 3)), f = norm(q.map((x, k) => x - p[k])), s = norm(cross(f, [1, .01, .02])), t = cross(s, f);
+    for (let j = 0; j <= M; j++) { const a = j / M * TAU, n = s.map((x, k) => x * Math.cos(a) + t[k] * Math.sin(a)); m.v.push(...p.map((x, k) => x + n[k] * 1.7), ...n, 1); }
+    if (i < N) for (let j = 0; j < M; j++) { const k = i * (M + 1) + j; m.ix.push(k, k + 1, k + M + 1, k + 1, k + M + 2, k + M + 1); }
+  }
+  return fertig(m);
+}
+function makeRolle() {
+  const dreh = (m, seg, n = 120, a0 = 0, a1 = TAU, steig = 0, y = 0, z = 0) => seg.forEach(([x0, r0, p0, q0, x1, r1, p1, q1, ao]) => {
+    const o = m.v.length / 7;
+    for (let j = 0; j <= n; j++) { const a = a0 + (a1 - a0) * j / n, c = Math.cos(a), s = Math.sin(a), d = steig * (j / n - .5); m.v.push(x0 + d, y + c * r0, z + s * r0, p0, c * q0, s * q0, ao, x1 + d, y + c * r1, z + s * r1, p1, c * q1, s * q1, ao); }
+    for (let j = 0; j < n; j++) { const k = o + j * 2; m.ix.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+  });
+  const ring = (x0, x1, r0, r1) => [[x0, r1, 0, 1, x1, r1, 0, 1, 1], [x0, r0, 0, -1, x1, r0, 0, -1, .7], [x0, r0, -1, 0, x0, r1, -1, 0, 1], [x1, r0, 1, 0, x1, r1, 1, 0, 1]];
+  const spule = netz(), faden = netz(), staender = netz();
+  [[-35, -30], [30, 35]].forEach(([a, b]) => {        // zwei Scheiben mit fünf Fenstern
+    dreh(spule, ring(a, b, 80, 100)); dreh(spule, ring(a, b, 24, 46));
+    for (let i = 0; i < 5; i++) {
+      const w = i * TAU / 5, b0 = w - .17, b1 = w + .17; dreh(spule, ring(a, b, 45, 81), 6, b0, b1);
+      [[b0, 1], [b1, -1]].forEach(([u, d]) => { const o = spule.v.length / 7, c = Math.cos(u), s = Math.sin(u); [[a, 45], [b, 45], [b, 81], [a, 81]].forEach(([x, r]) => spule.v.push(x, c * r, s * r, 0, s * d, -c * d, .8)); spule.ix.push(o, o + 1, o + 2, o, o + 2, o + 3); });
+    }
+  });
+  dreh(spule, [[-35, 24, 0, -1, 35, 24, 0, -1, .35]]);
+  const W = 18, P = 60 / W, K = 8;                     // sichtbare Lage: 18 Windungen nebeneinander, leicht schräg wie echt gewickelt
+  for (let i = 0; i < W; i++) for (let k = 0; k < K; k++) {
+    const x = -30 + P * (i + .5), t = Math.PI * (1 - k / K), u = Math.PI * (1 - (k + 1) / K), rand = Math.min(1, (30 - Math.abs(x)) / 16);
+    dreh(faden, [[x + Math.cos(t) * P / 2, 86 + Math.sin(t) * P / 2, Math.cos(t), Math.sin(t), x + Math.cos(u) * P / 2, 86 + Math.sin(u) * P / 2, Math.cos(u), Math.sin(u), (.35 + .65 * Math.sin((t + u) / 2)) * (.6 + .4 * rand)]], 120, 0, TAU, P);
+  }
+  for (let i = 0; i < 12; i++) for (let k = 0; k < 6; k++) for (const d of [-1, 1]) {   // Seiten, sichtbar durch die Fenster
+    const r = 46 + 3.4 * (i + .5), t = Math.PI * (1 - k / 6), u = Math.PI * (1 - (k + 1) / 6), h = 3.4 / 2;
+    dreh(faden, [[d * (28 + Math.sin(t) * h), r + Math.cos(t) * h, d * Math.sin(t), Math.cos(t), d * (28 + Math.sin(u) * h), r + Math.cos(u) * h, d * Math.sin(u), Math.cos(u), .35 + .45 * Math.sin((t + u) / 2)]], 96);
+  }
+  [-50, 50].forEach(y => { dreh(staender, ring(-44, 44, 0, 9), 32, 0, TAU, 0, y, 12 - ROLLE_Z); });
+  const fuss = box(48, 66, -ROLLE_Z, 7 - ROLLE_Z, 46, 64).v; for (let i = 0; i < fuss.length; i++) staender.v.push(fuss[i]); for (let i = 0, o = (staender.v.length - fuss.length) / 7; i < fuss.length / 7; i++) staender.ix.push(o + i);
+  // Loses Ende: kommt vorne von der Rolle und legt sich in einer Schlaufe auf den Boden
+  const B = 2 - ROLLE_Z, Q = [[6, -84, 26], [6, -88, 0], [6, -89, -40], [4, -98, B + 22], [-4, -122, B + 3], [-28, -150, B], [-66, -158, B], [-92, -134, B], [-84, -104, B], [-56, -100, B + 1], [-36, -126, B + 4], [-44, -166, B + 1], [-76, -188, B], [-108, -192, B], [-114, -192, B]];
+  return { spule: fertig(spule), faden: fertig(faden), staender: fertig(staender), ende: strang(Q), boden: box(600, 600, -1, -.05) };
+}
+/* Drucker nach dem Prinzip des P2S: Der Kopf fährt oben in X und Y, die Platte senkt sich mit jeder Schicht.
+   Nullpunkt = Mitte des Druckers am Boden, DUESE_Z = Höhe der Düse */
+const DUESE_Z = 316, DRUCKER_X = 70, SPULE_X = -250;
+function makeDrucker() {
+  const umriss = (x, y, r) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].flatMap(([a, b], q) => Array.from({ length: 9 }, (_, i) => { const w = (q + i / 8) * Math.PI / 2, c = Math.cos(w), s = Math.sin(w); return [a * (x - r) + c * r, b * (y - r) + s * r, c, s]; }));
+  // Platte mit runden Ecken und feiner Kante, mit steg als Rahmen
+  const platte = (m, x, y, r, z0, z1, steg = 0, X = 0, Y = 0) => {
+    const f = Math.min(2.5, r / 2), A = umriss(x, y, r), I = umriss(x - f, y - f, r - f), L = A.length;
+    const band = (P, a, Q, b, n) => { const o = m.v.length / 7; for (let j = 0; j <= L; j++) { const p = P[j % L], q = Q[j % L], k = n(p); m.v.push(p[0] + X, p[1] + Y, a, ...k, 1, q[0] + X, q[1] + Y, b, ...k, 1); if (j < L) { const i = o + j * 2; m.ix.push(i, i + 1, i + 2, i + 1, i + 3, i + 2); } } };
+    band(A, z0, A, z1 - f, p => [p[2], p[3], 0]); band(A, z1 - f, I, z1, p => [p[2] * .7, p[3] * .7, .7]);
+    if (!steg) return band(I, z1, I.map(() => [0, 0]), z1, () => [0, 0, 1]);
+    const B = umriss(x - steg, y - steg, Math.max(4, r - steg));
+    band(I, z1, B, z1, () => [0, 0, 1]); band(B, z1, B, z0, p => [-p[2], -p[3], 0]); band(B, z0, A, z0, () => [0, 0, -1]);
+  };
+  const rahmen = netz(), dunkel = netz(), bett = netz(), balken = netz(), kopf = netz();
+  platte(rahmen, 195, 195, 34, 396, 432, 26);
+  [-1, 1].forEach(a => [-1, 1].forEach(b => platte(rahmen, 11, 11, 8, 40, 398, 0, a * 178, b * 178)));
+  platte(dunkel, 195, 195, 34, 0, 46);
+  [-1, 1].forEach(a => { platte(dunkel, 5, 168, 4, 366, 378, 0, a * 160, 0); platte(dunkel, 5, 5, 4, 46, 396, 0, a * 90, 165); });
+  platte(bett, 134, 134, 8, -7, -.1); platte(bett, 110, 22, 6, -18, -8, 0, 0, 154);
+  platte(balken, 158, 7, 4, 364, 378);
+  platte(kopf, 25, 21, 8, DUESE_Z + 8, DUESE_Z + 66);
+  return { rahmen: fertig(rahmen), dunkel: fertig(dunkel), bett: fertig(bett), balken: fertig(balken), kopf: fertig(kopf), blende: box(24, 1, DUESE_Z + 26, DUESE_Z + 32), licht: box(150, 2, 388, 394), anzeige: box(46, 1.5, 12, 34), fortschritt: box(1, 1, 20, 26), platte: box(PLATE / 2, PLATE / 2, 0, .1),
+    zufuhr: strang([[SPULE_X, -70, 180], [SPULE_X, -30, 192], [SPULE_X + 4, 40, 206], [SPULE_X + 45, 120, 330], [DRUCKER_X - 150, 165, 446], [DRUCKER_X - 70, 160, 444], [DRUCKER_X - 40, 150, 400], [DRUCKER_X - 38, 150, 390]]) };
+}
+// park = 0 während des Druckens, 1 = Kopf steht hinten in der Ecke, Platte ist abgesenkt
+const drucker = { blick: -.35, park: 1 }, NETZ = {};
+// Glanz und sichtbare Fasern je Material
+const FINISH = { 'pla-silk': [7, 0], 'plax': [.3, 0], 'petg': [2.5, 0], 'asa': [.4, 0], 'pla-cf': [.4, 1], 'plax-cf': [.3, 1], 'petg-cf': [.7, 1], 'petg-gf': [.6, .8], 'abs-gf': [.4, .8], 'pa12-cf': [.4, 1], 'paht-cf': [.4, 1], 'pa6-gf': [.5, .8] };
+const rolle = { dreh: 0, blick: -.62, farbe: null, glanz: 1, faser: 0, lauf: 0 };
+
 class Stage {
   constructor(cv) { this.cv = cv; cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { this.start(); redraw(); }); this.start(); }
   start() {
@@ -1559,12 +1702,27 @@ class Stage {
     g.bindVertexArray(null);
     return { vao, b, e, n: m.ix ? m.ix.length : m.v.length / 7 };
   }
-  draw(obj) {
+  // Grösse der Bühne in Pixeln, null = gerade nicht zeichenbar
+  mass() {
     const g = this.gl, cv = this.cv, w = cv.clientWidth, h = cv.clientHeight;
-    if (!g || g.isContextLost() || !w || !h) return;
+    if (!g || g.isContextLost() || !w || !h) return null;
     const dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(w * dpr), Hh = Math.round(h * dpr);
     if (cv.width !== W || cv.height !== Hh) { cv.width = W; cv.height = Hh; }
+    return { w, h, W, Hh };
+  }
+  // Feste Teile einmal bauen und auf die Grafikkarte laden
+  netze(k, bau) {
+    if (!this[k] || !this.gl.isVertexArray(Object.values(this[k])[0].vao)) { NETZ[k] = NETZ[k] || bau(); this[k] = Object.fromEntries(Object.entries(NETZ[k]).map(([i, m]) => [i, this.upload(m)])); }
+    return this[k];
+  }
+  teil(obj) {
+    const g = this.gl;
     if (this.src !== obj) { if (this.mesh) { g.deleteVertexArray(this.mesh.vao); g.deleteBuffer(this.mesh.b); if (this.mesh.e) g.deleteBuffer(this.mesh.e); } this.mesh = this.upload(obj); this.src = obj; }
+    return this.mesh;
+  }
+  draw(obj) {
+    const b = this.mass(); if (!b) return;
+    const { w, h, W, Hh } = b, cv = this.cv; this.teil(obj);
     // Ausschnitt: das Teil füllt die Bühne, die Vase wächst sichtbar mit
     const [dx, dy, H] = obj.dims, diag = Math.hypot(dx, dy), own = obj === state.part, wide = cv.id === 'heroCanvas' && innerWidth > 960;
     const F = own ? Math.max(H, diag * .8, 8) : H * .5 + 92, flat = Math.min(1, H / F);
@@ -1575,24 +1733,67 @@ class Stage {
     const L = norm([.62, -.5, .95]), S = Math.max(diag * .62, H * .75) * 1.25, c = [0, 0, H * .5];
     const LP = mul(ortho(S, .1, S * 6), look(L.map((x, i) => c[i] + x * S * 3), c));
     const M = turn(rot), clip = grow < 1 ? grow * H : 1e9, layer = Math.max(own ? .2 : 1.5, H / 95);
-    const run = (m, mat) => { g.uniformMatrix4fv(cur.u('uM'), false, mat); g.bindVertexArray(m.vao); m.e ? g.drawElements(g.TRIANGLES, m.n, g.UNSIGNED_INT, 0) : g.drawArrays(g.TRIANGLES, 0, m.n); };
-    let cur = this.depth;
+    const teil = { m: this.mesh, M, kind: 0, col: hexRgb(COLORS[state.color] || '#b9c0c7'), clip }, liste = [{ m: this.plate, M, kind: 1, col: [.012, .098, .068] }, teil];
+    if (grow < 1) {                                 // Düse nur während des Druckens
+      const a = grow * 70, s = F / 170, x = Math.cos(a) * dx * .36, y = Math.sin(a * (own ? 1.37 : 1)) * dy * .36, N = turn(0, x * Math.cos(rot) - y * Math.sin(rot), x * Math.sin(rot) + y * Math.cos(rot), clip, s);
+      liste.push({ m: this.tip, M: N, kind: 2, col: [.6, .33, .09] }, { m: this.head, M: N, kind: 2, col: [.1, .115, .12] });
+    }
+    this.bild({ W, Hh, VP, LP, eye, L, S, F, layer, shift: wide ? .43 : 0, wirft: [teil], liste });
+  }
+  // Ein Bild zeichnen: zuerst die Schatten der Teile in wirft, dann alles in liste ({ m, M, kind, col, clip, glanz, faser })
+  bild({ W, Hh, VP, LP, eye, L, S, F, layer, shift, wirft, liste }) {
+    const g = this.gl; let cur = this.depth;
+    const run = t => { g.uniformMatrix4fv(cur.u('uM'), false, t.M); g.uniform1f(cur.u('uClip'), t.clip || 1e9); g.bindVertexArray(t.m.vao); t.m.e ? g.drawElements(g.TRIANGLES, t.m.n, g.UNSIGNED_INT, 0) : g.drawArrays(g.TRIANGLES, 0, t.m.n); };
     g.bindFramebuffer(g.FRAMEBUFFER, this.fbo); g.viewport(0, 0, 2048, 2048); g.clear(g.DEPTH_BUFFER_BIT); g.disable(g.BLEND);
-    g.useProgram(cur.p); g.uniformMatrix4fv(cur.u('uVP'), false, LP); g.uniform1f(cur.u('uShift'), 0); g.uniform1f(cur.u('uClip'), clip);
-    g.enable(g.POLYGON_OFFSET_FILL); g.polygonOffset(2.5, 4); run(this.mesh, M); g.disable(g.POLYGON_OFFSET_FILL);
+    g.useProgram(cur.p); g.uniformMatrix4fv(cur.u('uVP'), false, LP); g.uniform1f(cur.u('uShift'), 0);
+    g.enable(g.POLYGON_OFFSET_FILL); g.polygonOffset(2.5, 4); wirft.forEach(run); g.disable(g.POLYGON_OFFSET_FILL);
     cur = this.main;
     g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, W, Hh); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.enable(g.BLEND);
     g.useProgram(cur.p); g.bindTexture(g.TEXTURE_2D, this.map);
     g.uniformMatrix4fv(cur.u('uVP'), false, VP); g.uniformMatrix4fv(cur.u('uLP'), false, LP);
     g.uniform3fv(cur.u('uEye'), eye); g.uniform3fv(cur.u('uL'), L);
-    g.uniform1f(cur.u('uShift'), wide ? .43 : 0); g.uniform1f(cur.u('uOff'), S * .006); g.uniform1f(cur.u('uLayer'), layer); g.uniform1f(cur.u('uF'), F);
-    const paint = (kind, col, cl) => { g.uniform1i(cur.u('uKind'), kind); g.uniform3fv(cur.u('uCol'), col); g.uniform1f(cur.u('uClip'), cl); };
-    paint(1, [.012, .098, .068], 1e9); run(this.plate, M);
-    paint(0, hexRgb(COLORS[state.color] || '#b9c0c7'), clip); run(this.mesh, M);
-    if (grow < 1) {                                 // Düse nur während des Druckens
-      const a = grow * 70, s = F / 170, x = Math.cos(a) * dx * .36, y = Math.sin(a * (own ? 1.37 : 1)) * dy * .36, N = turn(0, x * Math.cos(rot) - y * Math.sin(rot), x * Math.sin(rot) + y * Math.cos(rot), clip, s);
-      paint(2, [.6, .33, .09], 1e9); run(this.tip, N); paint(2, [.1, .115, .12], 1e9); run(this.head, N);
-    }
+    g.uniform1f(cur.u('uShift'), shift); g.uniform1f(cur.u('uOff'), S * .006); g.uniform1f(cur.u('uLayer'), layer); g.uniform1f(cur.u('uF'), F);
+    liste.forEach(t => { g.uniform1i(cur.u('uKind'), t.kind); g.uniform3fv(cur.u('uCol'), t.col); g.uniform1f(cur.u('uGlanz'), t.glanz === undefined ? 1 : t.glanz); g.uniform1f(cur.u('uFaser'), t.faser || 0); run(t); });
+  }
+  drawRolle() {
+    const b = this.mass(); if (!b) return;
+    const { w, h, W, Hh } = b, R = this.netze('rolle', makeRolle), wide = innerWidth > 960, tan = Math.tan(.21), asp = w / h, el = .3, F = 330;
+    const dist = Math.max((wide ? 400 : 300) / 2 / tan, (wide ? 330 : 420) / 2 / (tan * (wide ? asp * .5 : asp))), tgt = [0, 0, wide ? 40 : 80], eye = [0, -Math.cos(el) * dist, Math.sin(el) * dist + tgt[2]];
+    const VP = mul(persp(tan, asp, dist * .05, dist * 4 + 900), look(eye, tgt)), L = norm([.62, -.5, .95]), S = 210, c = [0, 0, 80];
+    const LP = mul(ortho(S, .1, S * 6), look(L.map((x, i) => c[i] + x * S * 3), c));
+    const info = $('matName').parentNode.getBoundingClientRect(), shift = wide ? (info.left + info.width / 2) / w * 2 - 1 : 0;   // Rolle steht über ihrem Namen
+    const M = turn(rolle.blick, 0, 0, ROLLE_Z), k = Math.cos(rolle.dreh), s = Math.sin(rolle.dreh), D = mul(M, [1, 0, 0, 0, 0, k, s, 0, 0, -s, k, 0, 0, 0, 0, 1]);
+    const f = { kind: 2, col: rolle.farbe, glanz: rolle.glanz, faser: rolle.faser };
+    const teile = [{ m: R.staender, M, kind: 2, col: [.045, .06, .055], glanz: .6 }, { m: R.spule, M: D, kind: 2, col: [.5, .56, .53], glanz: .6 }, { m: R.faden, M: D, ...f }, { m: R.ende, M, ...f }];
+    this.bild({ W, Hh, VP, LP, eye, L, S, F, layer: 1, shift, wirft: teile, liste: [{ m: R.boden, M: turn(0), kind: 3, col: [0, 0, 0] }, ...teile] });
+  }
+  drawDrucker(obj) {
+    const b = this.mass(); if (!b) return;
+    const { w, h, W, Hh } = b, R = this.netze('rolle', makeRolle), D = this.netze('drucker', makeDrucker), wide = innerWidth > 960, tan = Math.tan(.21), asp = w / h, el = .27, F = 520;
+    const dist = Math.max((wide ? 785 : 610) / 2 / tan, 750 / 2 / (tan * (wide ? asp * .5 : asp))), tgt = [0, 0, wide ? 108 : 192], eye = [0, -Math.cos(el) * dist, Math.sin(el) * dist + tgt[2]];
+    const VP = mul(persp(tan, asp, dist * .05, dist * 4 + 900), look(eye, tgt)), L = norm([.5, -.75, .95]), S = 400, c = [0, 0, 190];
+    const LP = mul(ortho(S, .1, S * 6), look(L.map((x, i) => c[i] + x * S * 3), c));
+    const info = $('druckName').parentNode.getBoundingClientRect(), shift = wide ? (info.left + info.width / 2) / w * 2 - 1 : 0;
+    // Sehr kleine und sehr grosse Dateien werden so skaliert, dass sie im Drucker gut sichtbar sind
+    const [dx, dy, H] = obj.dims, max = Math.max(dx, dy, H), own = obj === state.part, s = own ? Math.min(230, Math.max(120, max)) / max : 1, p = drucker.park;
+    const G = turn(drucker.blick), an = (x, y, z, k = 1) => mul(G, turn(0, x, y, z, k)), a = grow * 70, zb = DUESE_Z - grow * H * s - p * 26;
+    const mix = (u, v) => u + (v - u) * p, kx = DRUCKER_X + mix(Math.cos(a) * dx * s * .36, -118), ky = mix(Math.sin(a * 1.37) * dy * s * .36, 120);
+    const [glanz, faser] = FINISH[state.mat] || [1, 0], f = { col: hexRgb(COLORS[state.color] || '#b9c0c7'), glanz, faser }, hell = [.4, .455, .43], dunkel = [.035, .045, .042], mint = [.75, 1.7, 1.25];
+    const X = an(DRUCKER_X, 0, 0), wd = grow * 9, sp = mul(an(SPULE_X, 0, ROLLE_Z), [1, 0, 0, 0, 0, Math.cos(wd), Math.sin(wd), 0, 0, -Math.sin(wd), Math.cos(wd), 0, 0, 0, 0, 1]);
+    const teile = [
+      { m: this.teil(obj), M: an(DRUCKER_X, 0, zb, s), kind: 0, clip: grow < 1 ? grow * H : 1e9, ...f },
+      { m: D.rahmen, M: X, col: hell, glanz: .7 }, { m: D.dunkel, M: X, col: dunkel }, { m: D.bett, M: an(DRUCKER_X, 0, zb), col: dunkel },
+      { m: D.balken, M: an(DRUCKER_X, ky, 0), col: [.12, .14, .13] }, { m: D.kopf, M: an(kx, ky - 14, 0), col: [.05, .065, .06] },
+      { m: this.tip, M: an(kx, ky, DUESE_Z), col: [.6, .33, .09] },
+      { m: R.staender, M: an(SPULE_X, 0, ROLLE_Z), col: [.045, .06, .055], glanz: .6 }, { m: R.spule, M: sp, col: [.5, .56, .53], glanz: .6 }, { m: R.faden, M: sp, ...f }, { m: D.zufuhr, M: G, ...f }
+    ].map(t => ({ kind: 2, ...t }));
+    const ohne = [                                    // ohne Schatten: Boden, Platte mit Raster, Licht und Anzeige
+      { m: R.boden, M: turn(0), kind: 3, col: [0, 0, 0] }, { m: D.platte, M: an(DRUCKER_X, 0, zb - .1), kind: 1, col: [.02, .13, .09] },
+      { m: D.licht, M: an(DRUCKER_X, 166, 0), kind: 2, col: mint }, { m: D.blende, M: an(kx, ky - 35, 0), kind: 2, col: mint },
+      { m: D.anzeige, M: an(DRUCKER_X + 110, -195, 0), kind: 2, col: [.01, .012, .012] },
+      { m: D.fortschritt, M: mul(G, [Math.max(.5, 38 * grow), 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, DRUCKER_X + 72 + 38 * grow, -196.5, 0, 1]), kind: 2, col: mint }
+    ];
+    this.bild({ W, Hh, VP, LP, eye, L, S, F, layer: Math.max(own ? .2 : 1.5, H / 95), shift, wirft: teile, liste: [...ohne, ...teile] });
   }
 }
 const stages = {};
@@ -1601,6 +1802,8 @@ function drawAll() {
   let o = showPart();
   if (!o) { const p = zeigP === null ? state.p : zeigP; if (vaseP !== p) { vase = makeVase(p); vaseP = p; } o = vase; }
   ['heroCanvas', 'sideCanvas'].forEach(id => { const cv = $(id); if (!cv.clientWidth) return; (stages[id] = stages[id] || new Stage(cv)).draw(o); });
+  const cv = $('matCanvas'); if (cv.clientWidth && rolle.farbe) (stages.matCanvas = stages.matCanvas || new Stage(cv)).drawRolle();
+  const dc = $('druckCanvas'); if (dc.clientWidth) (stages.druckCanvas = stages.druckCanvas || new Stage(dc)).drawDrucker(o);
 }
 let queued = false;
 function redraw() { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; drawAll(); }); }
@@ -1704,13 +1907,13 @@ addEventListener('scroll', e => { if (liste && e.target !== liste.el) listeZu();
 let printing = 0;
 function printOnce() {
   const id = ++printing;
-  if (calm || document.hidden) { grow = 1; return redraw(); }
-  const t0 = performance.now(), dur = 2400; let war = 0;
+  if (calm || document.hidden) { grow = drucker.park = 1; return redraw(); }
+  const t0 = performance.now(), dur = $('auftrag').hidden ? 2400 : 4200; let war = 0;
   (function step(t) {
     if (id !== printing) return;
-    const k = Math.min(1, Math.max(.004, (t - t0) / dur)), dreh = .7 * (1 - (1 - k) ** 3); grow = k;
+    const k = Math.min(1, Math.max(.004, (t - t0) / dur)), dreh = .7 * (1 - (1 - k) ** 3), q = Math.min(1, Math.max(0, (t - t0 - dur) / 700)); grow = k; drucker.park = 1 - (1 - q) ** 3;
     rot += dreh - war; war = dreh; drawAll();         // dazuzählen, damit Drehen von Hand auch währenddessen geht
-    if (k < 1) requestAnimationFrame(step);
+    if (q < 1) requestAnimationFrame(step);
   })(t0);
 }
 function spin(d) {
@@ -1718,10 +1921,22 @@ function spin(d) {
   const t0 = performance.now(); let war = 0;
   (function step(t) { const k = Math.min(1, Math.max(0, (t - t0) / 350)), dreh = d * (1 - (1 - k) ** 3); rot += dreh - war; war = dreh; redraw(); if (k < 1) requestAnimationFrame(step); })(t0);
 }
-['heroCanvas', 'sideCanvas'].forEach(id => {
+// Rolle spult ein Stück ab und nimmt dabei Farbe und Glanz des Materials an
+function rolleZu(farbe, [glanz, faser], weit) {
+  const z = { farbe: hexRgb(farbe), glanz, faser }, id = ++rolle.lauf, a = { ...rolle }, sofort = calm || !rolle.farbe || !$('matCanvas').clientWidth;
+  if (sofort) { Object.assign(rolle, z); return redraw(); }
+  const t0 = performance.now(), dur = weit ? 1100 : 350;
+  (function step(t) {
+    if (id !== rolle.lauf) return;
+    const k = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - (1 - k) ** 4, m = Math.min(1, e * 1.4), mix = (x, y) => x + (y - x) * m;
+    rolle.dreh = a.dreh + (weit ? 2.2 : 0) * e; rolle.farbe = a.farbe.map((x, i) => mix(x, z.farbe[i])); rolle.glanz = mix(a.glanz, glanz); rolle.faser = mix(a.faser, faser);
+    redraw(); if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+['heroCanvas', 'sideCanvas', 'matCanvas', 'druckCanvas'].forEach(id => {
   const cv = $(id); let x = null;
   cv.addEventListener('pointerdown', e => { x = e.clientX; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', e => { if (x === null) return; rot += (e.clientX - x) / 120; x = e.clientX; redraw(); });
+  cv.addEventListener('pointermove', e => { if (x === null) return; if (id === 'matCanvas') rolle.blick += (e.clientX - x) / 120; else if (id === 'druckCanvas') drucker.blick = Math.min(.6, Math.max(-1.1, drucker.blick + (e.clientX - x) / 200)); else rot += (e.clientX - x) / 120; x = e.clientX; redraw(); });
   ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { x = null; }));
 });
 $$('[data-turn]').forEach(b => b.addEventListener('click', () => spin(Math.PI / 4)));
@@ -1872,6 +2087,7 @@ function setMat(id) {
 // Schmale Ansicht: ein eigenes Modell steht direkt unter der gewählten Datei
 const narrow = matchMedia('(max-width: 960px)'), szene = $('sideCanvas').parentNode, buehne = szene.parentNode;
 function placeSzene() {
+  szene.hidden = !showPart();                        // das Beispielteil steht schon oben im Drucker
   const oben = narrow.matches && !!showPart(), ziel = oben ? $('dateiSchau') : buehne;
   if (szene.parentNode === ziel) return;
   ziel.prepend(szene);
@@ -1891,6 +2107,8 @@ function update() {
     $$('[data-partdims]').forEach(e => { e.textContent = sizeText(o); });
     $$('[data-parthint]').forEach(e => { e.textContent = max > PLATE ? 'Grösser als mein Bauraum von 256 mm. Schick es trotzdem, ich prüfe, was möglich ist.' : max < 5 ? 'Sehr klein. Ist die Datei in Millimetern gezeichnet?' : ''; });
   }
+  $('druckName').textContent = o ? state.model.name : 'Beispielteil';
+  $('druckInfo').textContent = (o ? sizeText(o) + ', ' : '') + (state.own ? '' : 'ca. ') + state.g + ' g, ' + timeText(state.min);
   $('color').value = farbe(state);
   $$('[data-colname]').forEach(e => { e.textContent = state.color; });
   $$('[data-dots]').forEach(e => { if (e.dataset.m === m.id) return e.querySelectorAll('.dot').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === state.color)); e.dataset.m = m.id; e.innerHTML = m.colors.filter(c => COLORS[c]).map(c => '<button type="button" class="dot" style="--c:' + COLORS[c] + '" data-c="' + c + '" aria-label="' + c + '" aria-pressed="' + (c === state.color) + '"></button>').join(''); });
@@ -1987,7 +2205,7 @@ async function setFile(f, t = state) {
   const had = t.part;
   if (t.von) t.ersetzt = t.von.nr;
   t.bad = f ? dateiFehler(f) : ''; t.model = f && !t.bad ? f : null; t.part = t.von = null; t.liest = !!t.model;
-  $('file').value = $('heroFile').value = ''; $('heroFileErr').textContent = t.bad;
+  $('file').value = $('heroFile').value = $('druckFile').value = ''; $('heroFileErr').textContent = t.bad;
   if (t.model) { clearErr($('link')); if (modus !== 'druck') setMode('druck'); } else if (had) setSize(t.p, t);
   dateiText(); update();
   if (!t.model) return;
@@ -1997,7 +2215,7 @@ async function setFile(f, t = state) {
   t.part = o; t.liest = false; weigh(t);
   dateiText(); update();
   if (t !== state) return;
-  if (o) { printOnce(); if (narrow.matches) szene.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); } else $('heroFileErr').textContent = f.name + ': Ohne Vorschau, die Datei wird trotzdem mitgeschickt.';
+  if (o) { printOnce(); if (narrow.matches && $('druckCanvas').getBoundingClientRect().bottom < 200) szene.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); } else $('heroFileErr').textContent = f.name + ': Ohne Vorschau, die Datei wird trotzdem mitgeschickt.';
 }
 // Mehrere Dateien: die erste gehört zum offenen Teil, jede weitere wird ein eigenes Teil
 async function setFiles(files) {
@@ -2011,8 +2229,9 @@ async function setFiles(files) {
 }
 $('file').addEventListener('change', () => setFiles([...$('file').files]));
 $('heroFile').addEventListener('change', () => setFiles([...$('heroFile').files]));
+$('druckFile').addEventListener('change', () => setFiles([...$('druckFile').files]));
 $$('[data-partclear], #fileClear').forEach(b => b.addEventListener('click', () => setFile(null)));
-['drop', 'heroDrop'].forEach(id => {
+['drop', 'heroDrop', 'druckDrop'].forEach(id => {
   const z = $(id);
   ['dragenter', 'dragover'].forEach(n => z.addEventListener(n, e => { e.preventDefault(); z.classList.add('over'); }));
   ['dragleave', 'drop'].forEach(n => z.addEventListener(n, e => { e.preventDefault(); z.classList.remove('over'); }));
@@ -2486,31 +2705,37 @@ const RATE = { festigkeit: 'Festigkeit', hitze: 'Hitze', wetter: 'Wetter und UV'
 const WORD = ['', 'sehr gering', 'gering', 'mittel', 'hoch', 'sehr hoch'], COST = ['', 'sehr günstig', 'günstig', 'mittel', 'teuer', 'sehr teuer'];
 const word = (k, v) => (k === 'preis' ? COST : WORD)[v];
 const bar = (k, v) => '<div class="bar' + (k === 'preis' ? ' cost' : '') + '" aria-hidden="true">' + [1, 2, 3, 4, 5].map(i => '<i' + (i <= v ? ' class="on"' : '') + '></i>').join('') + '</div>';
-let shown = 'pla';
+const JA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', NEIN = JA.replace(/<path.*?>/, '<path d="M7 7l10 10M17 7L7 17">');
+let shown = '', matFarbe = '';                       // matFarbe = vom Kunden angetippte Farbe, geht mit in die Anfrage
 $('finder').innerHTML = GUIDE.map(([t, id]) => '<button type="button" class="chip" data-id="' + id + '" aria-pressed="false">' + esc(t) + '</button>').join('');
-$('tabs').innerHTML = MATERIALS.map(m => '<button type="button" role="tab" id="tab-' + m.id + '" data-id="' + m.id + '" aria-controls="matBody">' + m.name + '</button>').join('') + '<span class="nav-line" id="tabLine"></span>';
+$('matWahl').innerHTML = MATERIALS.map(m => '<option value="' + m.id + '">' + m.name + ' (' + PREISE[m.id].zusatz + ')</option>').join('');
+function matRolle(weit) {
+  const m = matOf(shown), c = m.colors.includes(matFarbe) ? matFarbe : m.id === 'pla' ? 'Orange' : m.colors[0], l = m.colors.filter(x => COLORS[x]);
+  $('matFarben').hidden = l.length < 2;
+  $('matFarben').innerHTML = l.map(x => '<button type="button" class="dot" style="--c:' + COLORS[x] + '" data-c="' + x + '" aria-label="' + x + '" aria-pressed="' + (x === c) + '"></button>').join('');
+  $('matFarbText').textContent = (l.length < 2 ? 'In ' + l[0] : c) + (m.colors.includes('Nach Absprache') ? ', andere Farben nach Absprache' : '');
+  rolleZu(COLORS[c], FINISH[m.id] || [1, 0], weit);
+}
+$('matFarben').addEventListener('click', e => { const b = e.target.closest('.dot'); if (!b) return; matFarbe = b.dataset.c; matRolle(); $('matFarben').querySelector('[aria-pressed="true"]').focus(); });
 function showMat(id) {
-  const m = matOf(id) || MATERIALS[0]; shown = m.id;
+  const m = matOf(id) || MATERIALS[0], neu = m.id !== shown; shown = m.id;
   const li = a => '<ul>' + a.map(x => '<li><b>' + esc(x[0]) + '.</b> ' + esc(x[1]) + '</li>').join('') + '</ul>';
   $$('#finder .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === m.id));
-  $$('#tabs button').forEach(b => { const on = b.dataset.id === m.id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
-  $('matBody').setAttribute('aria-labelledby', 'tab-' + m.id);
-  $('matBody').innerHTML = '<div><h2>' + m.name + '</h2><p class="muted">' + esc(m.tagline) + '</p><div class="mat-intro">' + m.intro.map(p => '<p>' + esc(p) + '</p>').join('') + '</div>' +
-    '<h3>Eigenschaften</h3>' + li(m.props) + '<h3>Gut geeignet für</h3>' + li(m.uses) + '<h3>Weniger geeignet für</h3><ul>' + m.avoid.map(a => '<li>' + esc(a) + '</li>').join('') + '</ul></div>' +
+  $('matWahl').value = m.id; $('matName').textContent = m.name; $('matTag').textContent = m.tagline;
+  if (neu) matRolle(true);
+  $('matBody').innerHTML = '<div><h2>Das kann ' + m.name + '</h2><p class="fazit">' + esc(m.fazit) + '</p>' +
+    '<div class="passt"><div><h3>Passt für</h3><ul>' + m.uses.map(x => '<li>' + JA + esc(x[0]) + '</li>').join('') + '</ul></div><div><h3>Weniger geeignet</h3><ul class="nein">' + m.avoid.map(a => '<li>' + NEIN + '<span>' + esc(a) + '</span></li>').join('') + '</ul></div></div></div>' +
     '<aside class="glance">' + Object.keys(RATE).map(k => '<div class="rate"><div><span>' + RATE[k] + '</span><span class="muted">' + word(k, m.ratings[k]) + '</span></div>' + bar(k, m.ratings[k]) + '</div>').join('') +
-    '<div><b>Hitzebeständig bis</b><br>' + esc(m.heat) + '</div><div><b>Farben</b><div class="sw">' + m.colors.map(c => '<span>' + (COLORS[c] ? '<i style="--c:' + COLORS[c] + '"></i>' : '') + c + '</span>').join('') + '</div></div>' +
-    '<p>' + esc(m.fazit) + '</p><a class="btn btn-main" href="#auftrag" data-use="' + m.id + '">Mit ' + m.name + ' anfragen</a></aside>';
-  placeLines();
-  const t = $('tab-' + m.id), box = $('tabs'); box.scrollTo({ left: t.offsetLeft - (box.clientWidth - t.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
+    '<div class="zeile"><span>Hitzebeständig bis</span><b class="num">' + esc(m.heat) + '</b></div>' +
+    '<a class="btn btn-main" href="#auftrag" data-use="' + m.id + '">Mit ' + m.name + ' anfragen</a></aside>' +
+    '<details class="mehr mat-mehr"><summary>Mehr über ' + m.name + '</summary><div class="mat-lang"><div class="mat-intro">' + m.intro.map(p => '<p>' + esc(p) + '</p>').join('') + '</div>' +
+    '<div><h3>Eigenschaften</h3>' + li(m.props) + '</div><div><h3>Beispiele</h3>' + li(m.uses) + '</div></div></details>';
 }
-document.addEventListener('click', e => { const a = e.target.closest('[data-use]'); if (a) { setMat(a.dataset.use); update(); } });
-$('finder').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { showMat(b.dataset.id); $('matCard').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' }); } });
-$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showMat(b.dataset.id); });
-$('tabs').addEventListener('keydown', e => {
-  const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
-  e.preventDefault(); const i = MATERIALS.findIndex(m => m.id === shown), n = MATERIALS[(i + d + MATERIALS.length) % MATERIALS.length];
-  showMat(n.id); $('tab-' + n.id).focus();
-});
+// Am Handy liegt die Auswahl unter der Rolle: so weit hochfahren, dass man den Wechsel sieht
+const matZeigen = () => { if (narrow.matches) $('matCanvas').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' }); };
+$('matWahl').addEventListener('change', () => { showMat($('matWahl').value); matZeigen(); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-use]'); if (a) { if (matOf(a.dataset.use).colors.includes(matFarbe)) { state.egal = false; state.wunsch = matFarbe; } setMat(a.dataset.use); update(); } });
+$('finder').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { showMat(b.dataset.id); matZeigen(); } });
 // Hitzetest
 const pct = t => (t - 20) / 120 * 100;
 const byHeat = [...MATERIALS].sort((a, b) => b.heatMin - a.heatMin);
@@ -2534,7 +2759,7 @@ function compare() {
   $('cmpBody').innerHTML = list.map(m => '<tr><td><button type="button" class="btn-text" data-id="' + m.id + '">' + m.name + '</button></td>' + Object.keys(RATE).map(k => '<td>' + bar(k, m.ratings[k]) + '<span class="small muted">' + word(k, m.ratings[k]) + '</span></td>').join('') + '</tr>').join('');
 }
 $('cmpHead').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; if (k === sortKey) sortUp = !sortUp; else { sortKey = k; sortUp = k === 'preis'; } compare(); $('cmpHead').querySelector('[data-k="' + k + '"]').focus(); });
-$('cmpBody').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { showMat(b.dataset.id); $('matCard').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); $('tab-' + b.dataset.id).focus({ preventScroll: true }); } });
+$('cmpBody').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { showMat(b.dataset.id); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); $('b-matWahl').focus({ preventScroll: true }); } });
 
 /* ================= Shop ================= */
 const pick = {}; PRODUCTS.forEach(p => { pick[p.id] = { q: 1, o: 0 }; });
@@ -2730,7 +2955,7 @@ $('cartForm').addEventListener('submit', async e => {
 /* ================= Navigation ================= */
 const VIEWS = { start: '3D-Druck aus Ziefen', auftrag: 'Auftrag anfragen', material: 'Material finden', shop: 'Shop', konto: 'Mein Konto', infos: 'Rechtliche Infos' };
 function placeLine(line, el) { if (!line) return; line.style.transform = el && el.offsetWidth ? 'translateX(' + el.offsetLeft + 'px) scaleX(' + el.offsetWidth / 100 + ')' : 'scaleX(0)'; }
-function placeLines() { placeLine($('navLine'), document.querySelector('#nav a[aria-current]')); placeLine($('tabLine'), document.querySelector('#tabs [aria-selected="true"]')); }
+function placeLines() { placeLine($('navLine'), document.querySelector('#nav a[aria-current]')); }
 function menu(open) { $('nav').classList.toggle('open', open); $('burger').setAttribute('aria-expanded', open); }
 $('burger').addEventListener('click', () => menu(!$('nav').classList.contains('open')));
 $('nav').addEventListener('click', () => menu(false));
@@ -2748,6 +2973,8 @@ function route(first) {
   if (view === 'material' && sub) showMat(sub);
   if (first !== true && !stay) { scrollTo(0, 0); $(view).querySelector('h1').focus({ preventScroll: true }); }
   if (view === 'infos' && sub && $(sub)) $(sub).scrollIntoView();
+  if (view === 'material' && !stay) matRolle(true);
+  if (view === 'auftrag' && !stay) printOnce();
   redraw(); placeLines(); showProd(prod, stay);
 }
 addEventListener('hashchange', route);
