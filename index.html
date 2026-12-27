@@ -1151,9 +1151,9 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
   { "id": "ring", "size": "", "name": "Stressring", "img": "produkt-stressring.jpg", "price": 5, "variant": "Weiss und Schwarz", "short": "Für unruhige Finger", "line": "Beschäftigt die Finger, wenn der Kopf Ruhe braucht",
     "text": "Zweifarbiger Ring für Büro, Schule oder unterwegs. Der gerillte Aussenring liegt sicher in der Hand.",
     "feats": ["Standard in Weiss und Schwarz, das Bild zeigt Weiss und Grün", "Andere Farben über die Bemerkungen", "Aus PLA gedruckt"] },
-  { "id": "jeton", "size": "", "name": "Einkaufsjeton", "img": "produkt-jeton.jpg", "price": 2, "variant": "", "short": "Für den Einkauf", "line": "Nie mehr Kleingeld für den Einkaufswagen suchen",
-    "text": "Ersetzt die Münze im Einkaufswagen und hängt am Schlüsselbund.",
-    "feats": ["Passt in gängige Einkaufswagen", "Aus PLA gedruckt"] },
+  { "id": "jeton5", "size": "", "name": "Einkaufsjetons, 5er-Set", "tile": "Jetons, 5er-Set", "img": "produkt-jeton.jpg", "price": 10, "variant": "", "short": "Fünf Stück für den Einkauf", "line": "Nie mehr Kleingeld für den Einkaufswagen suchen",
+    "text": "Ein Jeton ersetzt die Münze im Einkaufswagen und hängt am Schlüsselbund. Mit fünf Stück reicht es auch für die Familie, das Auto und die Jackentasche.",
+    "feats": ["Fünf Jetons, das Bild zeigt einen davon", "Passt in gängige Einkaufswagen", "Aus PLA gedruckt"] },
   { "id": "rut", "size": "", "name": "Halterung für Teltonika RUT360", "img": "produkt-rut360.jpg", "tile": "Halterung RUT360", "short": "Für Teltonika-Router", "line": "Wandhalterung für den Industrie-Router",
     "text": "Der Router sitzt passgenau, Antennen, LAN, Strom und Status-LEDs bleiben zugänglich.",
     "feats": ["Aussparungen gegen Hitzestau", "Schraublöcher für Wand oder Montageplatte"],
@@ -1931,7 +1931,7 @@ const SZENEN = {
       const r = aus(teil(t, 0, .8)), weg = (1 - r) * 420, A = M(RZ(d), T(weg, 0, 91.5), RY(weg / 91), AUF);
       return [{ m: n.innen, M: A, kind: 0, col: WEISS }, { m: n.aussen, M: M(A, RZ(w)), kind: 0, col: hexRgb('#1F7F47') }];
     } },
-  jeton: { text: 'Passt in den Schlitz am Einkaufswagen. Kein Kleingeld suchen.', dauer: 2200, blick: -.62, el: .42, breit: 300, hoch: 250, mitte: 62,
+  jeton5: { text: 'Passt in den Schlitz am Einkaufswagen. Kein Kleingeld suchen.', dauer: 2200, blick: -.62, el: .42, breit: 300, hoch: 250, mitte: 62,
     netze: () => {
       const kreis = (x, y, r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => { const w = (a + (b - a) * i / n) * Math.PI / 180; return [x + Math.cos(w) * r, y + Math.sin(w) * r]; });
       return { jeton: platte(glatt([...kreis(0, 0, 32, -36, 216, 26), [-17, -45], ...kreis(0, -62, 20, 192, 348, 16), [17, -45]], 1), 0, 8, 1.2, kreis(0, -62, 9, 0, 352, 44), [0, -62]),
@@ -2472,9 +2472,11 @@ const STAND = {
   storniert: ['Storniert', 0, 'aus', 'Dieser Auftrag wird nicht ausgeführt.']
 };
 const STUFEN = ['Eingegangen', 'Im Druck', 'Gedruckt', 'Rechnung', 'Erledigt'], letzte = {};
+const frei = r => !!r && !(+r.betrag > 0);          // Rechnung über 0 CHF: nichts zu zahlen und nichts zu melden
 function lage(a) {
   let [name, n, f, text] = STAND[a.status] || STAND.neu; const r = a.rechnung;
   if (n === 3 && r && r.bezahlt) [name, n, f] = ['Erledigt', 5, 'gut'];
+  else if (n === 3 && frei(r)) { n = 4; text += ' Du musst nichts bezahlen.'; }
   else if (n === 3 && r) { [name, n, f] = ['Rechnung offen', 4, 'zahlen']; text += a.gemeldet ? ' Ich prüfe deine Zahlung.' : ' Es fehlt nur noch die Zahlung.'; if (a.gemeldet) name = 'Zahlung wird geprüft'; }
   if (a.status === 'neu' && a.sammel) text = 'Ich nehme deine Teile in den Druck auf.';
   if (a.status === 'druck' && fertigVon(a)) name = fertigVon(a) + ' von ' + a.artikel.length + ' gedruckt';
@@ -2658,9 +2660,9 @@ function aufHtml(a, offen) {
     laufHtml(a, l) + '</summary><div class="auf-in"><p>' + (a.antwort && a.status === 'offerte' ? 'Danke für deine Antwort. Ich melde mich.' : a.status === 'offerte' && alt ? 'Die Offerte ist abgelaufen. Schreib mir, dann erneuere ich sie.' : l.text) + '</p>' +
     (o && !r ? '<h3>Offerte ' + esc(o.nr) + '</h3>' + zeilen(o.zeilen, o.betrag) + (o.bis ? '<p class="small muted">Gültig bis ' + datum(o.bis) + '</p>' : '') +
       (fragt ? '<div class="ja-nein"><button type="button" class="btn btn-main" data-antwort="angenommen">Offerte annehmen</button><button type="button" class="btn btn-line" data-antwort="abgelehnt">Ablehnen</button></div><p class="small muted">Mit dem Annehmen bestellst du verbindlich zu diesem Preis. Es gelten die <a href="#infos/agb">AGB</a>.</p><div class="err" role="alert" hidden></div>' : '') : '') +
-    (r ? '<h3>Rechnung ' + esc(r.nr) + '</h3>' + zeilen(r.zeilen, r.betrag) + '<p class="small muted">' + (r.bezahlt ? 'Bezahlt, vielen Dank.' : 'Zahlbar bis ' + datum(r.faellig) + (a.pdf ? '. Den Einzahlungsschein findest du in der PDF.' : '. Die Rechnung als PDF folgt.')) + '</p>' +
-      (r.bezahlt ? '' : a.gemeldet ? '<p>Du hast die Zahlung am ' + datum(a.gemeldet.am) + ' gemeldet. Ich prüfe sie und bestätige sie hier.</p>' : a.nichtGefunden ? '<p class="err">Deine Zahlung ist bei mir noch nicht vollständig angekommen. Prüfe sie und melde sie danach noch einmal.</p>' : '') +
-      (a.pdf || !r.bezahlt && !a.gemeldet ? '<div class="ja-nein">' + (a.pdf ? '<button type="button" class="btn btn-main" data-pdf>Rechnung herunterladen</button>' : '') + (r.bezahlt || a.gemeldet ? '' : '<button type="button" class="btn btn-line" data-bezahlt>Ich habe bezahlt</button>') + '</div><div class="err" role="alert" data-zerr hidden></div>' : '') : '') +
+    (r ? '<h3>Rechnung ' + esc(r.nr) + '</h3>' + zeilen(r.zeilen, r.betrag) + '<p class="small muted">' + (frei(r) ? 'Du musst nichts bezahlen.' : r.bezahlt ? 'Bezahlt, vielen Dank.' : 'Zahlbar bis ' + datum(r.faellig) + (a.pdf ? '. Den Einzahlungsschein findest du in der PDF.' : '. Die Rechnung als PDF folgt.')) + '</p>' +
+      (r.bezahlt || frei(r) ? '' : a.gemeldet ? '<p>Du hast die Zahlung am ' + datum(a.gemeldet.am) + ' gemeldet. Ich prüfe sie und bestätige sie hier.</p>' : a.nichtGefunden ? '<p class="err">Deine Zahlung ist bei mir noch nicht vollständig angekommen. Prüfe sie und melde sie danach noch einmal.</p>' : '') +
+      (a.pdf || !r.bezahlt && !a.gemeldet && !frei(r) ? '<div class="ja-nein">' + (a.pdf ? '<button type="button" class="btn btn-main" data-pdf>Rechnung herunterladen</button>' : '') + (r.bezahlt || a.gemeldet || frei(r) ? '' : '<button type="button" class="btn btn-line" data-bezahlt>Ich habe bezahlt</button>') + '</div><div class="err" role="alert" data-zerr hidden></div>' : '') : '') +
     (!o && !r && best ? zeilen(a.positionen.map(p => ({ t: (istVersand(p) ? '' : p.q + ' × ') + p.name + (p.v ? '\n' + p.v : ''), b: p.q * p.preis })).concat(a.gutschein ? { t: gutName(a.gutschein), b: a.total - a.positionen.reduce((n, p) => n + p.q * p.preis, 0) } : []), a.total) : '') +
     (a.artikel ? '<ul class="teilliste">' + a.artikel.map((x, i) => teilHtml(a, x, i)).join('') + '</ul>' : '') +
     (best ? '' : '<dl class="pd-facts">' + Object.entries(a.gutschein ? { ...q, Gutschein: a.gutschein.code + ', ' + a.gutschein.pct + ' %' } : q).concat(post && post.preis ? [['Versand', 'CHF ' + chf(post.preis)]] : []).filter(([k, v]) => v && k !== 'art').map(([k, v]) => '<dt>' + esc(k) + '</dt><dd style="overflow-wrap:anywhere">' + esc(v) + '</dd>').join('') + '</dl>') +
