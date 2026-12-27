@@ -1040,6 +1040,28 @@ dialog::backdrop { background: rgba(17, 24, 39, .4); }
   </form>
 </dialog>
 
+<!-- Produkte (reines JSON). Diese Liste liest auch die Rechnungsapp. size = Masse, zum Beispiel "Durchmesser 9 cm, 5 mm dick", leer = die Zeile erscheint nicht -->
+<script type="application/json" id="produkte">
+[
+  { "id": "untersetzer", "size": "", "name": "Untersetzer", "img": "produkt-untersetzer.jpg", "price": 10, "variant": "Schwarz und Weiss", "short": "Für Tasse oder Glas", "line": "Für Tasse, Glas oder Pflanzentopf",
+    "text": "Runder Untersetzer mit feinem Wabenmuster. Er schützt den Tisch und sieht dabei gut aus.",
+    "feats": ["Stabiler schwarzer Rand", "Aus PLA gedruckt"] },
+  { "id": "ring", "size": "", "name": "Stressring", "img": "produkt-stressring.jpg", "price": 5, "variant": "Weiss und Schwarz", "short": "Für unruhige Finger", "line": "Beschäftigt die Finger, wenn der Kopf Ruhe braucht",
+    "text": "Zweifarbiger Ring für Büro, Schule oder unterwegs. Der gerillte Aussenring liegt sicher in der Hand.",
+    "feats": ["Standard in Weiss und Schwarz, das Bild zeigt Weiss und Grün", "Andere Farben über die Bemerkungen", "Aus PLA gedruckt"] },
+  { "id": "jeton", "size": "", "name": "Einkaufsjeton", "img": "produkt-jeton.jpg", "price": 2, "variant": "", "short": "Für den Einkauf", "line": "Nie mehr Kleingeld für den Einkaufswagen suchen",
+    "text": "Ersetzt die Münze im Einkaufswagen und hängt am Schlüsselbund.",
+    "feats": ["Passt in gängige Einkaufswagen", "Aus PLA gedruckt"] },
+  { "id": "rut", "size": "", "name": "Halterung für Teltonika RUT360", "img": "produkt-rut360.jpg", "tile": "Halterung RUT360", "short": "Für Teltonika-Router", "line": "Wandhalterung für den Industrie-Router",
+    "text": "Der Router sitzt passgenau, Antennen, LAN, Strom und Status-LEDs bleiben zugänglich.",
+    "feats": ["Aussparungen gegen Hitzestau", "Schraublöcher für Wand oder Montageplatte"],
+    "options": [{ "name": "PLA, für innen", "price": 15 }, { "name": "UV-beständig, wetterfest", "price": 25 }] },
+  { "id": "metrel", "size": "", "name": "Halterung für Metrel MI 3155", "img": "produkt-metrel.jpg", "price": 100, "variant": "PETG-CF, schwarz", "tile": "Halterung Metrel", "short": "Für den MI 3155", "line": "Rahmen für den Tragriemen am Messgerät",
+    "text": "Der Rahmen wird auf die Rückseite des Messgeräts geschraubt und hält den Tragriemen.",
+    "feats": ["Vier Schraubpunkte, Schrauben sind dabei", "Tragriemen und Messgerät sind nicht dabei", "Grosse Öffnung in der Mitte", "Aus PETG-CF in Schwarz, mit Carbonfasern verstärkt"] }
+]
+</script>
+
 <script>
 'use strict';
 const EMAIL = '3dprintedbyjundt@gmail.com';
@@ -1401,25 +1423,13 @@ const PREISE = {
 const CONFIG = { strom: 0.24, ausschuss: 1.15, reserve: 1.8, pauschale: 6, minimum: 15, vorlauf: { druck: 3, konstruktion: 5 }, maxMB: 10 };   // vorlauf in Arbeitstagen, Montag bis Freitag
 const ZAHLUNG = ['Rechnung mit QR-Zahlteil', 'TWINT', 'Bar bei Abholung'];
 const LIEFERZEIT = '3 Arbeitstagen';
-// size: Masse, zum Beispiel 'Durchmesser 9 cm, 5 mm dick'. Leer = die Zeile erscheint nicht
-const PRODUCTS = [
-  { id: 'untersetzer', size: '', name: 'Untersetzer', img: 'produkt-untersetzer.jpg', price: 10, variant: 'Schwarz und Weiss', short: 'Für Tasse oder Glas', line: 'Für Tasse, Glas oder Pflanzentopf',
-    text: 'Runder Untersetzer mit feinem Wabenmuster. Er schützt den Tisch und sieht dabei gut aus.',
-    feats: ['Stabiler schwarzer Rand', 'Aus PLA gedruckt'] },
-  { id: 'ring', size: '', name: 'Stressring', img: 'produkt-stressring.jpg', price: 5, variant: 'Weiss und Schwarz', short: 'Für unruhige Finger', line: 'Beschäftigt die Finger, wenn der Kopf Ruhe braucht',
-    text: 'Zweifarbiger Ring für Büro, Schule oder unterwegs. Der gerillte Aussenring liegt sicher in der Hand.',
-    feats: ['Standard in Weiss und Schwarz, das Bild zeigt Weiss und Grün', 'Andere Farben über die Bemerkungen', 'Aus PLA gedruckt'] },
-  { id: 'jeton', size: '', name: 'Einkaufsjeton', img: 'produkt-jeton.jpg', price: 2, variant: '', short: 'Für den Einkauf', line: 'Nie mehr Kleingeld für den Einkaufswagen suchen',
-    text: 'Ersetzt die Münze im Einkaufswagen und hängt am Schlüsselbund.',
-    feats: ['Passt in gängige Einkaufswagen', 'Aus PLA gedruckt'] },
-  { id: 'rut', size: '', name: 'Halterung für Teltonika RUT360', img: 'produkt-rut360.jpg', tile: 'Halterung RUT360', short: 'Für Teltonika-Router', line: 'Wandhalterung für den Industrie-Router',
-    text: 'Der Router sitzt passgenau, Antennen, LAN, Strom und Status-LEDs bleiben zugänglich.',
-    feats: ['Aussparungen gegen Hitzestau', 'Schraublöcher für Wand oder Montageplatte'],
-    options: [{ name: 'PLA, für innen', price: 15 }, { name: 'UV-beständig, wetterfest', price: 25 }] },
-  { id: 'metrel', size: '', name: 'Halterung für Metrel MI 3155', img: 'produkt-metrel.jpg', price: 100, variant: 'PETG-CF, schwarz', tile: 'Halterung Metrel', short: 'Für den MI 3155', line: 'Rahmen für den Tragriemen am Messgerät',
-    text: 'Der Rahmen wird auf die Rückseite des Messgeräts geschraubt und hält den Tragriemen.',
-    feats: ['Vier Schraubpunkte, Schrauben sind dabei', 'Tragriemen und Messgerät sind nicht dabei', 'Grosse Öffnung in der Mitte', 'Aus PETG-CF in Schwarz, mit Carbonfasern verstärkt'] }
-];
+// Grundstand aller Produkte: JSON im Element «produkte» weiter oben. Preise und Texte passt Nicola in der Rechnungsapp an,
+// die Abweichungen liegen in Firestore shopProdukte/<id>. Die letzte bekannte Fassung bleibt im Browser, damit nichts springt
+const GRUND = JSON.parse($('produkte').textContent), ANDERS = 'jundt3d_produkte';
+let anders = {};
+try { anders = JSON.parse(localStorage.getItem(ANDERS) || '{}'); } catch (e) {}
+const mischen = p => { const a = anders[p.id] || {}; return { ...p, ...a, ...(p.options ? { options: p.options.map((o, i) => ({ ...o, ...(a.options || [])[i] })) } : {}) }; };
+let PRODUCTS = GRUND.map(mischen);
 
 /* ================= 3D-Bühne (WebGL, Masse in Millimetern, Z zeigt nach oben) ================= */
 let rot = .5, grow = 1;
@@ -2065,7 +2075,7 @@ async function fbLaden() {
     const app = a.initializeApp(FB_CONFIG, 'shop'), auth = u.getAuth(app);
     auth.languageCode = 'de';
     fb = { auth, db: s.getFirestore(app), u, s };
-    u.onAuthStateChanged(auth, angemeldet);
+    u.onAuthStateChanged(auth, angemeldet); produkteHolen();
   } catch (x) { $('kLadenText').textContent = 'Das Konto lässt sich gerade nicht laden. Prüfe deine Internetverbindung.'; $('kNochmal').hidden = false; }
 }
 $('kNochmal').addEventListener('click', () => location.reload());
@@ -2531,9 +2541,24 @@ const pick = {}; PRODUCTS.forEach(p => { pick[p.id] = { q: 1, o: 0 }; });
 const priceOf = p => p.options ? p.options[pick[p.id].o].price : p.price;
 const fromPrice = p => (p.options && p.options.some(o => o.price > p.options[0].price) ? 'ab ' : '') + 'CHF ' + chf(p.options ? p.options[0].price : p.price);
 const tile = (p, inner) => '<a class="tease" data-p="' + p.id + '" href="#shop/' + p.id + '"><img src="' + p.img + '" alt="" loading="lazy"><div>' + inner + '</div></a>';
-$('teaser').innerHTML = PRODUCTS.slice(0, 4).map(p => tile(p, '<span>' + (p.tile || p.name) + '</span><span class="num muted">' + fromPrice(p) + '</span>')).join('');
-$('prods').innerHTML = PRODUCTS.map(p => tile(p, '<b>' + (p.tile || p.name) + '</b><small>' + p.short + '</small><span class="num">' + fromPrice(p) + '</span>')).join('') +
+function kacheln() {
+$('teaser').innerHTML = PRODUCTS.slice(0, 4).map(p => tile(p, '<span>' + esc(p.tile || p.name) + '</span><span class="num muted">' + fromPrice(p) + '</span>')).join('');
+$('prods').innerHTML = PRODUCTS.map(p => tile(p, '<b>' + esc(p.tile || p.name) + '</b><small>' + esc(p.short) + '</small><span class="num">' + fromPrice(p) + '</span>')).join('') +
   '<a class="tease own" href="#auftrag"><b>Nicht das Richtige dabei?</b><small>Ich drucke auch dein eigenes Modell oder zeichne ein Teil nach deiner Idee.</small><span class="go">Auftrag starten</span></a>';
+}
+kacheln();
+// Anpassungen aus der Rechnungsapp holen. true = im Warenkorb hat sich ein Preis geändert
+async function produkteHolen() {
+  let neu;
+  try { neu = Object.fromEntries((await fb.s.getDocs(fb.s.collection(fb.db, 'shopProdukte'))).docs.map(d => [d.id, d.data()])); } catch (x) { return false; }
+  if (JSON.stringify(neu) === JSON.stringify(anders)) return false;
+  anders = neu; try { localStorage.setItem(ANDERS, JSON.stringify(neu)); } catch (e) {}
+  const alt = items.map(i => i.price).join();
+  PRODUCTS = GRUND.map(mischen); kacheln();
+  items = items.map(i => itemOf(PRODUCTS.find(p => p.id === i.id), i.o, i.q)); renderCart();
+  if (current) { const q = pick[current.id].q; showProd(PRODUCTS.find(p => p.id === current.id), inShop); pick[current.id].q = q; prodPrice(); }
+  return items.map(i => i.price).join() !== alt;
+}
 
 // Produkt im Detail: eigene Adresse (#shop/ring), Karte wächst aus der Kachel und schrumpft zurück
 let current = null, inShop = false, anim = null;
@@ -2554,9 +2579,9 @@ function showProd(p, stay) {
   }
   inShop = stay;
   const s = pick[p.id]; s.q = 1;
-  $('prodBody').innerHTML = '<div class="pd-pic"><img src="' + p.img + '" alt="' + p.name + '"></div><div class="pd-text"><h2 id="prodTitle" tabindex="-1" autofocus>' + p.name + '</h2><p class="muted">' + p.line + '</p><p>' + p.text + '</p><ul>' + p.feats.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
-    (p.options ? '<div class="choice" role="radiogroup" aria-label="Ausführung">' + p.options.map((o, i) => '<label><input type="radio" name="opt" value="' + i + '"' + (i === s.o ? ' checked' : '') + '><span>' + o.name + '<span class="num">CHF ' + chf(o.price) + '</span></span></label>').join('') + '</div>' : '') +
-    '<dl class="pd-facts">' + (p.size ? '<dt>Masse</dt><dd>' + p.size + '</dd>' : '') + '<dt>Bereit</dt><dd>in ' + LIEFERZEIT + '</dd><dt>Abholen</dt><dd>in Ziefen, ohne Zusatzkosten</dd><dt>Versand</dt><dd>Kosten gemäss Bestätigung</dd><dt>Rückgabe</dt><dd><a href="#infos/agb">ausgeschlossen</a></dd></dl>' +
+  $('prodBody').innerHTML = '<div class="pd-pic"><img src="' + p.img + '" alt="' + esc(p.name) + '"></div><div class="pd-text"><h2 id="prodTitle" tabindex="-1" autofocus>' + esc(p.name) + '</h2><p class="muted">' + esc(p.line) + '</p><p>' + esc(p.text) + '</p><ul>' + p.feats.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>' +
+    (p.options ? '<div class="choice" role="radiogroup" aria-label="Ausführung">' + p.options.map((o, i) => '<label><input type="radio" name="opt" value="' + i + '"' + (i === s.o ? ' checked' : '') + '><span>' + esc(o.name) + '<span class="num">CHF ' + chf(o.price) + '</span></span></label>').join('') + '</div>' : '') +
+    '<dl class="pd-facts">' + (p.size ? '<dt>Masse</dt><dd>' + esc(p.size) + '</dd>' : '') + '<dt>Bereit</dt><dd>in ' + LIEFERZEIT + '</dd><dt>Abholen</dt><dd>in Ziefen, ohne Zusatzkosten</dd><dt>Versand</dt><dd>Kosten gemäss Bestätigung</dd><dt>Rückgabe</dt><dd><a href="#infos/agb">ausgeschlossen</a></dd></dl>' +
     '<div class="prod-buy"><span class="price">CHF <span data-pp></span></span><span class="qty"><button type="button" data-d="-1" aria-label="Weniger">−</button><output class="num">1</output><button type="button" data-d="1" aria-label="Mehr">+</button></span><button type="button" class="btn btn-main" data-add>In den Warenkorb</button><button type="button" class="btn btn-line" data-cart hidden>Warenkorb ansehen</button><span class="sr" role="status"></span></div></div>';
   prodPrice();
   if (!d.open) { d.showModal(); anim = growFrom(p); }
@@ -2607,7 +2632,7 @@ function renderCart() {
   if (ansicht === 'done') return;
   $('cartList').innerHTML = !n
     ? '<div class="cart-body"><div class="empty"><h3>Noch nichts drin</h3><p class="muted">Leg ein Produkt aus dem Shop hinein oder frag einen eigenen Druck an.</p><button type="button" class="btn btn-line" data-shop>Zum Shop</button><button type="button" class="btn btn-line" data-anfragen>Druck anfragen</button></div></div>'
-    : '<div class="cart-body">' + items.map(i => '<div class="item"><img src="' + i.img + '" alt=""><div><b style="font-weight:600">' + i.name + '</b><div class="small muted">' + i.v + '</div><span class="qty"><button type="button" data-k="' + i.key + '" data-d="-1" aria-label="Weniger ' + i.name + '">−</button><output class="num">' + i.q + '</output><button type="button" data-k="' + i.key + '" data-d="1" aria-label="Mehr ' + i.name + '">+</button></span></div><b class="num" style="font-weight:600">' + chf(i.q * i.price) + '</b></div>').join('') +
+    : '<div class="cart-body">' + items.map(i => '<div class="item"><img src="' + i.img + '" alt=""><div><b style="font-weight:600">' + esc(i.name) + '</b><div class="small muted">' + esc(i.v) + '</div><span class="qty"><button type="button" data-k="' + i.key + '" data-d="-1" aria-label="Weniger ' + esc(i.name) + '">−</button><output class="num">' + i.q + '</output><button type="button" data-k="' + i.key + '" data-d="1" aria-label="Mehr ' + esc(i.name) + '">+</button></span></div><b class="num" style="font-weight:600">' + chf(i.q * i.price) + '</b></div>').join('') +
       anfragen.map(a => '<div class="item">' + TEIL_BILD + '<div><b style="font-weight:600">' + esc(anfTitel(a)) + '</b><div class="small muted">' + esc(anfText(a)) + '</div><div class="wege"><button type="button" class="btn-text small" data-anf="' + a.key + '">Ändern</button><button type="button" class="btn-text small" data-anfweg="' + a.key + '">Entfernen</button></div></div><b class="num" style="font-weight:600">' + (anfPreis(a) ? 'ca. ' + anfPreis(a) : '') + '</b></div>').join('') + '</div>' +
       '<div class="cart-foot">' + (gut ? '' : '<form id="gutForm" novalidate><label class="lbl" for="gutCode">Gutscheincode</label><div class="gut-feld"><input type="text" id="gutCode" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(gutText) + '" aria-describedby="gutInfo"><button type="submit" class="btn btn-line">Einlösen</button></div><p class="hint" id="gutInfo" role="status"' + (gutInfo ? '' : ' hidden') + '>' + esc(gutInfo) + '</p></form>') +
       summeHtml(true) + '<button type="button" class="btn btn-main" data-next>' + (nurAnfrage() ? 'Weiter zur Anfrage' : 'Weiter zur Bestellung') + '</button></div>';
@@ -2673,11 +2698,13 @@ $('cartForm').addEventListener('submit', async e => {
   if (!bereit()) return zumKonto('cart');
   const frueh = anfragen.find(a => a.termin && a.termin < fruehestens(a.art));
   if (frueh) return showErr(err, 'Der Wunschtermin für ' + esc(anfTitel(frueh)) + ' ist inzwischen zu früh. Geh zurück zum Warenkorb und tippe dort auf «Ändern».');
+  const btn = $('cartSend'); btn.disabled = true;
+  if (items.length && await produkteHolen()) { btn.disabled = false; return showErr(err, 'Ein Preis hat sich gerade geändert. Prüfe das Total und schick die Bestellung dann noch einmal ab.'); }
   const post = $('cAddress').required, uebergabe = f.elements.cUebergabe.value;
   const gemein = { uebergabe, lieferadresse: post ? $('cAddress').value.trim() : '', zahlung: $('cPay').value, bemerkung: $('cNotes').value.trim(), ...(gut ? { gutschein: { ...gut } } : {}) };
   const liste = anfragen.map(a => ({ a, daten: { ...anfDaten(a), ...gemein }, dateien: a.art === 'druck' ? a.teile.map(t => t.model) : [] }));
   if (items.length) liste.unshift({ daten: { art: 'bestellung', positionen: items.map(i => ({ id: i.id, o: i.o, name: i.name, v: i.v, q: i.q, preis: i.price })), total: prodPreis(), ...gemein }, dateien: [] });
-  const btn = $('cartSend'); btn.disabled = true; btn.textContent = 'Wird geschickt';
+  btn.textContent = 'Wird geschickt';
   try {
     await auftraegeSpeichern(liste, p => { btn.textContent = 'Dateien werden geladen, ' + p + ' %'; });
     liste.forEach(({ a, daten: d }) => {
